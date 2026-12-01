@@ -2,7 +2,8 @@
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). The others are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: five of the MDQNM engine's and three of the author's.
+   reading (TNLDY - Ztp) / 100: four of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
+   (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -14,12 +15,12 @@
      WHIZZ-KIDS-BEAST.100D                 Ztp 16610    the author's (2026-11-22)
 
    Every corner is a button that steps through its clocks in turn: top left TNLDY, TNL.YG and TNL.YJ; top right
-   EXE_TPDP.100D and EXE_CDOWN.100D; bottom left END_IE_PURPOSE.100D and AGAIN_BORN_CIRCUMSPECTION.100D; bottom right
-   DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
+   EXE_TPDP.100D and EXE_CDOWN.100D; bottom left END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D and DAYS-i; bottom
+   right DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
-   a step of 86.4 ms, and TNL.YG and TNL.YJ to 9, a step of about 31 ms. Loads as a plain script after
+   a step of 86.4 ms; TNL.YG and TNL.YJ to 9, about 31 ms; DAYS-i to 11, about 105 ms. Loads as a plain script after
    nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
   "use strict";
@@ -47,6 +48,8 @@
     execd: { name: "EXE_CDOWN.100D", ztp: Yg.frac("25931.8"), ztpText: "25931.8" },
     armcd: { name: "ARM_CDOWN.100D", ztp: Yg.frac("26414.8"), ztpText: "26414.8" },
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
+    daysi: { name: "DAYS-i", ztp: Yg.frac("-2946061.739"), ztpText: "−2946061.739", unit: [2800000n, 23n], places: 11,
+             detail: "Ztp −2946061.739 · 2800000/23 d", formula: "(TNLDY + 2946061.739) / (2800000/23 days)" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -60,7 +63,7 @@
 
   /* The corners that switch, each through its clocks in turn; every visit starts on the first. */
   const SWITCH = { tl: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj], tr: [CLOCKS.exe, CLOCKS.execd],
-                   bl: [CLOCKS.end, CLOCKS.circ], br: [CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
+                   bl: [CLOCKS.end, CLOCKS.circ, CLOCKS.daysi], br: [CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
   const api = { CLOCKS, SWITCH, fixed, read, zeros };
   root.HubClocks = api;
@@ -89,12 +92,11 @@
         Yg.nsukka(r.at).slice(0, 16) + " Nsukka, " + r.stepText;
       return;
     }
-    if (c.formula) { part(el, "detail").textContent = c.detail; el.title = `${c.name} = ${c.formula}`; return; }
-    const zero = zeros(c).map(ms => Yg.nsukka(ms)).join(" and ");
     let ztp = c.ztpText;
     if (c === CLOCKS.dnps) ztp = "33 Yg = " + fixed(c.ztp[0], c.ztp[1], 6) + "…";
-    part(el, "detail").textContent = (c.aka ? "aka " + c.aka + " · " : "") + "Ztp " + ztp;
-    el.title = `${c.name}${c.aka ? " (" + c.aka + ")" : ""} = (TNLDY − ${c.ztpText}) / 100; it reads 0 at ${zero} Nsukka`;
+    part(el, "detail").textContent = c.detail || (c.aka ? "aka " + c.aka + " · " : "") + "Ztp " + ztp;
+    el.title = `${c.name}${c.aka ? " (" + c.aka + ")" : ""} = ${c.formula || `(TNLDY − ${c.ztpText}) / 100`}` +
+      (c.ztp[0] === 0n ? "" : `; it reads 0 at ${zeros(c).map(ms => Yg.nsukka(ms)).join(" and ")} Nsukka`);
   }
   function show(k) {
     const el = box[k];

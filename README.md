@@ -33,6 +33,7 @@ Four clocks run at the corners of the page, all read at one instant, ten times a
 | top right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
 | top right, pressed | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
 | top right, pressed again | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
+| top right, pressed a third time | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
 | bottom left | **END_IE_PURPOSE.100D**, aka GOG_ID.100D | (TNLDY − 22440) / 100 | 2031-04-16 12:31:18.261 |
 | bottom left, pressed | **AGAIN_BORN_CIRCUMSPECTION.100D** | (TNLDY − 22692) / 100 | 2031-12-24 07:18:15.652 |
 | bottom left, pressed again | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
@@ -54,15 +55,21 @@ Four clocks run at the corners of the page, all read at one instant, ten times a
 - **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D, is also the author's (2026-12-02): a yJ clock,
   (TNLDY − 18794.7) / 360. The engine's nearest Ztp is 18794.8 (`sfo11` HEM_BOSS.100D setting 0 and `sfo30`
   "ON THE MONEY1", a 360D map); HEM-BOSS.100D's own Ztp is 18793.8.
+- **SHULAM-THE-QUEEN.1000D/7** (2026-12-03) is the author's name for the engine's own SDQ clock, `sfo06`'s
+  `*sdq-philippians212b13-fulfilled-in-sos-ie-work-out-your-own-salvation-becomes-the-shulamite1000ddiv7*`
+  ("SDQ PHILIPPIANS212B13 FULFILLED IN SOS IE WORK OUT YOUR OWN SALVATION BECOMES THE SHULAMITE"):
+  (TNLDY − Ztp) / (1000/7 days), with Ztp = 74280/7 = (+ 10611 (/ 3 7)) = 10611.428571… . Two more SDQ maps in `sfo06`
+  have the same Ztp and unit (…ELEVEN CURTAINS FOREMOST ENTRY and BEGIN TRADITIONAL MARRIAGE SDQ…); `sfo06`'s
+  SHULAM THE QUEEN .YJ and .100D maps have Ztp 8040.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
 - **Every corner is a button.** Pressing one moves it to its next clock: top left TNLDY, TNL.YG, TNL.YJ and back to
-  TNLDY; top right EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ and back; bottom left END_IE_PURPOSE.100D,
+  TNLDY; top right EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, SHULAM-THE-QUEEN.1000D/7 and back; bottom left END_IE_PURPOSE.100D,
   AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and back; bottom right DNPS.100D, ARM_CDOWN.100D, WHIZZ-KIDS-BEAST.100D and
   back to DNPS.100D.
   Each visit starts with the first in each corner.
-- **Precision.** TNLDY is shown to 6 decimals and a 100-day clock to 8, both a step of 86.4 ms; TNL.YG,
-  TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms. The readings are exact (integer arithmetic
+- **Precision.** TNLDY is shown to 6 decimals and a 100-day clock to 8, both a step of 86.4 ms;
+  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms. The readings are exact (integer arithmetic
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
 - **Placement.** Where the window leaves room beside the dial, the clocks are fixed to the window's

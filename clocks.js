@@ -4,7 +4,8 @@
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Seven are 100-day clocks, each
    reading (TNLDY - Ztp) / 100: four of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
-   yJ clock, (TNLDY - Ztp) / 360.
+   yJ clock, (TNLDY - Ztp) / 360. SHULAM-THE-QUEEN.1000D/7 is the author's name for the engine's SDQ clock (sfo06),
+   (TNLDY - Ztp) / (1000/7 days).
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -17,15 +18,20 @@
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
        aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D             nearest Ztp is 18794.8 (sfo11 HEM_BOSS.100D setting 0;
                                                           sfo30 ON THE MONEY1, 360D); HEM-BOSS.100D's own is 18793.8
+     SHULAM-THE-QUEEN.1000D/7              Ztp 74280/7 = (+ 10611 (/ 3 7)), unit 1000/7 d; named by the author (2026-12-03).
+                                                          sfo06 *sdq-philippians212b13-fulfilled-in-sos-ie-work-out-your-
+                                                          own-salvation-becomes-the-shulamite1000ddiv7*
 
    Every corner is a button that steps through its clocks in turn: top left TNLDY, TNL.YG and TNL.YJ; top right
-   EXE_TPDP.100D, EXE_CDOWN.100D and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ; bottom left END_IE_PURPOSE.100D,
-   AGAIN_BORN_CIRCUMSPECTION.100D and DAYS-i; bottom right DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
+   EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ and SHULAM-THE-QUEEN.1000D/7; bottom left
+   END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D and DAYS-i; bottom right DNPS.100D, ARM_CDOWN.100D and
+   WHIZZ-KIDS-BEAST.100D.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
-   a step of 86.4 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, about 31 ms; DAYS-i to 11, about
-   105 ms. Loads as a plain script after nsukka-yg-clock.js (window.HubClocks), or through require(). */
+   a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and
+   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, about 31 ms; DAYS-i to 11, about 105 ms. Loads as a plain script after
+   nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
   "use strict";
   const DEN = BigInt(Yg.YG_DEN * Yg.DAY_MS);                       // Z = num / DEN exactly
@@ -54,6 +60,8 @@
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
+    stq: { name: "SHULAM-THE-QUEEN.1000D/7", ztp: [74280n, 7n], ztpText: "74280/7", unit: [1000n, 7n],
+           detail: "Ztp 74280/7 · 1000/7 d", formula: "(TNLDY − 74280/7) / (1000/7 days)" },
     daysi: { name: "DAYS-i", ztp: Yg.frac("-2946061.739"), ztpText: "−2946061.739", unit: [2800000n, 23n], places: 11,
              detail: "Ztp −2946061.739 · 2800000/23 d", formula: "(TNLDY + 2946061.739) / (2800000/23 days)" },
   };
@@ -68,7 +76,7 @@
   const zeros = c => Yg.instantsOfFrac(c.ztp[0], c.ztp[1]);
 
   /* The corners that switch, each through its clocks in turn; every visit starts on the first. */
-  const SWITCH = { tl: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj], tr: [CLOCKS.exe, CLOCKS.execd, CLOCKS.hbwmi],
+  const SWITCH = { tl: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj], tr: [CLOCKS.exe, CLOCKS.execd, CLOCKS.hbwmi, CLOCKS.stq],
                    bl: [CLOCKS.end, CLOCKS.circ, CLOCKS.daysi], br: [CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
   const api = { CLOCKS, SWITCH, fixed, read, zeros };

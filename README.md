@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with four clocks at its corners and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with fifteen clocks down its sides and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -21,29 +21,33 @@ directly. No build step, no dependencies.
 | ALIEN CORRIDOR | https://nth-member.github.io/alien-corridor/ |
 | JOMO SFO-WAM | https://3pp-noah.github.io/jomo-sfo-wam/ — repository 3pp-noah/jomo-sfo-wam |
 
-## The clocks at the corners
+## The clocks down the sides
 
-Four clocks run at the corners of the page, all read at one instant, ten times a second:
+Fifteen clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
+down, seven boxes to a side, in the order of this table; the seventh on the left is a button that switches between
+KINGS.3500D and NAPOLEON.3500D.
 
-| corner | clock | reading | it reads 0 at (Nsukka) |
+| side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
-| top left | **TNLDY** | TNLDY, read from Nsukka on the Yg clock | |
-| top left, pressed | **TNL.YG** | TNLDY / Yg, Yg = 17640/48.3 days | |
-| top left, pressed again | **TNL.YJ** | TNLDY / yJ, yJ = 360 days | |
-| top right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
-| top right, pressed | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
-| top right, pressed again | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
-| top right, pressed a third time | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
-| bottom left | **END_IE_PURPOSE.100D**, aka GOG_ID.100D | (TNLDY − 22440) / 100 | 2031-04-16 12:31:18.261 |
-| bottom left, pressed | **AGAIN_BORN_CIRCUMSPECTION.100D** | (TNLDY − 22692) / 100 | 2031-12-24 07:18:15.652 |
-| bottom left, pressed again | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
-| bottom right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
-| bottom right, pressed | **ARM_CDOWN.100D** | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
-| bottom right, pressed again | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
+| left | **TNLDY** | TNLDY, read from Nsukka on the Yg clock | |
+| left | **TNL.YG** | TNLDY / Yg, Yg = 17640/48.3 days | |
+| left | **TNL.YJ** | TNLDY / yJ, yJ = 360 days | |
+| left | **END_IE_PURPOSE.100D**, aka GOG_ID.100D | (TNLDY − 22440) / 100 | 2031-04-16 12:31:18.261 |
+| left | **AGAIN_BORN_CIRCUMSPECTION.100D** | (TNLDY − 22692) / 100 | 2031-12-24 07:18:15.652 |
+| left | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
+| left | **KINGS.3500D** | (TNLDY + 59661.95687) / 3500 | 1806-06-27 11:28:11.649 |
+| left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
+| right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
+| right | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
+| right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
+| right | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
+| right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
+| right | **ARM_CDOWN.100D** | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
+| right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
-  recalibrated there each year, so that on 1 December all four clocks step together (+5/23 day on
+  recalibrated there each year, so that on 1 December all the clocks step together (+5/23 day on
   2026-12-01).
 - **Four of the 100-day clocks are the MDQNM engine's own.** Their Ztp values are the engine's (`EXE_TPDP.100D`,
   `GOGID.100D` = `END_IE_PURPOSE_BIRTH.100D` and `END_IE_PURPOSE_CIRCUMSPECTION.100D` in `crf0`;
@@ -61,22 +65,24 @@ Four clocks run at the corners of the page, all read at one instant, ten times a
   (TNLDY − Ztp) / (1000/7 days), with Ztp = 74280/7 = (+ 10611 (/ 3 7)) = 10611.428571… . Two more SDQ maps in `sfo06`
   have the same Ztp and unit (…ELEVEN CURTAINS FOREMOST ENTRY and BEGIN TRADITIONAL MARRIAGE SDQ…); `sfo06`'s
   SHULAM THE QUEEN .YJ and .100D maps have Ztp 8040.
+- **KINGS.3500D and NAPOLEON.3500D** are the engine's own 3500-day clocks: `sfo36`'s `*kings-leaving3500d-by-tnldy*`
+  and `*napoleon-entering3500d-by-tnldy*` (`kgs3500-by-tnldy` and `np3500-by-tnldy` in `calc01` and `calc02`, "KINGS.3500D"
+  and "NAPOLEON.3500D" in `crf0`), (TNLDY − Ztp) / 3500 with Ztp −59661.95687 and −82936.95687. NAPOLEON.3500D always
+  reads KINGS.3500D + 6.65, `sfo36`'s `*Ynapoleon*`.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
-- **Every corner is a button.** Pressing one moves it to its next clock: top left TNLDY, TNL.YG, TNL.YJ and back to
-  TNLDY; top right EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, SHULAM-THE-QUEEN.1000D/7 and back; bottom left END_IE_PURPOSE.100D,
-  AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and back; bottom right DNPS.100D, ARM_CDOWN.100D, WHIZZ-KIDS-BEAST.100D and
-  back to DNPS.100D.
-  Each visit starts with the first in each corner.
+- **Shown at once, top down.** Every box shows its clock all the time. The seventh on the left is a button: pressing
+  it switches between KINGS.3500D and NAPOLEON.3500D, and each visit starts with KINGS.3500D. Until 2026-12-03 the
+  clocks stood at the four corners of the page, three or four to a corner, and each corner was pressed to step through
+  its clocks.
 - **Precision.** TNLDY is shown to 6 decimals and a 100-day clock to 8, both a step of 86.4 ms;
-  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms. The readings are exact (integer arithmetic
+  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10, about 30 ms. The readings are exact (integer arithmetic
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
-- **Placement.** Where the window leaves room beside the dial, the clocks are fixed to the window's
-  corners. Otherwise (on phones) the page keeps their height free above and below the dial, and when the
-  page is taller than the window they stand at the corners of the page itself, so that none of them
-  covers the dial or its buttons.
-- `clocks.js` holds the definitions and the reading. It also loads under Node
+- **Placement.** Where the window leaves room beside the dial and the panel below it, the two lists stand down the
+  window's left and right edges, from the top; where a list is taller than the window, the page scrolls to the rest.
+  Otherwise (on phones) they stand below the panel, the left list beside the right.
+- `clocks.js` holds the definitions, the reading and the two lists (`SIDES`). It also loads under Node
   (`require("./clocks.js")`), for checking.
 - `index.html` loads `clocks.js`, `nsukka-yg-clock.js` and `gpbs.js` with `?v=` and the first 8 hex digits of the
   file's SHA-256 (`sha256sum clocks.js | cut -c1-8`). Change it whenever the file changes: a browser keeps
@@ -94,7 +100,7 @@ heat-engine cycle, with the present state moving round it.
 - **Every marking is the author's**, as written on the drawing: TNLDY in black, EXE_TPDP.100D in red and, where the
   drawing gives one, GOG_ID.100D in blue. TNLDY that the drawing does not write is computed from EXE_TPDP.100D
   (TNLDY = 17651.8 + 100·EXE_TPDP.100D) and shown in grey italic.
-- **The present state** is read from the same clocks as the corners (`clocks.js`): TNLDY, EXE_TPDP.100D and
+- **The present state** is read from the same clocks as the sides (`clocks.js`): TNLDY, EXE_TPDP.100D and
   GOG_ID.100D, ten times a second, exact and floored. It is drawn between the two markings it lies between, placed
   by TNLDY, and the way it has come since GPBN is highlighted. The line above the drawing names those two markings
   and how far it has gone from one to the next.

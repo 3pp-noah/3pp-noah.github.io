@@ -1,11 +1,12 @@
-/* The four clocks at the corners of the 3PP-NOAH page.
+/* The fifteen clocks down the sides of the 3PP-NOAH page.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Seven are 100-day clocks, each
    reading (TNLDY - Ztp) / 100: four of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360. SHULAM-THE-QUEEN.1000D/7 is the author's name for the engine's SDQ clock (sfo06),
-   (TNLDY - Ztp) / (1000/7 days).
+   (TNLDY - Ztp) / (1000/7 days). KINGS.3500D and NAPOLEON.3500D are the engine's 3500-day clocks (sfo36),
+   (TNLDY - Ztp) / 3500; NAPOLEON.3500D always reads KINGS.3500D + 6.65.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -21,16 +22,21 @@
      SHULAM-THE-QUEEN.1000D/7              Ztp 74280/7 = (+ 10611 (/ 3 7)), unit 1000/7 d; named by the author (2026-12-03).
                                                           sfo06 *sdq-philippians212b13-fulfilled-in-sos-ie-work-out-your-
                                                           own-salvation-becomes-the-shulamite1000ddiv7*
+     KINGS.3500D                           Ztp −59661.95687, unit 3500 d: sfo36 *kings-leaving3500d-by-tnldy*, calc01/calc02
+                                                          kgs3500-by-tnldy, crf0 "on KINGS.3500D"
+     NAPOLEON.3500D                        Ztp −82936.95687, unit 3500 d: sfo36 *napoleon-entering3500d-by-tnldy*,
+                                                          calc01/calc02 np3500-by-tnldy, crf0 "on NAPOLEON.3500D"
 
-   Every corner is a button that steps through its clocks in turn: top left TNLDY, TNL.YG and TNL.YJ; top right
-   EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ and SHULAM-THE-QUEEN.1000D/7; bottom left
-   END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D and DAYS-i; bottom right DNPS.100D, ARM_CDOWN.100D and
-   WHIZZ-KIDS-BEAST.100D.
+   They are listed top down (SIDES), seven on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
+   AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that switches between KINGS.3500D and NAPOLEON.3500D (each
+   visit starts on KINGS.3500D); on the right EXE_TPDP.100D, EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
+   SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
    a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and
-   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, about 31 ms; DAYS-i to 11, about 105 ms. Loads as a plain script after
+   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
+   to 10, about 30 ms. Loads as a plain script after
    nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
   "use strict";
@@ -64,6 +70,10 @@
            detail: "Ztp 74280/7 · 1000/7 d", formula: "(TNLDY − 74280/7) / (1000/7 days)" },
     daysi: { name: "DAYS-i", ztp: Yg.frac("-2946061.739"), ztpText: "−2946061.739", unit: [2800000n, 23n], places: 11,
              detail: "Ztp −2946061.739 · 2800000/23 d", formula: "(TNLDY + 2946061.739) / (2800000/23 days)" },
+    kgs: { name: "KINGS.3500D", ztp: Yg.frac("-59661.95687"), ztpText: "−59661.95687", unit: [3500n, 1n], places: 10,
+           formula: "(TNLDY + 59661.95687) / 3500" },
+    np: { name: "NAPOLEON.3500D", ztp: Yg.frac("-82936.95687"), ztpText: "−82936.95687", unit: [3500n, 1n], places: 10,
+          formula: "(TNLDY + 82936.95687) / 3500" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -75,22 +85,24 @@
   /* Every instant (epoch ms) at which a clock reads 0. */
   const zeros = c => Yg.instantsOfFrac(c.ztp[0], c.ztp[1]);
 
-  /* The corners that switch, each through its clocks in turn; every visit starts on the first. */
-  const SWITCH = { tl: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj], tr: [CLOCKS.exe, CLOCKS.execd, CLOCKS.hbwmi, CLOCKS.stq],
-                   bl: [CLOCKS.end, CLOCKS.circ, CLOCKS.daysi], br: [CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
+  /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
+     turn; every visit starts on the first. */
+  const SIDES = { left: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np]],
+                  right: [CLOCKS.exe, CLOCKS.execd, CLOCKS.hbwmi, CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
-  const api = { CLOCKS, SWITCH, fixed, read, zeros };
+  const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;
   if (typeof module === "object" && module && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
 
-  // ---- the page: the buttons #clock-tl, #clock-tr, #clock-bl and #clock-br, each with .name, .value and .detail
+  // ---- the page: #clocks-left and #clocks-right, inside #clocks, each given its clocks here, top down: a .clock
+  //      #clock-<key> (tnldy, exe, …) with a .name, a .value and a .detail; one that switches is a button, its id
+  //      naming each of its clocks (#clock-kgs-np)
   const $ = id => document.getElementById(id);
-  const box = { tl: $("clock-tl"), tr: $("clock-tr"), bl: $("clock-bl"), br: $("clock-br") };
-  if (!box.tl || !box.tr || !box.bl || !box.br) return;
-  const all = [box.tl, box.tr, box.bl, box.br];
+  const wrap = $("clocks"), side = { left: $("clocks-left"), right: $("clocks-right") };
+  if (!wrap || !side.left || !side.right) return;
   const part = (el, cls) => el.querySelector("." + cls);
-  const shown = { tl: 0, tr: 0, bl: 0, br: 0 }, cur = k => SWITCH[k][shown[k]], next = k => (shown[k] + 1) % SWITCH[k].length;
+  const keyOf = new Map(Object.entries(CLOCKS).map(([k, c]) => [c, k]));
 
   function describe(el, c) {
     const name = part(el, "name");
@@ -112,62 +124,66 @@
     el.title = `${c.name}${c.aka ? " (" + c.aka + ")" : ""} = ${c.formula || `(TNLDY − ${c.ztpText}) / 100`}` +
       (c.ztp[0] === 0n ? "" : `; it reads 0 at ${zeros(c).map(ms => Yg.nsukka(ms)).join(" and ")} Nsukka`);
   }
-  function show(k) {
-    const el = box[k];
-    describe(el, cur(k));
+  /* A box shows its clock; one that switches also names the clock a press moves it to. */
+  function show(box) {
+    const { el, clocks } = box;
+    describe(el, clocks[box.at]);
+    if (clocks.length < 2) return;
     const swap = document.createElement("span");
     swap.className = "swap"; swap.setAttribute("aria-hidden", "true"); swap.textContent = "⇄";
     part(el, "name").append(swap);
-    el.title += `. Press to show ${SWITCH[k][next(k)].name}.`;
-    if (SWITCH[k].length === 2) el.setAttribute("aria-pressed", String(shown[k] === 1));  // a toggle; three is a cycle
+    el.title += `. Press to show ${clocks[(box.at + 1) % clocks.length].name}.`;
+    if (clocks.length === 2) el.setAttribute("aria-pressed", String(box.at === 1));  // a toggle; three would be a cycle
   }
 
-  const value = Object.fromEntries(Object.entries(box).map(([k, el]) => [k, part(el, "value")]));
-  const nsukka = part(box.tl, "detail");
+  const boxes = [];                                               // each with its clocks, the one shown (at) and its .value
+  for (const [s, list] of Object.entries(SIDES)) for (const entry of list) {
+    const clocks = [].concat(entry), el = document.createElement(clocks.length > 1 ? "button" : "div");
+    el.className = "clock"; el.id = "clock-" + clocks.map(c => keyOf.get(c)).join("-");
+    for (const cls of ["name", "value", "detail"]) el.append(Object.assign(document.createElement("span"), { className: cls }));
+    const box = { el, clocks, at: 0, value: part(el, "value") };
+    box.value.setAttribute("role", "timer");
+    if (clocks.length > 1) {
+      el.type = "button";
+      el.addEventListener("click", () => { box.at = (box.at + 1) % clocks.length; show(box); render(); });
+    }
+    show(box);
+    side[s].append(el);
+    boxes.push(box);
+  }
+  const tnldy = $("clock-tnldy"), nsukka = part(tnldy, "detail");
+  nsukka.setAttribute("role", "timer");
   let recal = 0;
   function render() {
-    const now = Date.now(), num = Yg.zOf(now).num;                // one instant for all four
-    for (const k of Object.keys(SWITCH)) value[k].textContent = read(cur(k), num);
-    if (cur("tl") === CLOCKS.tnldy) nsukka.textContent = "Nsukka " + Yg.nsukka(now).slice(0, 19);
-    if (now >= recal) { recal = Yg.nextRecalibration(now).at; show("tl"); }  // TNLDY's tooltip names the next one
+    const now = Date.now(), num = Yg.zOf(now).num;                // one instant for them all
+    for (const b of boxes) b.value.textContent = read(b.clocks[b.at], num);
+    nsukka.textContent = "Nsukka " + Yg.nsukka(now).slice(0, 19);
+    if (now >= recal) { recal = Yg.nextRecalibration(now).at; describe(tnldy, CLOCKS.tnldy); }  // its tooltip names the next one
   }
   const tick = () => { if (!document.hidden) render(); };
 
-  /* At the corners of the window while the page's column leaves room beside them. Otherwise (.stacked) the page
-     keeps their height free above and below its column; and if the page is then taller than the window
-     (.scrolls), they stand at the corners of the page itself, so that none of them covers the column. */
+  /* Down the sides of the window, from the top, while the page's column leaves room beside them (and if they are
+     taller than the window, the page scrolls to the rest). Otherwise (.stacked) below the column, the left list
+     beside the right. */
   const column = ["h1", ".dial", ".panel"].map(s => document.querySelector(s)), GAP = 12;
   let pending = 0;
   function place() {
     pending = 0;
-    const b = document.body, d = document.documentElement;
-    b.classList.remove("stacked", "scrolls");
-    b.style.paddingTop = b.style.paddingBottom = "";
+    const b = document.body;
+    b.classList.remove("stacked");
     const cols = column.map(e => e.getBoundingClientRect());
     const left = Math.min(...cols.map(r => r.left)), right = Math.max(...cols.map(r => r.right));
-    const [tl, tr, bl, br] = all.map(e => e.getBoundingClientRect());
-    if (Math.max(tl.right, bl.right) + GAP <= left && Math.min(tr.left, br.left) - GAP >= right) return;
-    b.classList.add("stacked");
-    const top = parseFloat(getComputedStyle(box.tl).top), bottom = parseFloat(getComputedStyle(box.bl).bottom);
-    const keep = () => {
-      b.style.paddingTop = Math.ceil(top + Math.max(box.tl.offsetHeight, box.tr.offsetHeight) + GAP) + "px";
-      b.style.paddingBottom = Math.ceil(bottom + Math.max(box.bl.offsetHeight, box.br.offsetHeight) + GAP) + "px";
-    };
-    keep();
-    if (d.scrollHeight > d.clientHeight) { b.classList.add("scrolls"); keep(); }  // a scrollbar may narrow them
+    if (side.left.getBoundingClientRect().right + GAP > left || side.right.getBoundingClientRect().left - GAP < right)
+      b.classList.add("stacked");
   }
   const soon = () => { if (!pending) pending = requestAnimationFrame(place); };
 
-  for (const k of Object.keys(SWITCH)) {
-    box[k].addEventListener("click", () => { shown[k] = next(k); show(k); render(); });
-    show(k);
-  }
   render();
-  all.forEach(el => { el.hidden = false; });
+  wrap.hidden = false;
   place();
   setInterval(tick, 100);
   document.addEventListener("visibilitychange", tick);
   addEventListener("resize", soon);
-  if (root.ResizeObserver) { const ro = new ResizeObserver(soon); [...all, ...column].forEach(el => ro.observe(el)); }
+  if (root.ResizeObserver) { const ro = new ResizeObserver(soon); [document.body, ...column].forEach(el => ro.observe(el)); }
 })(typeof globalThis !== "undefined" ? globalThis : this,
    typeof NsukkaYg !== "undefined" ? NsukkaYg : require("./nsukka-yg-clock.js"));

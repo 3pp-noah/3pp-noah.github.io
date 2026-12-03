@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with fifteen clocks down its sides and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with sixteen clocks down its sides and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,9 +23,9 @@ directly. No build step, no dependencies.
 
 ## The clocks down the sides
 
-Fifteen clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
-down, seven boxes to a side, in the order of this table; the seventh on the left is a button that switches between
-KINGS.3500D and NAPOLEON.3500D.
+Sixteen clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
+down, seven boxes to a side, in the order of this table; the seventh on the left is a button that steps through
+KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL350D.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
@@ -37,6 +37,7 @@ KINGS.3500D and NAPOLEON.3500D.
 | left | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
 | left | **KINGS.3500D** | (TNLDY + 59661.95687) / 3500 | 1806-06-27 11:28:11.649 |
 | left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
+| left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL350D** | (TNLDY − 8625) / 350 | 1993-06-18 18:46:57.391 |
 | right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
 | right | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
 | right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
@@ -69,14 +70,20 @@ KINGS.3500D and NAPOLEON.3500D.
   and `*napoleon-entering3500d-by-tnldy*` (`kgs3500-by-tnldy` and `np3500-by-tnldy` in `calc01` and `calc02`, "KINGS.3500D"
   and "NAPOLEON.3500D" in `crf0`), (TNLDY − Ztp) / 3500 with Ztp −59661.95687 and −82936.95687. NAPOLEON.3500D always
   reads KINGS.3500D + 6.65, `sfo36`'s `*Ynapoleon*`.
+- **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL350D** (2026-12-03) is the author's short name, used on this page only, for
+  the engine's own 350-day clock in `sfo36`,
+  `*the-symbolic-synodic-period-of-venus-a-time-of-the-gentiles-as-read-from-kings-leaving3500d-and-containing-the-seventy-weeks-of-daniel350d*`
+  ("THE SYMBOLIC SYNODIC PERIOD OF VENUS A TIME OF THE GENTILES AS READ FROM KINGS LEAVING3500D AND CONTAINING THE
+  SEVENTY WEEKS OF DANIEL 350D"): (TNLDY − 8625) / 350. The engine keeps its full name.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
 - **Shown at once, top down.** Every box shows its clock all the time. The seventh on the left is a button: pressing
-  it switches between KINGS.3500D and NAPOLEON.3500D, and each visit starts with KINGS.3500D. Until 2026-12-03 the
+  it steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL350D and back to KINGS.3500D,
+  and each visit starts with KINGS.3500D. Until 2026-12-03 the
   clocks stood at the four corners of the page, three or four to a corner, and each corner was pressed to step through
   its clocks.
 - **Precision.** TNLDY is shown to 6 decimals and a 100-day clock to 8, both a step of 86.4 ms;
-  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10, about 30 ms. The readings are exact (integer arithmetic
+  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL350D to 9, both about 30 ms. The readings are exact (integer arithmetic
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
 - **Placement.** Where the window leaves room beside the dial and the panel below it, the two lists stand down the

@@ -8,9 +8,10 @@
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
    being 5 yJ apart, they always differ by exactly 5. SHULAM-THE-QUEEN.1000D/7 is the author's name for the engine's SDQ clock (sfo06),
    (TNLDY - Ztp) / (1000/7 days). KINGS.3500D and NAPOLEON.3500D are the engine's 3500-day clocks (sfo36),
-   (TNLDY - Ztp) / 3500; NAPOLEON.3500D always reads KINGS.3500D + 6.65. SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D is
-   the author's short name, on this page only, for sfo36's 350-day clock *the-symbolic-synodic-period-of-venus-a-time-of-
-   the-gentiles-as-read-from-kings-leaving3500d-and-containing-the-seventy-weeks-of-daniel350d*, (TNLDY - Ztp) / 350.
+   (TNLDY - Ztp) / 3500; NAPOLEON.3500D always reads KINGS.3500D + 6.65. SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D is
+   the author's 35-day clock (2026-12-05; .350D, a 350-day clock, before), on this page only, at the Ztp of sfo36's
+   350-day clock *the-symbolic-synodic-period-of-venus-a-time-of-the-gentiles-as-read-from-kings-leaving3500d-and-
+   containing-the-seventy-weeks-of-daniel350d*: (TNLDY - Ztp) / 35, ten times that clock's reading.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -33,13 +34,14 @@
                                                           kgs3500-by-tnldy, crf0 "on KINGS.3500D"
      NAPOLEON.3500D                        Ztp −82936.95687, unit 3500 d: sfo36 *napoleon-entering3500d-by-tnldy*,
                                                           calc01/calc02 np3500-by-tnldy, crf0 "on NAPOLEON.3500D"
-     SYNODIC-PERIOD-CONTAINING-70WKS-      Ztp 8625, unit 350 d: sfo36 *the-symbolic-synodic-period-of-venus-a-time-of-the-
-       OF-DANIEL.350D                                     gentiles-as-read-from-kings-leaving3500d-and-containing-the-seventy-weeks-of-
-                                                          daniel350d-by-tnldy*, named by the author (2026-12-03)
+     SYNODIC-PERIOD-CONTAINING-70WKS-      Ztp 8625, unit 35 d (the author's, 2026-12-05), at the Ztp of sfo36's 350-day
+       OF-DANIEL.35D                                      *the-symbolic-synodic-period-of-venus-a-time-of-the-gentiles-as-read-from-
+                                                          kings-leaving3500d-and-containing-the-seventy-weeks-of-daniel350d-by-tnldy*;
+                                                          named by the author (2026-12-03)
 
    They are listed top down (SIDES), seven on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
    AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D, NAPOLEON.3500D and
-   SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D (each visit starts on KINGS.3500D); on the right EXE_TPDP.100D,
+   SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right EXE_TPDP.100D,
    EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and
    HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ), SHULAM-THE-QUEEN.1000D/7,
    DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
@@ -48,7 +50,7 @@
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
    a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and the three
    HEM-BOSS yJ clocks to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
-   to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D to 9, both about 30 ms. Loads as a plain script after
+   to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D to 8, both about 30 ms. Loads as a plain script after
    nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
   "use strict";
@@ -90,8 +92,8 @@
            formula: "(TNLDY + 59661.95687) / 3500" },
     np: { name: "NAPOLEON.3500D", ztp: Yg.frac("-82936.95687"), ztpText: "−82936.95687", unit: [3500n, 1n], places: 10,
           formula: "(TNLDY + 82936.95687) / 3500" },
-    syn: { name: "SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D", ztp: Yg.frac("8625"), ztpText: "8625", unit: [350n, 1n],
-           places: 9, formula: "(TNLDY − 8625) / 350" },
+    syn: { name: "SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D", ztp: Yg.frac("8625"), ztpText: "8625", unit: [35n, 1n],
+           places: 8, formula: "(TNLDY − 8625) / 35" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction

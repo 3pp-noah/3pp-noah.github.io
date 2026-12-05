@@ -23,9 +23,10 @@ directly. No build step, no dependencies.
 
 ## The clocks down the sides
 
-Sixteen clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
+Eighteen clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
 down, seven boxes to a side, in the order of this table; the seventh on the left is a button that steps through
-KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D.
+KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D, and the third on the right is a button
+that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
@@ -41,6 +42,8 @@ KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D.
 | right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
 | right | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
 | right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
+| right, pressed | **HEM-BOSS_HSOTP_EARLY_START.YJ** | (TNLDY − 17112.8) / 360 | 2016-09-13 13:58:57.391 |
+| right, pressed again | **HEM-BOSS_HSOTP_LATE_FINISH.YJ** | (TNLDY − 18912.8) / 360 | 2021-08-19 11:53:44.348 |
 | right | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
 | right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
 | right | **ARM_CDOWN.100D** | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
@@ -60,6 +63,10 @@ KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D.
 - **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D, is also the author's (2026-12-02): a yJ clock,
   (TNLDY − 18794.7) / 360. The engine's nearest Ztp is 18794.8 (`sfo11` HEM_BOSS.100D setting 0 and `sfo30`
   "ON THE MONEY1", a 360D map); HEM-BOSS.100D's own Ztp is 18793.8.
+- **HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ** are the author's too (2026-12-05): yJ clocks at
+  the entry (Ztp 17112.8) and the exit (Ztp 18912.8) of the author's 1800-day hypersurface, HSotP_RoP_LR&R, applied to
+  HEM-BOSS.YJ|YG. 1800 days being 5 yJ, the first always reads the second + 5. `sfo11`'s EXIT_…_HEM_BOSS.YJ (360D) has
+  the same Ztp and unit as the second.
 - **SHULAM-THE-QUEEN.1000D/7** (2026-12-03) is the author's name for the engine's own SDQ clock, `sfo06`'s
   `*sdq-philippians212b13-fulfilled-in-sos-ie-work-out-your-own-salvation-becomes-the-shulamite1000ddiv7*`
   ("SDQ PHILIPPIANS212B13 FULFILLED IN SOS IE WORK OUT YOUR OWN SALVATION BECOMES THE SHULAMITE"):
@@ -79,11 +86,13 @@ KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D.
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
 - **Shown at once, top down.** Every box shows its clock all the time. The seventh on the left is a button: pressing
   it steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D and back to KINGS.3500D,
-  and each visit starts with KINGS.3500D. Until 2026-12-03 the
+  and each visit starts with KINGS.3500D. The third on the right is a button too: it steps through
+  HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (since 2026-12-05),
+  and each visit starts with HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ. Until 2026-12-03 the
   clocks stood at the four corners of the page, three or four to a corner, and each corner was pressed to step through
   its clocks.
 - **Precision.** TNLDY is shown to 6 decimals and a 100-day clock to 8, both a step of 86.4 ms;
-  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D to 9, both about 30 ms. The readings are exact (integer arithmetic
+  SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and the three HEM-BOSS yJ clocks to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D to 9, both about 30 ms. The readings are exact (integer arithmetic
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
 - **Placement.** Where the window leaves room beside the dial and the panel below it, the two lists stand down the

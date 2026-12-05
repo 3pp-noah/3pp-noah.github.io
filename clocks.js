@@ -1,10 +1,12 @@
-/* The sixteen clocks down the sides of the 3PP-NOAH page.
+/* The eighteen clocks down the sides of the 3PP-NOAH page.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Seven are 100-day clocks, each
    reading (TNLDY - Ztp) / 100: four of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
-   yJ clock, (TNLDY - Ztp) / 360. SHULAM-THE-QUEEN.1000D/7 is the author's name for the engine's SDQ clock (sfo06),
+   yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
+   and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
+   being 5 yJ apart, they always differ by exactly 5. SHULAM-THE-QUEEN.1000D/7 is the author's name for the engine's SDQ clock (sfo06),
    (TNLDY - Ztp) / (1000/7 days). KINGS.3500D and NAPOLEON.3500D are the engine's 3500-day clocks (sfo36),
    (TNLDY - Ztp) / 3500; NAPOLEON.3500D always reads KINGS.3500D + 6.65. SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D is
    the author's short name, on this page only, for sfo36's 350-day clock *the-symbolic-synodic-period-of-venus-a-time-of-
@@ -21,6 +23,9 @@
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
        aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D             nearest Ztp is 18794.8 (sfo11 HEM_BOSS.100D setting 0;
                                                           sfo30 ON THE MONEY1, 360D); HEM-BOSS.100D's own is 18793.8
+     HEM-BOSS_HSOTP_EARLY_START.YJ         Ztp 17112.8  the author's (2026-12-05); unit yJ = 360 d; the hypersurface's entry
+     HEM-BOSS_HSOTP_LATE_FINISH.YJ         Ztp 18912.8  the author's (2026-12-05); unit yJ = 360 d; its exit, where sfo11's
+                                                          EXIT_…_HEM_BOSS.YJ (360D) also stands
      SHULAM-THE-QUEEN.1000D/7              Ztp 74280/7 = (+ 10611 (/ 3 7)), unit 1000/7 d; named by the author (2026-12-03).
                                                           sfo06 *sdq-philippians212b13-fulfilled-in-sos-ie-work-out-your-
                                                           own-salvation-becomes-the-shulamite1000ddiv7*
@@ -35,13 +40,14 @@
    They are listed top down (SIDES), seven on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
    AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D, NAPOLEON.3500D and
    SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D (each visit starts on KINGS.3500D); on the right EXE_TPDP.100D,
-   EXE_CDOWN.100D, HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and
-   WHIZZ-KIDS-BEAST.100D.
+   EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and
+   HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ), SHULAM-THE-QUEEN.1000D/7,
+   DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
-   a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and
-   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
+   a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and the three
+   HEM-BOSS yJ clocks to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
    to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.350D to 9, both about 30 ms. Loads as a plain script after
    nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
@@ -72,6 +78,10 @@
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
+    hbes: { name: "HEM-BOSS_HSOTP_EARLY_START.YJ", ztp: Yg.frac("17112.8"), ztpText: "17112.8", unit: [360n, 1n], places: 9,
+            formula: "(TNLDY − 17112.8) / 360" },
+    hblf: { name: "HEM-BOSS_HSOTP_LATE_FINISH.YJ", ztp: Yg.frac("18912.8"), ztpText: "18912.8", unit: [360n, 1n], places: 9,
+            formula: "(TNLDY − 18912.8) / 360" },
     stq: { name: "SHULAM-THE-QUEEN.1000D/7", ztp: [74280n, 7n], ztpText: "74280/7", unit: [1000n, 7n],
            detail: "Ztp 74280/7 · 1000/7 d", formula: "(TNLDY − 74280/7) / (1000/7 days)" },
     daysi: { name: "DAYS-i", ztp: Yg.frac("-2946061.739"), ztpText: "−2946061.739", unit: [2800000n, 23n], places: 11,
@@ -96,7 +106,8 @@
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
   const SIDES = { left: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
-                  right: [CLOCKS.exe, CLOCKS.execd, CLOCKS.hbwmi, CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
+                  right: [CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf], CLOCKS.stq, CLOCKS.dnps,
+                          CLOCKS.armcd, CLOCKS.wkb] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;
@@ -105,7 +116,7 @@
 
   // ---- the page: #clocks-left and #clocks-right, inside #clocks, each given its clocks here, top down: a .clock
   //      #clock-<key> (tnldy, exe, …) with a .name, a .value and a .detail; one that switches is a button, its id
-  //      naming each of its clocks (#clock-kgs-np-syn)
+  //      naming each of its clocks (#clock-kgs-np-syn, #clock-hbwmi-hbes-hblf)
   const $ = id => document.getElementById(id);
   const wrap = $("clocks"), side = { left: $("clocks-left"), right: $("clocks-right") };
   if (!wrap || !side.left || !side.right) return;

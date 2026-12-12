@@ -1,8 +1,8 @@
-/* The eighteen clocks down the sides of the 3PP-NOAH page.
+/* The twenty-one clocks down the sides of the 3PP-NOAH page.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
-   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Seven are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: four of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
+   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Nine are 100-day clocks, each
+   reading (TNLDY - Ztp) / 100: six of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
@@ -11,7 +11,11 @@
    (TNLDY - Ztp) / 3500; NAPOLEON.3500D always reads KINGS.3500D + 6.65. SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D is
    the author's 35-day clock (2026-12-05; .350D, a 350-day clock, before), on this page only, at the Ztp of sfo36's
    350-day clock *the-symbolic-synodic-period-of-venus-a-time-of-the-gentiles-as-read-from-kings-leaving3500d-and-
-   containing-the-seventy-weeks-of-daniel350d*: (TNLDY - Ztp) / 35, ten times that clock's reading.
+   containing-the-seventy-weeks-of-daniel350d*: (TNLDY - Ztp) / 35, ten times that clock's reading. MY_SALVATION.YJ is
+   the author's name, on this page only, for sfo21's yJ clock *saved-and50yj-lock-to-the-vision-yj* (crf0's SVD.YJ),
+   (TNLDY - Ztp) / 360 with Ztp = (10000/48.3)·38.325 = 182500/23. MANCHILD_BORN_EASTER.100D and
+   MANCHILD_BORN_CHRISTMAS.100D are the author's names, on this page only, for sfo43's *manchild-born-easter-…-earth100d*
+   and *manchild-born-christmas-…-earth100d*; their Ztps are 10 days apart, so CHRISTMAS always reads EASTER + 0.1.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -38,18 +42,29 @@
        OF-DANIEL.35D                                      *the-symbolic-synodic-period-of-venus-a-time-of-the-gentiles-as-read-from-
                                                           kings-leaving3500d-and-containing-the-seventy-weeks-of-daniel350d-by-tnldy*;
                                                           named by the author (2026-12-03)
+     MY_SALVATION.YJ                       Ztp 182500/23 = (10000/48.3)·38.325, unit yJ = 360 d: sfo21 *saved-and50yj-lock-
+                                                          to-the-vision-yj-by-tnldy*, crf0 "on SVD.YJ"; named by the author (2026-12-12)
+     MANCHILD_BORN_EASTER.100D             Ztp 15999    sfo43 *manchild-born-easter-sun-and-moon-clothed-woman-flees-great-
+                                                          wrath-of-red-dragon-as-devil-comes-to-earth100d-by-tnldy*; named by
+                                                          the author (2026-12-12)
+     MANCHILD_BORN_CHRISTMAS.100D          Ztp 15989    sfo43 *manchild-born-christmas-sun-and-moon-clothed-woman-flees-great-
+                                                          wrath-of-red-dragon-as-devil-comes-to-earth100d-by-tnldy*; named by
+                                                          the author (2026-12-12)
 
-   They are listed top down (SIDES), seven on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
+   They are listed top down (SIDES), eight on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
    AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D, NAPOLEON.3500D and
-   SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right EXE_TPDP.100D,
+   SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D), then MY_SALVATION.YJ; on the right
+   EXE_TPDP.100D,
    EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and
    HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ), SHULAM-THE-QUEEN.1000D/7,
-   DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D.
+   DNPS.100D, ARM_CDOWN.100D, WHIZZ-KIDS-BEAST.100D, then a button that switches between MANCHILD_BORN_EASTER.100D and
+   MANCHILD_BORN_CHRISTMAS.100D (each visit starts on EASTER). Where the lists stand below the dial (.stacked), these
+   last two head their lists instead (HEADS), in the space under the panel.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
-   a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ and the three
-   HEM-BOSS yJ clocks to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
+   a step of 86.4 ms; SHULAM-THE-QUEEN.1000D/7 also to 8, 864/7 ≈ 123 ms; TNL.YG, TNL.YJ, MY_SALVATION.YJ and the
+   three HEM-BOSS yJ clocks to 9, about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D
    to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D to 8, both about 30 ms. Loads as a plain script after
    nsukka-yg-clock.js (window.HubClocks), or through require(). */
 (function (root, Yg) {
@@ -94,6 +109,11 @@
           formula: "(TNLDY + 82936.95687) / 3500" },
     syn: { name: "SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D", ztp: Yg.frac("8625"), ztpText: "8625", unit: [35n, 1n],
            places: 8, formula: "(TNLDY − 8625) / 35" },
+    mysal: { name: "MY_SALVATION.YJ", ztp: [182500n, 23n], ztpText: "182500/23", unit: [360n, 1n], places: 9,
+             detail: "Ztp 182500/23 = " + fixed(182500n, 23n, 6) + "…",
+             formula: "(TNLDY − 182500/23) / 360, with 182500/23 = (10000/48.3)·38.325" },
+    mbe: { name: "MANCHILD_BORN_EASTER.100D", ztp: Yg.frac("15999"), ztpText: "15999" },
+    mbc: { name: "MANCHILD_BORN_CHRISTMAS.100D", ztp: Yg.frac("15989"), ztpText: "15989" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -107,18 +127,22 @@
 
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
-  const SIDES = { left: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
+  const SIDES = { left: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi,
+                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], CLOCKS.mysal],
                   right: [CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf], CLOCKS.stq, CLOCKS.dnps,
-                          CLOCKS.armcd, CLOCKS.wkb] };
+                          CLOCKS.armcd, CLOCKS.wkb, [CLOCKS.mbe, CLOCKS.mbc]] };
+  /* The boxes (by their first clock) that head their list where the lists stand below the dial (.stacked), in the space
+     under the panel; beside the dial they close it. */
+  const HEADS = [CLOCKS.mysal, CLOCKS.mbe];
 
-  const api = { CLOCKS, SIDES, fixed, read, zeros };
+  const api = { CLOCKS, SIDES, HEADS, fixed, read, zeros };
   root.HubClocks = api;
   if (typeof module === "object" && module && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
 
   // ---- the page: #clocks-left and #clocks-right, inside #clocks, each given its clocks here, top down: a .clock
   //      #clock-<key> (tnldy, exe, …) with a .name, a .value and a .detail; one that switches is a button, its id
-  //      naming each of its clocks (#clock-kgs-np-syn, #clock-hbwmi-hbes-hblf)
+  //      naming each of its clocks (#clock-kgs-np-syn, #clock-hbwmi-hbes-hblf, #clock-mbe-mbc); a head box is also .head
   const $ = id => document.getElementById(id);
   const wrap = $("clocks"), side = { left: $("clocks-left"), right: $("clocks-right") };
   if (!wrap || !side.left || !side.right) return;
@@ -160,7 +184,7 @@
   const boxes = [];                                               // each with its clocks, the one shown (at) and its .value
   for (const [s, list] of Object.entries(SIDES)) for (const entry of list) {
     const clocks = [].concat(entry), el = document.createElement(clocks.length > 1 ? "button" : "div");
-    el.className = "clock"; el.id = "clock-" + clocks.map(c => keyOf.get(c)).join("-");
+    el.className = HEADS.includes(clocks[0]) ? "clock head" : "clock"; el.id = "clock-" + clocks.map(c => keyOf.get(c)).join("-");
     for (const cls of ["name", "value", "detail"]) el.append(Object.assign(document.createElement("span"), { className: cls }));
     const box = { el, clocks, at: 0, value: part(el, "value") };
     box.value.setAttribute("role", "timer");
@@ -185,7 +209,7 @@
 
   /* Down the sides of the window, from the top, while the page's column leaves room beside them (and if they are
      taller than the window, the page scrolls to the rest). Otherwise (.stacked) below the column, the left list
-     beside the right. */
+     beside the right, each headed by its .head box. */
   const column = ["h1", ".dial", ".panel"].map(s => document.querySelector(s)), GAP = 12;
   let pending = 0;
   function place() {

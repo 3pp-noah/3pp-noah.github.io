@@ -1,4 +1,4 @@
-/* The twenty-one clocks down the sides of the 3PP-NOAH page.
+/* The twenty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Nine are 100-day clocks, each
@@ -51,15 +51,14 @@
                                                           wrath-of-red-dragon-as-devil-comes-to-earth100d-by-tnldy*; named by
                                                           the author (2026-12-12)
 
-   They are listed top down (SIDES), eight on each side: on the left TNLDY, TNL.YG, TNL.YJ, END_IE_PURPOSE.100D,
-   AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D, NAPOLEON.3500D and
-   SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D), then MY_SALVATION.YJ; on the right
-   EXE_TPDP.100D,
-   EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and
-   HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ), SHULAM-THE-QUEEN.1000D/7,
-   DNPS.100D, ARM_CDOWN.100D, WHIZZ-KIDS-BEAST.100D, then a button that switches between MANCHILD_BORN_EASTER.100D and
-   MANCHILD_BORN_CHRISTMAS.100D (each visit starts on EASTER). Where the lists stand below the dial (.stacked), these
-   last two head their lists instead (HEADS), in the space under the panel.
+   They are listed top down (SIDES), eight in each list: on the left MY_SALVATION.YJ, TNLDY, TNL.YG, TNL.YJ,
+   END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D,
+   NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right a
+   button that switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (each visit starts on
+   EASTER), EXE_TPDP.100D, EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
+   HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ),
+   SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
+   arrangement: the two lists below the dial and its panel, the left beside the right.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
    BigInts, shown floored, as a clock shows the tick it has reached: TNLDY to 6 places and a 100-day clock to 8, both
@@ -127,22 +126,19 @@
 
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
-  const SIDES = { left: [CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi,
-                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], CLOCKS.mysal],
-                  right: [CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf], CLOCKS.stq, CLOCKS.dnps,
-                          CLOCKS.armcd, CLOCKS.wkb, [CLOCKS.mbe, CLOCKS.mbc]] };
-  /* The boxes (by their first clock) that head their list where the lists stand below the dial (.stacked), in the space
-     under the panel; beside the dial they close it. */
-  const HEADS = [CLOCKS.mysal, CLOCKS.mbe];
+  const SIDES = { left: [CLOCKS.mysal, CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi,
+                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
+                  right: [[CLOCKS.mbe, CLOCKS.mbc], CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
+                          CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
-  const api = { CLOCKS, SIDES, HEADS, fixed, read, zeros };
+  const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;
   if (typeof module === "object" && module && module.exports) module.exports = api;
   if (typeof document === "undefined") return;
 
   // ---- the page: #clocks-left and #clocks-right, inside #clocks, each given its clocks here, top down: a .clock
   //      #clock-<key> (tnldy, exe, …) with a .name, a .value and a .detail; one that switches is a button, its id
-  //      naming each of its clocks (#clock-kgs-np-syn, #clock-hbwmi-hbes-hblf, #clock-mbe-mbc); a head box is also .head
+  //      naming each of its clocks (#clock-kgs-np-syn, #clock-hbwmi-hbes-hblf, #clock-mbe-mbc)
   const $ = id => document.getElementById(id);
   const wrap = $("clocks"), side = { left: $("clocks-left"), right: $("clocks-right") };
   if (!wrap || !side.left || !side.right) return;
@@ -184,7 +180,7 @@
   const boxes = [];                                               // each with its clocks, the one shown (at) and its .value
   for (const [s, list] of Object.entries(SIDES)) for (const entry of list) {
     const clocks = [].concat(entry), el = document.createElement(clocks.length > 1 ? "button" : "div");
-    el.className = HEADS.includes(clocks[0]) ? "clock head" : "clock"; el.id = "clock-" + clocks.map(c => keyOf.get(c)).join("-");
+    el.className = "clock"; el.id = "clock-" + clocks.map(c => keyOf.get(c)).join("-");
     for (const cls of ["name", "value", "detail"]) el.append(Object.assign(document.createElement("span"), { className: cls }));
     const box = { el, clocks, at: 0, value: part(el, "value") };
     box.value.setAttribute("role", "timer");
@@ -207,28 +203,9 @@
   }
   const tick = () => { if (!document.hidden) render(); };
 
-  /* Down the sides of the window, from the top, while the page's column leaves room beside them (and if they are
-     taller than the window, the page scrolls to the rest). Otherwise (.stacked) below the column, the left list
-     beside the right, each headed by its .head box. */
-  const column = ["h1", ".dial", ".panel"].map(s => document.querySelector(s)), GAP = 12;
-  let pending = 0;
-  function place() {
-    pending = 0;
-    const b = document.body;
-    b.classList.remove("stacked");
-    const cols = column.map(e => e.getBoundingClientRect());
-    const left = Math.min(...cols.map(r => r.left)), right = Math.max(...cols.map(r => r.right));
-    if (side.left.getBoundingClientRect().right + GAP > left || side.right.getBoundingClientRect().left - GAP < right)
-      b.classList.add("stacked");
-  }
-  const soon = () => { if (!pending) pending = requestAnimationFrame(place); };
-
   render();
   wrap.hidden = false;
-  place();
   setInterval(tick, 100);
   document.addEventListener("visibilitychange", tick);
-  addEventListener("resize", soon);
-  if (root.ResizeObserver) { const ro = new ResizeObserver(soon); [document.body, ...column].forEach(el => ro.observe(el)); }
 })(typeof globalThis !== "undefined" ? globalThis : this,
    typeof NsukkaYg !== "undefined" ? NsukkaYg : require("./nsukka-yg-clock.js"));

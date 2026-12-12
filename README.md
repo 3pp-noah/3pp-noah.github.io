@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with twenty-one clocks down its sides and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with twenty-one clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -21,17 +21,18 @@ directly. No build step, no dependencies.
 | ALIEN CORRIDOR | https://nth-member.github.io/alien-corridor/ |
 | JOMO SFO-WAM | https://3pp-noah.github.io/jomo-sfo-wam/ — repository 3pp-noah/jomo-sfo-wam |
 
-## The clocks down the sides
+## The clocks below the dial
 
-Twenty-one clocks run down the two sides of the page, all read at one instant, ten times a second. They are listed top
-down, eight boxes to a side, in the order of this table; the seventh on the left is a button that steps through
-KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D, the third on the right is a button
-that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, and
-the eighth on the right is a button that switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D.
-Where the lists stand below the dial (on phones), each list's eighth box heads it instead, in the space under the panel.
+Twenty-one clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has eight boxes, top down in the order of this table. The first on the right is a button that
+switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D, the fourth on the right one that steps
+through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, and the
+eighth on the left one that steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D.
+Phones and computers show the same arrangement.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
+| left | **MY_SALVATION.YJ** | (TNLDY − 182500/23) / 360 | 1991-07-29 00:00:00.000 |
 | left | **TNLDY** | TNLDY, read from Nsukka on the Yg clock | |
 | left | **TNL.YG** | TNLDY / Yg, Yg = 17640/48.3 days | |
 | left | **TNL.YJ** | TNLDY / yJ, yJ = 360 days | |
@@ -41,7 +42,8 @@ Where the lists stand below the dial (on phones), each list's eighth box heads i
 | left | **KINGS.3500D** | (TNLDY + 59661.95687) / 3500 | 1806-06-27 11:28:11.649 |
 | left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
 | left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D** | (TNLDY − 8625) / 35 | 1993-06-18 18:46:57.391 |
-| left (first on phones) | **MY_SALVATION.YJ** | (TNLDY − 182500/23) / 360 | 1991-07-29 00:00:00.000 |
+| right | **MANCHILD_BORN_EASTER.100D** | (TNLDY − 15999) / 100 | 2013-08-27 10:26:05.217 |
+| right, pressed | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
 | right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
 | right | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
 | right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
@@ -51,8 +53,6 @@ Where the lists stand below the dial (on phones), each list's eighth box heads i
 | right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
 | right | **ARM_CDOWN.100D** | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
 | right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
-| right (first on phones) | **MANCHILD_BORN_EASTER.100D** | (TNLDY − 15999) / 100 | 2013-08-27 10:26:05.217 |
-| right, pressed | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
@@ -100,11 +100,11 @@ Where the lists stand below the dial (on phones), each list's eighth box heads i
   The engine keeps the full names.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
-- **Shown at once, top down.** Every box shows its clock all the time. The seventh on the left is a button: pressing
+- **Shown at once, top down.** Every box shows its clock all the time. The eighth on the left is a button: pressing
   it steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D and back to KINGS.3500D,
-  and each visit starts with KINGS.3500D. The third on the right is a button too: it steps through
+  and each visit starts with KINGS.3500D. The fourth on the right is a button too: it steps through
   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (since 2026-12-05),
-  and each visit starts with HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ. The eighth on the right switches between
+  and each visit starts with HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ. The first on the right switches between
   MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (since 2026-12-12), and each visit starts with
   MANCHILD_BORN_EASTER.100D. Until 2026-12-03 the
   clocks stood at the four corners of the page, three or four to a corner, and each corner was pressed to step through
@@ -113,12 +113,11 @@ Where the lists stand below the dial (on phones), each list's eighth box heads i
   SHULAM-THE-QUEEN.1000D/7 also to 8, a step of 864/7 ≈ 123 ms; TNL.YG, TNL.YJ, MY_SALVATION.YJ and the three HEM-BOSS yJ clocks to 9, a step of about 31 ms; DAYS-i to 11, about 105 ms; KINGS.3500D and NAPOLEON.3500D to 10 and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D to 8, both about 30 ms. The readings are exact (integer arithmetic
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
-- **Placement.** Where the window leaves room beside the dial and the panel below it, the two lists stand down the
-  window's left and right edges, from the top; where a list is taller than the window, the page scrolls to the rest.
-  Otherwise (on phones) they stand below the panel, the left list beside the right, each headed by its eighth box
-  (MY_SALVATION.YJ on the left, the MANCHILD box on the right), which fills the space under "Choose a site."; there the
-  panel keeps no height in reserve, so choosing a site moves the clocks below it down.
-- `clocks.js` holds the definitions, the reading and the two lists (`SIDES`, with `HEADS`, the boxes that head them on phones). It also loads under Node
+- **Placement.** The two lists stand below the dial and its panel, the left beside the right, on phones and computers
+  alike (since 2026-12-12), with MY_SALVATION.YJ and the MANCHILD box on top. The panel keeps no height in reserve, so
+  the first row sits just under "Choose a site.", and choosing a site moves the clocks down. From 2026-12-03 to
+  2026-12-12, windows wide enough showed the lists down the window's left and right edges, beside the dial.
+- `clocks.js` holds the definitions, the reading and the two lists (`SIDES`). It also loads under Node
   (`require("./clocks.js")`), for checking.
 - `index.html` loads `clocks.js`, `nsukka-yg-clock.js` and `gpbs.js` with `?v=` and the first 8 hex digits of the
   file's SHA-256 (`sha256sum clocks.js | cut -c1-8`). Change it whenever the file changes: a browser keeps

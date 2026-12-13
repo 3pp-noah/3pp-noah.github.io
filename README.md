@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with twenty-one clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with twenty-three clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,16 +23,17 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Twenty-one clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. Each list has eight boxes, top down in the order of this table. The first on the right is a button that
-switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D, the fourth on the right one that steps
+Twenty-three clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has nine boxes, top down in the order of this table. The first on the right is a button that
+switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D, the fifth on the right one that steps
 through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, and the
-eighth on the left one that steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D.
+ninth on the left one that steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D.
 Phones and computers show the same arrangement.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
 | left | **MY_SALVATION.YJ** | (TNLDY − 182500/23) / 360 | 1991-07-29 00:00:00.000 |
+| left | **7TH_SEAL_SILENCE_HALF_HOUR.100D** | (TNLDY − 15491.8) / 100 | 2012-04-06 10:51:07.826 |
 | left | **TNLDY** | TNLDY, read from Nsukka on the Yg clock | |
 | left | **TNL.YG** | TNLDY / Yg, Yg = 17640/48.3 days | |
 | left | **TNL.YJ** | TNLDY / yJ, yJ = 360 days | |
@@ -44,6 +45,7 @@ Phones and computers show the same arrangement.
 | left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D** | (TNLDY − 8625) / 35 | 1993-06-18 18:46:57.391 |
 | right | **MANCHILD_BORN_EASTER.100D** | (TNLDY − 15999) / 100 | 2013-08-27 10:26:05.217 |
 | right, pressed | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
+| right | **1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 15672.8) / 100 | 2012-10-04 10:51:07.826 |
 | right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
 | right | **EXE_CDOWN.100D** | (TNLDY − 25931.8) / 100 | 2040-11-06 08:45:54.783 |
 | right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
@@ -58,7 +60,7 @@ Phones and computers show the same arrangement.
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
   recalibrated there each year, so that on 1 December all the clocks step together (+5/23 day on
   2026-12-01).
-- **Four of the 100-day clocks are the MDQNM engine's own** (six with the two MANCHILD clocks, below). Their Ztp values are the engine's (`EXE_TPDP.100D`,
+- **Four of the 100-day clocks are the MDQNM engine's own** (eight with the MANCHILD, 7TH_SEAL and 1ST_TRUMPET clocks, below). Their Ztp values are the engine's (`EXE_TPDP.100D`,
   `GOGID.100D` = `END_IE_PURPOSE_BIRTH.100D` and `END_IE_PURPOSE_CIRCUMSPECTION.100D` in `crf0`;
   `DNPS12052.100D` in `sfo16`). 17651.8, 22440 and 22692 are 14160 + 100·Y for REVOTT's Y = 34.918,
   82.80 and 85.32; DNPS.100D's Ztp is 33 Yg exactly, 277200/23 = 12052.173913… .
@@ -98,11 +100,17 @@ Phones and computers show the same arrangement.
   and `*manchild-born-christmas-sun-and-moon-clothed-woman-flees-great-wrath-of-red-dragon-as-devil-comes-to-earth100d*`
   (Ztp 15989). Their Ztps are 10 days apart, so MANCHILD_BORN_CHRISTMAS.100D always reads MANCHILD_BORN_EASTER.100D + 0.1.
   The engine keeps the full names.
+- **7TH_SEAL_SILENCE_HALF_HOUR.100D** and **1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** (2026-12-13) are the author's names, used on
+  this page only, for the engine's own 100-day clocks
+  `*seventh-seal-half-hour-of-silence-as144000-are-sealed-before-overwhelming-rebukes-on-gog-and-his-hordes-commence100d*`
+  in `sfo43` ("AT SEVENTH SEAL 144000 ARE SEALED…1/2 HOUR SILENCE BEFORE OVERWHELMING REBUKES ON GOG COMMENCE", Ztp 15491.8)
+  and `*first-trumpet-hail-fire-mingled-with-blood-cast-upon-earth100d*` in `sfo26` ("FIRST TRUMPET…HAIL FIRE MINGLED WITH
+  BLOOD CAST UPON EARTH", Ztp 15672.8). The engine keeps the full names.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.
-- **Shown at once, top down.** Every box shows its clock all the time. The eighth on the left is a button: pressing
+- **Shown at once, top down.** Every box shows its clock all the time. The ninth on the left is a button: pressing
   it steps through KINGS.3500D, NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D and back to KINGS.3500D,
-  and each visit starts with KINGS.3500D. The fourth on the right is a button too: it steps through
+  and each visit starts with KINGS.3500D. The fifth on the right is a button too: it steps through
   HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ, HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (since 2026-12-05),
   and each visit starts with HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ. The first on the right switches between
   MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (since 2026-12-12), and each visit starts with

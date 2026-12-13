@@ -1,8 +1,8 @@
-/* The twenty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The twenty-three clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
-   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Nine are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: six of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
+   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Eleven are 100-day clocks, each
+   reading (TNLDY - Ztp) / 100: eight of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
@@ -16,6 +16,8 @@
    (TNLDY - Ztp) / 360 with Ztp = (10000/48.3)·38.325 = 182500/23. MANCHILD_BORN_EASTER.100D and
    MANCHILD_BORN_CHRISTMAS.100D are the author's names, on this page only, for sfo43's *manchild-born-easter-…-earth100d*
    and *manchild-born-christmas-…-earth100d*; their Ztps are 10 days apart, so CHRISTMAS always reads EASTER + 0.1.
+   7TH_SEAL_SILENCE_HALF_HOUR.100D and 1ST_TRUMPET_HAIL_FIRE_BLOOD.100D are the author's names, on this page only, for
+   sfo43's *seventh-seal-…-commence100d* and sfo26's *first-trumpet-…-earth100d*.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -50,12 +52,18 @@
      MANCHILD_BORN_CHRISTMAS.100D          Ztp 15989    sfo43 *manchild-born-christmas-sun-and-moon-clothed-woman-flees-great-
                                                           wrath-of-red-dragon-as-devil-comes-to-earth100d-by-tnldy*; named by
                                                           the author (2026-12-12)
+     7TH_SEAL_SILENCE_HALF_HOUR.100D       Ztp 15491.8  sfo43 *seventh-seal-half-hour-of-silence-as144000-are-sealed-before-
+                                                          overwhelming-rebukes-on-gog-and-his-hordes-commence100d-by-tnldy*;
+                                                          named by the author (2026-12-13)
+     1ST_TRUMPET_HAIL_FIRE_BLOOD.100D      Ztp 15672.8  sfo26 *first-trumpet-hail-fire-mingled-with-blood-cast-upon-earth100d-
+                                                          by-tnldy*; named by the author (2026-12-13)
 
-   They are listed top down (SIDES), eight in each list: on the left MY_SALVATION.YJ, TNLDY, TNL.YG, TNL.YJ,
+   They are listed top down (SIDES), nine in each list: on the left MY_SALVATION.YJ, 7TH_SEAL_SILENCE_HALF_HOUR.100D,
+   TNLDY, TNL.YG, TNL.YJ,
    END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D,
    NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right a
    button that switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (each visit starts on
-   EASTER), EXE_TPDP.100D, EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
+   EASTER), 1ST_TRUMPET_HAIL_FIRE_BLOOD.100D, EXE_TPDP.100D, EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
    HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ),
    SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
    arrangement: the two lists below the dial and its panel, the left beside the right.
@@ -113,6 +121,8 @@
              formula: "(TNLDY − 182500/23) / 360, with 182500/23 = (10000/48.3)·38.325" },
     mbe: { name: "MANCHILD_BORN_EASTER.100D", ztp: Yg.frac("15999"), ztpText: "15999" },
     mbc: { name: "MANCHILD_BORN_CHRISTMAS.100D", ztp: Yg.frac("15989"), ztpText: "15989" },
+    seal7: { name: "7TH_SEAL_SILENCE_HALF_HOUR.100D", ztp: Yg.frac("15491.8"), ztpText: "15491.8" },
+    trump1: { name: "1ST_TRUMPET_HAIL_FIRE_BLOOD.100D", ztp: Yg.frac("15672.8"), ztpText: "15672.8" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -126,9 +136,9 @@
 
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
-  const SIDES = { left: [CLOCKS.mysal, CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi,
-                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
-                  right: [[CLOCKS.mbe, CLOCKS.mbc], CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
+  const SIDES = { left: [CLOCKS.mysal, CLOCKS.seal7, CLOCKS.tnldy, CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ,
+                         CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
+                  right: [[CLOCKS.mbe, CLOCKS.mbc], CLOCKS.trump1, CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
                           CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
@@ -148,8 +158,9 @@
   function describe(el, c) {
     const name = part(el, "name");
     name.textContent = "";
-    let from = 0;                                  // where a name is too wide, it breaks after its last "_" or before its unit (".100D")
-    for (const at of [c.name.lastIndexOf("_") + 1, c.name.lastIndexOf(".")].filter(i => i > 0).sort((a, b) => a - b)) {
+    let from = 0;                                  // where a name is too wide, it breaks after any "_" or before its unit (".100D")
+    const breaks = [...c.name.matchAll(/_/g)].map(m => m.index + 1).concat(c.name.lastIndexOf("."));
+    for (const at of breaks.filter(i => i > 0 && i < c.name.length).sort((a, b) => a - b)) {
       if (at > from) { name.append(c.name.slice(from, at), document.createElement("wbr")); from = at; }
     }
     name.append(c.name.slice(from));

@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with thirty-one clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with thirty-six clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,13 +23,15 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Thirty-one clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. Each list has ten boxes, top down in the order of this table; nine of the twenty are buttons that switch
-between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third (END_OF_SEAL_JUDGMENTS.100D
-⇄ its CDOWN) and the tenth (KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right
-the first (MANCHILD_BORN_EASTER.100D ⇄ MANCHILD_BORN_CHRISTMAS.100D), the second (1ST_TRUMPET_HAIL_FIRE_BLOOD.100D ⇄ its
-CDOWN), the third (END_OF_TRUMPET_JUDGMENTS.100D ⇄ its CDOWN), the fourth (EXE_TPDP.100D ⇄ EXE_CDOWN.100D), the fifth
-(A_RAPTURE_OCCURS_CA_HERE.100D ⇄ its CDOWN) and the sixth (the three HEM-BOSS yJ clocks).
+Thirty-six clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has eleven boxes, top down in the order of this table; twelve of the twenty-two are buttons that
+switch between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third
+(END_OF_SEAL_JUDGMENTS.100D ⇄ its CDOWN), the tenth (ARM_7FOLD_LIGHT_BEGIN.100D ⇄ its CDOWN) and the eleventh
+(KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right the first
+(MANCHILD_BORN_EASTER.100D ⇄ MANCHILD_BORN_CHRISTMAS.100D), the second (1ST_TRUMPET_HAIL_FIRE_BLOOD.100D ⇄ its CDOWN),
+the third (END_OF_TRUMPET_JUDGMENTS.100D ⇄ its CDOWN), the fourth (EXE_TPDP.100D ⇄ EXE_CDOWN.100D), the fifth
+(A_RAPTURE_OCCURS_CA_HERE.100D ⇄ its CDOWN), the sixth (the three HEM-BOSS yJ clocks), the ninth
+(MARRIAGE_SUPPER_BEGIN?.100D ⇄ its CDOWN) and the tenth (ARM_7FOLD_LIGHT_END.100D ⇄ its CDOWN).
 Phones and computers show the same arrangement.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
@@ -45,6 +47,8 @@ Phones and computers show the same arrangement.
 | left | **END_IE_PURPOSE.100D**, aka GOG_ID.100D | (TNLDY − 22440) / 100 | 2031-04-16 12:31:18.261 |
 | left | **AGAIN_BORN_CIRCUMSPECTION.100D** | (TNLDY − 22692) / 100 | 2031-12-24 07:18:15.652 |
 | left | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
+| left | **ARM_7FOLD_LIGHT_BEGIN.100D** | (TNLDY − 18141.8) / 100 | 2019-07-09 22:19:49.565 |
+| left, pressed | **CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D** | (TNLDY − 26421.8) / 100 | 2042-03-11 22:19:49.565 |
 | left | **KINGS.3500D** | (TNLDY + 59661.95687) / 3500 | 1806-06-27 11:28:11.649 |
 | left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
 | left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D** | (TNLDY − 8625) / 35 | 1993-06-18 18:46:57.391 |
@@ -63,20 +67,25 @@ Phones and computers show the same arrangement.
 | right, pressed again | **HEM-BOSS_HSOTP_LATE_FINISH.YJ** | (TNLDY − 18912.8) / 360 | 2021-08-19 11:53:44.348 |
 | right | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
 | right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
-| right | **ARM_CDOWN.100D** | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
+| right | **MARRIAGE_SUPPER_BEGIN?.100D** | (TNLDY − 18134.8) / 100 | 2019-07-02 22:19:49.565 |
+| right, pressed | **CDOWN_MARRIAGE_SUPPER_BEGIN?.100D** (ARM_CDOWN.100D until 2026-12-13) | (TNLDY − 26414.8) / 100 | 2042-03-04 22:19:49.565 |
+| right | **ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 18148) / 100 | 2019-07-16 03:07:49.565 |
+| right, pressed | **CDOWN_ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 26428) / 100 | 2042-03-18 03:07:49.565 |
 | right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
   recalibrated there each year, so that on 1 December all the clocks step together (+5/23 day on
   2026-12-01).
-- **Four of the 100-day clocks are the MDQNM engine's own** (sixteen with the MANCHILD, seal, trumpet, rapture and CDOWN clocks, below). Their Ztp values are the engine's (`EXE_TPDP.100D`,
+- **Four of the 100-day clocks are the MDQNM engine's own** (twenty-two with the MANCHILD, seal, trumpet, rapture, marriage-supper, sevenfold-light and CDOWN clocks, below). Their Ztp values are the engine's (`EXE_TPDP.100D`,
   `GOGID.100D` = `END_IE_PURPOSE_BIRTH.100D` and `END_IE_PURPOSE_CIRCUMSPECTION.100D` in `crf0`;
   `DNPS12052.100D` in `sfo16`). 17651.8, 22440 and 22692 are 14160 + 100·Y for REVOTT's Y = 34.918,
   82.80 and 85.32; DNPS.100D's Ztp is 33 Yg exactly, 277200/23 = 12052.173913… .
-- **Three are the author's own.** Two are countdowns (2026-11-19): EXE_CDOWN.100D, Ztp 25931.8, and
-  ARM_CDOWN.100D, Ztp 26414.8; like every 100-day clock they read (TNLDY − Ztp)/100, rising through negative values
-  to 0. The third is WHIZZ-KIDS-BEAST.100D, Ztp 16610 (2026-11-22). EXE_CDOWN.100D's Ztp is EXE_TPDP.100D's + 8280, as
+- **Two are the author's own:** the countdown EXE_CDOWN.100D, Ztp 25931.8 (2026-11-19), which like every 100-day clock
+  reads (TNLDY − Ztp)/100, rising through negative values to 0, and WHIZZ-KIDS-BEAST.100D, Ztp 16610 (2026-11-22). The
+  author's other countdown of 2026-11-19, ARM_CDOWN.100D (Ztp 26414.8), is in fact the engine's own `sfo48` map
+  `*end-of-day483-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*`; since 2026-12-13 it is called
+  CDOWN_MARRIAGE_SUPPER_BEGIN?.100D and shares a box with MARRIAGE_SUPPER_BEGIN?.100D (below). EXE_CDOWN.100D's Ztp is EXE_TPDP.100D's + 8280, as
   with the CDOWN clocks below, so it always reads EXE_TPDP.100D − 82.80; since 2026-12-13 the two share a box.
 - **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D, is also the author's (2026-12-02): a yJ clock,
   (TNLDY − 18794.7) / 360. The engine's nearest Ztp is 18794.8 (`sfo11` HEM_BOSS.100D setting 0 and `sfo30`
@@ -122,10 +131,18 @@ Phones and computers show the same arrangement.
   `*end-of-the-trumpet-judgments-then-shall-the-sanctuary-be-cleansed-seven-months-onset100d*` (Ztp 18178).
 - **A_RAPTURE_OCCURS_CA_HERE.100D** (2026-12-13) is the author's name, used on this page only, for `sfo43`'s
   `*a-rapture-occurs-circa-here100d*` ("A RAPTURE OCCURS CIRCA HERE", Ztp 16649.7).
-- **The five CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
-  `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same five events (`sfo43` seventh seal, Ztp 23771.8;
+- **MARRIAGE_SUPPER_BEGIN?.100D** (2026-12-13) is the author's name, used on this page only, for `sfo48`'s
+  `*end-of-day483-marriage-supper-of-the-lamb-begin-fine-linen-clean-and-white-ie-the-righteousness-of-the-saints-was-granted-to-her100d*`
+  ("…END OF DAY 483…THE MARRIAGE SUPPER…BEGIN…", Ztp 18134.8).
+- **ARM_7FOLD_LIGHT_BEGIN.100D** and **ARM_7FOLD_LIGHT_END.100D** (2026-12-13) are the author's names, used on this page
+  only, for `sfo49`'s `*the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-start100d*` (Ztp 18141.8) and
+  `*the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-finish100d*` (Ztp 18148) ("…GOG TAKEN AT
+  ARMAGEDDON…ISAIAH 30:26").
+- **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
+  `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp
-  26458; `sfo43` a rapture, Ztp 24929.7): each Ztp is its partner's + 8280 days (BB 82.80, the GOG_ID slice, × 100), so a CDOWN clock always reads its
+  26458; `sfo43` a rapture, Ztp 24929.7; `sfo48` end of day 483, Ztp 26414.8; `sfo49` the light of the sun, Ztp 26421.8,
+  and the light of the sun 2, Ztp 26428): each Ztp is its partner's + 8280 days (BB 82.80, the GOG_ID slice, × 100), so a CDOWN clock always reads its
   partner − 82.80, counting up to 0. Each pair shares a box; each visit starts on the event's own clock.
 - **TNL.YG and TNL.YJ** are TNLDY counted in Yg and in yJ, the engine's own `*tnl-yg*` and `*tnl-yj*` (Ztp 0).
 - **DAYS-i** is the engine's own `*days-i*` (sfo37): (TNLDY − Ztp) / (100·28000/23 days), with Ztp −2946061.739.

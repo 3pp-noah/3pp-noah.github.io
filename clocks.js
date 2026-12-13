@@ -1,8 +1,8 @@
-/* The thirty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The thirty-six clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
-   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Nineteen are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: sixteen of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
+   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Twenty-four are 100-day clocks, each
+   reading (TNLDY - Ztp) / 100: twenty-two of the MDQNM engine's and two of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
@@ -23,7 +23,12 @@
    engine's *…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d* map of the same event: its Ztp is 8280 days (BB 82.80,
    the GOG_ID slice, ×100) later, so it always reads its partner − 82.80, counting up to 0. A_RAPTURE_OCCURS_CA_HERE.100D
    is the author's name for sfo43's *a-rapture-occurs-circa-here100d*, with its CDOWN the same way; and EXE_CDOWN.100D,
-   the author's countdown, is EXE_TPDP.100D's Ztp + 8280 too, so the two share a box.
+   the author's countdown, is EXE_TPDP.100D's Ztp + 8280 too, so the two share a box. The author's other countdown,
+   ARM_CDOWN.100D (Ztp 26414.8), is sfo48's *end-of-day483-etc-…-100d*; since 2026-12-13 it is called
+   CDOWN_MARRIAGE_SUPPER_BEGIN?.100D and switches with MARRIAGE_SUPPER_BEGIN?.100D, sfo48's *end-of-day483-marriage-
+   supper-of-the-lamb-begin-…100d*. ARM_7FOLD_LIGHT_BEGIN.100D and ARM_7FOLD_LIGHT_END.100D are the author's names for
+   sfo49's *the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-start100d* and *…-finish100d*, each with its
+   CDOWN.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -32,7 +37,20 @@
      DNPS.100D                             Ztp 33 Yg    = 33·17640/48.3 (sfo16 "on DNPS12052.100D")
      EXE_CDOWN.100D                        Ztp 25931.8  the author's countdown (2026-11-19) = EXE_TPDP.100D's Ztp + 8280;
                                                           its toggle since 2026-12-13
-     ARM_CDOWN.100D                        Ztp 26414.8  the author's countdown (2026-11-19)
+     CDOWN_MARRIAGE_SUPPER_BEGIN?.100D     Ztp 26414.8  the author's countdown ARM_CDOWN.100D (2026-11-19), which is sfo48
+                                                          *end-of-day483-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d-
+                                                          by-tnldy*; renamed by the author (2026-12-13)
+     MARRIAGE_SUPPER_BEGIN?.100D           Ztp 18134.8  sfo48 *end-of-day483-marriage-supper-of-the-lamb-begin-fine-linen-
+                                                          clean-and-white-ie-the-righteousness-of-the-saints-was-granted-to-
+                                                          her100d-by-tnldy*; named by the author (2026-12-13)
+     ARM_7FOLD_LIGHT_BEGIN.100D            Ztp 18141.8  sfo49 *the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-
+                                                          start100d-by-tnldy*; named by the author (2026-12-13)
+     CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D      Ztp 26421.8  sfo49 *the-light-of-the-sun-etc-with-bb-82pt80-ie-on-gogid-placed-as-
+                                                          ztp-100d-by-tnldy*; named by the author (2026-12-13)
+     ARM_7FOLD_LIGHT_END.100D              Ztp 18148    sfo49 *the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-
+                                                          finish100d-by-tnldy*; named by the author (2026-12-13)
+     CDOWN_ARM_7FOLD_LIGHT_END.100D        Ztp 26428    sfo49 *the-light-of-the-sun2-etc-with-bb-82pt80-ie-on-gogid-placed-as-
+                                                          ztp-100d-by-tnldy*; named by the author (2026-12-13)
      WHIZZ-KIDS-BEAST.100D                 Ztp 16610    the author's (2026-11-22)
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
        aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D             nearest Ztp is 18794.8 (sfo11 HEM_BOSS.100D setting 0;
@@ -83,7 +101,8 @@
    They are listed top down (SIDES), ten boxes in each list: on the left MY_SALVATION.YJ, a button that switches between
    7TH_SEAL_SILENCE_HALF_HOUR.100D and CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D, one that switches between
    END_OF_SEAL_JUDGMENTS.100D and CDOWN_END_OF_SEAL_JUDGMENTS.100D, TNLDY, TNL.YG, TNL.YJ,
-   END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D,
+   END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i, a button that switches between
+   ARM_7FOLD_LIGHT_BEGIN.100D and CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D, and one that steps through KINGS.3500D,
    NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right a
    button that switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (each visit starts on
    EASTER), one between 1ST_TRUMPET_HAIL_FIRE_BLOOD.100D and CDOWN_1ST_TRUMPET_HAIL_FIRE_BLOOD.100D, one between
@@ -91,7 +110,9 @@
    one between EXE_TPDP.100D and EXE_CDOWN.100D, one between A_RAPTURE_OCCURS_CA_HERE.100D and
    CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D (each starts on the first), a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
    HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ),
-   SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
+   SHULAM-THE-QUEEN.1000D/7, DNPS.100D, a button that switches between MARRIAGE_SUPPER_BEGIN?.100D and
+   CDOWN_MARRIAGE_SUPPER_BEGIN?.100D, one between ARM_7FOLD_LIGHT_END.100D and CDOWN_ARM_7FOLD_LIGHT_END.100D (each
+   starts on the first) and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
    arrangement: the two lists below the dial and its panel, the left beside the right.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
@@ -124,7 +145,7 @@
     circ: { name: "AGAIN_BORN_CIRCUMSPECTION.100D", ztp: Yg.frac("22692"), ztpText: "22692" },
     dnps: { name: "DNPS.100D", ztp: [33n * BigInt(Yg.YG_NUM), BigInt(Yg.YG_DEN)], ztpText: "33·17640/48.3" },
     execd: { name: "EXE_CDOWN.100D", ztp: Yg.frac("25931.8"), ztpText: "25931.8" },
-    armcd: { name: "ARM_CDOWN.100D", ztp: Yg.frac("26414.8"), ztpText: "26414.8" },
+    msbcd: { name: "CDOWN_MARRIAGE_SUPPER_BEGIN?.100D", ztp: Yg.frac("26414.8"), ztpText: "26414.8" },  // ARM_CDOWN.100D till 2026-12-13
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
@@ -157,6 +178,11 @@
     trumpendcd: { name: "CDOWN_END_OF_TRUMPET_JUDGMENTS.100D", ztp: Yg.frac("26458"), ztpText: "26458" },
     rapt: { name: "A_RAPTURE_OCCURS_CA_HERE.100D", ztp: Yg.frac("16649.7"), ztpText: "16649.7" },
     raptcd: { name: "CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D", ztp: Yg.frac("24929.7"), ztpText: "24929.7" },
+    msb: { name: "MARRIAGE_SUPPER_BEGIN?.100D", ztp: Yg.frac("18134.8"), ztpText: "18134.8" },
+    light7b: { name: "ARM_7FOLD_LIGHT_BEGIN.100D", ztp: Yg.frac("18141.8"), ztpText: "18141.8" },
+    light7bcd: { name: "CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D", ztp: Yg.frac("26421.8"), ztpText: "26421.8" },
+    light7e: { name: "ARM_7FOLD_LIGHT_END.100D", ztp: Yg.frac("18148"), ztpText: "18148" },
+    light7ecd: { name: "CDOWN_ARM_7FOLD_LIGHT_END.100D", ztp: Yg.frac("26428"), ztpText: "26428" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -171,10 +197,11 @@
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
   const SIDES = { left: [CLOCKS.mysal, [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
-                         CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
+                         CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.light7b, CLOCKS.light7bcd],
+                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
                   right: [[CLOCKS.mbe, CLOCKS.mbc], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
-                          CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
+                          CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;

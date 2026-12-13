@@ -1,8 +1,8 @@
-/* The twenty-nine clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The thirty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
-   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Seventeen are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: fourteen of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
+   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Nineteen are 100-day clocks, each
+   reading (TNLDY - Ztp) / 100: sixteen of the MDQNM engine's and three of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
@@ -21,14 +21,17 @@
    END_OF_TRUMPET_JUDGMENTS.100D are the author's names for sfo50's *the-end-of-the-seal-judgments* and
    *end-of-the-trumpet-judgments-…-onset100d*. Each of these four switches with a CDOWN_ clock, the author's name for the
    engine's *…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d* map of the same event: its Ztp is 8280 days (BB 82.80,
-   the GOG_ID slice, ×100) later, so it always reads its partner − 82.80, counting up to 0.
+   the GOG_ID slice, ×100) later, so it always reads its partner − 82.80, counting up to 0. A_RAPTURE_OCCURS_CA_HERE.100D
+   is the author's name for sfo43's *a-rapture-occurs-circa-here100d*, with its CDOWN the same way; and EXE_CDOWN.100D,
+   the author's countdown, is EXE_TPDP.100D's Ztp + 8280 too, so the two share a box.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
      AGAIN_BORN_CIRCUMSPECTION.100D        Ztp 22692    = 14160 + 100·85.32 (sfo08 *again-born-ie-born-of-the-spirit-is-the-
                                                           end-ie-purpose-of-all-things-circumspection100d*)
      DNPS.100D                             Ztp 33 Yg    = 33·17640/48.3 (sfo16 "on DNPS12052.100D")
-     EXE_CDOWN.100D                        Ztp 25931.8  the author's countdown (2026-11-19)
+     EXE_CDOWN.100D                        Ztp 25931.8  the author's countdown (2026-11-19) = EXE_TPDP.100D's Ztp + 8280;
+                                                          its toggle since 2026-12-13
      ARM_CDOWN.100D                        Ztp 26414.8  the author's countdown (2026-11-19)
      WHIZZ-KIDS-BEAST.100D                 Ztp 16610    the author's (2026-11-22)
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
@@ -73,8 +76,11 @@
                                                           seven-months-onset100d-by-tnldy*; named by the author
      CDOWN_END_OF_TRUMPET_JUDGMENTS.100D   Ztp 26458    sfo50 *end-of-the-trumpet-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-
                                                           100d-by-tnldy*; named by the author (all four 2026-12-13)
+     A_RAPTURE_OCCURS_CA_HERE.100D         Ztp 16649.7  sfo43 *a-rapture-occurs-circa-here100d-by-tnldy*; named by the author
+     CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D   Ztp 24929.7  sfo43 *a-rapture-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d-
+                                                          by-tnldy*; named by the author (both 2026-12-13)
 
-   They are listed top down (SIDES), ten in each list: on the left MY_SALVATION.YJ, a button that switches between
+   They are listed top down (SIDES), ten boxes in each list: on the left MY_SALVATION.YJ, a button that switches between
    7TH_SEAL_SILENCE_HALF_HOUR.100D and CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D, one that switches between
    END_OF_SEAL_JUDGMENTS.100D and CDOWN_END_OF_SEAL_JUDGMENTS.100D, TNLDY, TNL.YG, TNL.YJ,
    END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i and a button that steps through KINGS.3500D,
@@ -82,7 +88,8 @@
    button that switches between MANCHILD_BORN_EASTER.100D and MANCHILD_BORN_CHRISTMAS.100D (each visit starts on
    EASTER), one between 1ST_TRUMPET_HAIL_FIRE_BLOOD.100D and CDOWN_1ST_TRUMPET_HAIL_FIRE_BLOOD.100D, one between
    END_OF_TRUMPET_JUDGMENTS.100D and CDOWN_END_OF_TRUMPET_JUDGMENTS.100D (each of these four starts on the first),
-   EXE_TPDP.100D, EXE_CDOWN.100D, a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
+   one between EXE_TPDP.100D and EXE_CDOWN.100D, one between A_RAPTURE_OCCURS_CA_HERE.100D and
+   CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D (each starts on the first), a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
    HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ),
    SHULAM-THE-QUEEN.1000D/7, DNPS.100D, ARM_CDOWN.100D and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
    arrangement: the two lists below the dial and its panel, the left beside the right.
@@ -148,6 +155,8 @@
     sealendcd: { name: "CDOWN_END_OF_SEAL_JUDGMENTS.100D", ztp: Yg.frac("26291.8"), ztpText: "26291.8" },
     trumpend: { name: "END_OF_TRUMPET_JUDGMENTS.100D", ztp: Yg.frac("18178"), ztpText: "18178" },
     trumpendcd: { name: "CDOWN_END_OF_TRUMPET_JUDGMENTS.100D", ztp: Yg.frac("26458"), ztpText: "26458" },
+    rapt: { name: "A_RAPTURE_OCCURS_CA_HERE.100D", ztp: Yg.frac("16649.7"), ztpText: "16649.7" },
+    raptcd: { name: "CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D", ztp: Yg.frac("24929.7"), ztpText: "24929.7" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -164,8 +173,8 @@
   const SIDES = { left: [CLOCKS.mysal, [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
                          CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
                   right: [[CLOCKS.mbe, CLOCKS.mbc], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
-                          CLOCKS.exe, CLOCKS.execd, [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf], CLOCKS.stq, CLOCKS.dnps,
-                          CLOCKS.armcd, CLOCKS.wkb] };
+                          [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
+                          CLOCKS.stq, CLOCKS.dnps, CLOCKS.armcd, CLOCKS.wkb] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;

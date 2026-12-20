@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with forty-two clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with forty-three clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,8 +23,8 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Forty-two clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. The left list has thirteen boxes and the right twelve, top down in the order of this table; fifteen of the twenty-five are buttons
+Forty-three clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has thirteen boxes, top down in the order of this table; fifteen of the twenty-six are buttons
 that switch between their clocks (the rows marked "pressed"); each visit starts on each box's first clock.
 Phones and computers show the same arrangement.
 
@@ -72,6 +72,7 @@ Phones and computers show the same arrangement.
 | right | **ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 18148) / 100 | 2019-07-16 03:07:49.565 |
 | right, pressed | **CDOWN_ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 26428) / 100 | 2042-03-18 03:07:49.565 |
 | right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
+| right | **10DT.2800D/23** | (TNLDY − 16282.6) / (2800/23 days) | 2014-06-06 19:37:02.609 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
@@ -146,6 +147,9 @@ Phones and computers show the same arrangement.
   list and MANCHILD_BORN_EASTER.100D the right, each switching with its CDOWN, `sfo43`'s
   `*manchild-born-christmas-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` (Ztp 24269) and
   `*manchild-born-easter-etc-…*` (Ztp 24279). From 2026-12-12 to 2026-12-21 they shared one box.
+- **10DT.2800D/23** (2026-12-21) is the author's name, used on this page only, for `sfo12`'s
+  `*ten-days-tribulation-unto-armageddon-ca-gathering-starts-2800ddiv23*`: (TNLDY − 16282.6) / (2800/23 days), to 9
+  places (a step of about 105 ms).
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp

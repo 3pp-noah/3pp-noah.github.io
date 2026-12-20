@@ -1,4 +1,4 @@
-/* The forty-two clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The forty-three clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -31,7 +31,8 @@
    CDOWN. ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D is the author's name for sfo32's *my-own-house-4680days-100d*, with
    CDOWN_ON_THE_MONEY2.100D; ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D (Z = 100·Y + 18794.7) and CDOWN_ON_THE_MONEY1.100D
    (Z = 100·Y + 27074.7) are the author's own SFOs (2026-12-20). Since 2026-12-21 the two MANCHILD clocks have boxes of
-   their own, each with its CDOWN: CHRISTMAS heads the left list, EASTER the right.
+   their own, each with its CDOWN: CHRISTMAS heads the left list, EASTER the right. 10DT.2800D/23 is the author's name
+   for sfo12's *ten-days-tribulation-unto-armageddon-ca-gathering-starts-2800ddiv23*, (TNLDY - Ztp) / (2800/23 days).
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -111,8 +112,10 @@
                                                           as-ztp-100d-by-tnldy* (2026-12-21)
      CDOWN_MANCHILD_BORN_EASTER.100D       Ztp 24279    sfo43 *manchild-born-easter-etc-with-bb-82pt80-ie-on-gogid-placed-as-
                                                           ztp-100d-by-tnldy* (2026-12-21)
+     10DT.2800D/23                         Ztp 16282.6, unit 2800/23 d: sfo12 *ten-days-tribulation-unto-armageddon-ca-
+                                                          gathering-starts-2800ddiv23-by-tnldy*; named by the author (2026-12-21)
 
-   They are listed top down (SIDES), thirteen boxes on the left and twelve on the right: on the left a button between
+   They are listed top down (SIDES), thirteen boxes in each list: on the left a button between
    MANCHILD_BORN_CHRISTMAS.100D and CDOWN_MANCHILD_BORN_CHRISTMAS.100D, MY_SALVATION.YJ, a button that switches between
    7TH_SEAL_SILENCE_HALF_HOUR.100D and CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D, one that switches between
    END_OF_SEAL_JUDGMENTS.100D and CDOWN_END_OF_SEAL_JUDGMENTS.100D, TNLDY, TNL.YG, TNL.YJ,
@@ -128,7 +131,7 @@
    one between ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D and CDOWN_ON_THE_MONEY1.100D,
    SHULAM-THE-QUEEN.1000D/7, DNPS.100D, a button that switches between MARRIAGE_SUPPER_BEGIN?.100D and
    CDOWN_MARRIAGE_SUPPER_BEGIN?.100D, one between ARM_7FOLD_LIGHT_END.100D and CDOWN_ARM_7FOLD_LIGHT_END.100D (each
-   starts on the first) and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
+   starts on the first), WHIZZ-KIDS-BEAST.100D and 10DT.2800D/23. Phones and computers show the same
    arrangement: the two lists below the dial and its panel, the left beside the right.
 
    Readings are exact: Z is an integer numerator over 23·86 400 000 (zOf().num), so each reading is a ratio of
@@ -205,6 +208,8 @@
     otm1cd: { name: "CDOWN_ON_THE_MONEY1.100D", ztp: Yg.frac("27074.7"), ztpText: "27074.7" },
     mbccd: { name: "CDOWN_MANCHILD_BORN_CHRISTMAS.100D", ztp: Yg.frac("24269"), ztpText: "24269" },
     mbecd: { name: "CDOWN_MANCHILD_BORN_EASTER.100D", ztp: Yg.frac("24279"), ztpText: "24279" },
+    tdt: { name: "10DT.2800D/23", ztp: Yg.frac("16282.6"), ztpText: "16282.6", unit: [2800n, 23n], places: 9,
+           detail: "Ztp 16282.6 · 2800/23 d", formula: "(TNLDY − 16282.6) / (2800/23 days)" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -223,7 +228,8 @@
                          [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
                   right: [[CLOCKS.mbe, CLOCKS.mbecd], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
-                          [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb] };
+                          [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb,
+                          CLOCKS.tdt] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;

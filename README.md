@@ -24,14 +24,8 @@ directly. No build step, no dependencies.
 ## The clocks below the dial
 
 Forty-two clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. The left list has thirteen boxes and the right twelve, top down in the order of this table; fifteen of the twenty-five are buttons that
-switch between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third
-(END_OF_SEAL_JUDGMENTS.100D ⇄ its CDOWN), the tenth (ARM_7FOLD_LIGHT_BEGIN.100D ⇄ its CDOWN) and the eleventh
-(KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right the first
-(MANCHILD_BORN_EASTER.100D ⇄ its CDOWN; MANCHILD_BORN_CHRISTMAS.100D ⇄ its CDOWN is the left's first), the second (1ST_TRUMPET_HAIL_FIRE_BLOOD.100D ⇄ its CDOWN),
-the third (END_OF_TRUMPET_JUDGMENTS.100D ⇄ its CDOWN), the fourth (EXE_TPDP.100D ⇄ EXE_CDOWN.100D), the fifth
-(A_RAPTURE_OCCURS_CA_HERE.100D ⇄ its CDOWN), the sixth (the three HEM-BOSS yJ clocks), the ninth
-(MARRIAGE_SUPPER_BEGIN?.100D ⇄ its CDOWN) and the tenth (ARM_7FOLD_LIGHT_END.100D ⇄ its CDOWN).
+second. The left list has thirteen boxes and the right twelve, top down in the order of this table; fifteen of the twenty-five are buttons
+that switch between their clocks (the rows marked "pressed"); each visit starts on each box's first clock.
 Phones and computers show the same arrangement.
 
 | side | clock | reading | it reads 0 at (Nsukka) |

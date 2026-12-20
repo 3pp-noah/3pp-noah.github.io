@@ -1,8 +1,8 @@
-/* The thirty-six clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The forty clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
-   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Twenty-four are 100-day clocks, each
-   reading (TNLDY - Ztp) / 100: twenty-two of the MDQNM engine's and two of the author's. DAYS-i is the engine's *days-i*
+   the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Twenty-eight are 100-day clocks, each
+   reading (TNLDY - Ztp) / 100: twenty-four of the MDQNM engine's and four of the author's. DAYS-i is the engine's *days-i*
    (sfo37): (TNLDY - Ztp) / (100·28000/23 days), Ztp = -2946061.739. HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ is the author's
    yJ clock, (TNLDY - Ztp) / 360; so are HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ, at the entry
    and the exit of the author's 1800-day hypersurface (HSotP_RoP_LR&R) 17112.8 <-> 18912.8 applied to HEM-BOSS.YJ|YG;
@@ -28,7 +28,9 @@
    CDOWN_MARRIAGE_SUPPER_BEGIN?.100D and switches with MARRIAGE_SUPPER_BEGIN?.100D, sfo48's *end-of-day483-marriage-
    supper-of-the-lamb-begin-…100d*. ARM_7FOLD_LIGHT_BEGIN.100D and ARM_7FOLD_LIGHT_END.100D are the author's names for
    sfo49's *the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-start100d* and *…-finish100d*, each with its
-   CDOWN.
+   CDOWN. ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D is the author's name for sfo32's *my-own-house-4680days-100d*, with
+   CDOWN_ON_THE_MONEY2.100D; ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D (Z = 100·Y + 18794.7) and CDOWN_ON_THE_MONEY1.100D
+   (Z = 100·Y + 27074.7) are the author's own SFOs (2026-12-20).
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -97,10 +99,18 @@
      A_RAPTURE_OCCURS_CA_HERE.100D         Ztp 16649.7  sfo43 *a-rapture-occurs-circa-here100d-by-tnldy*; named by the author
      CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D   Ztp 24929.7  sfo43 *a-rapture-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d-
                                                           by-tnldy*; named by the author (both 2026-12-13)
+     ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D
+                                           Ztp 18840    sfo32 *my-own-house-4680days-100d-by-tnldy*; named by the author
+     CDOWN_ON_THE_MONEY2.100D              Ztp 27120    sfo32 *my-own-house-4680days-etc-with-bb-82pt80-ie-on-gogid-placed-
+                                                          as-ztp-100d-by-tnldy*; named by the author (both 2026-12-20)
+     ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D
+                                           Ztp 18794.7  the author's SFO, Z = 100·Y + 18794.7 (2026-12-20)
+     CDOWN_ON_THE_MONEY1.100D              Ztp 27074.7  the author's SFO, Z = 100·Y + 27074.7 (2026-12-20)
 
-   They are listed top down (SIDES), ten boxes in each list: on the left MY_SALVATION.YJ, a button that switches between
+   They are listed top down (SIDES), twelve boxes in each list: on the left MY_SALVATION.YJ, a button that switches between
    7TH_SEAL_SILENCE_HALF_HOUR.100D and CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D, one that switches between
    END_OF_SEAL_JUDGMENTS.100D and CDOWN_END_OF_SEAL_JUDGMENTS.100D, TNLDY, TNL.YG, TNL.YJ,
+   a button between ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D and CDOWN_ON_THE_MONEY2.100D,
    END_IE_PURPOSE.100D, AGAIN_BORN_CIRCUMSPECTION.100D, DAYS-i, a button that switches between
    ARM_7FOLD_LIGHT_BEGIN.100D and CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D, and one that steps through KINGS.3500D,
    NAPOLEON.3500D and SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D (each visit starts on KINGS.3500D); on the right a
@@ -110,6 +120,7 @@
    one between EXE_TPDP.100D and EXE_CDOWN.100D, one between A_RAPTURE_OCCURS_CA_HERE.100D and
    CDOWN_A_RAPTURE_OCCURS_CA_HERE.100D (each starts on the first), a button that steps through HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,
    HEM-BOSS_HSOTP_EARLY_START.YJ and HEM-BOSS_HSOTP_LATE_FINISH.YJ (each visit starts on HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ),
+   one between ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D and CDOWN_ON_THE_MONEY1.100D,
    SHULAM-THE-QUEEN.1000D/7, DNPS.100D, a button that switches between MARRIAGE_SUPPER_BEGIN?.100D and
    CDOWN_MARRIAGE_SUPPER_BEGIN?.100D, one between ARM_7FOLD_LIGHT_END.100D and CDOWN_ARM_7FOLD_LIGHT_END.100D (each
    starts on the first) and WHIZZ-KIDS-BEAST.100D. Phones and computers show the same
@@ -183,6 +194,10 @@
     light7bcd: { name: "CDOWN_ARM_7FOLD_LIGHT_BEGIN.100D", ztp: Yg.frac("26421.8"), ztpText: "26421.8" },
     light7e: { name: "ARM_7FOLD_LIGHT_END.100D", ztp: Yg.frac("18148"), ztpText: "18148" },
     light7ecd: { name: "CDOWN_ARM_7FOLD_LIGHT_END.100D", ztp: Yg.frac("26428"), ztpText: "26428" },
+    otm2: { name: "ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D", ztp: Yg.frac("18840"), ztpText: "18840" },
+    otm2cd: { name: "CDOWN_ON_THE_MONEY2.100D", ztp: Yg.frac("27120"), ztpText: "27120" },
+    otm1: { name: "ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D", ztp: Yg.frac("18794.7"), ztpText: "18794.7" },
+    otm1cd: { name: "CDOWN_ON_THE_MONEY1.100D", ztp: Yg.frac("27074.7"), ztpText: "27074.7" },
   };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
@@ -197,11 +212,11 @@
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
   const SIDES = { left: [CLOCKS.mysal, [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
-                         CLOCKS.tnlyg, CLOCKS.tnlyj, CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.light7b, CLOCKS.light7bcd],
+                         CLOCKS.tnlyg, CLOCKS.tnlyj, [CLOCKS.otm2, CLOCKS.otm2cd], CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.light7b, CLOCKS.light7bcd],
                          [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn]],
                   right: [[CLOCKS.mbe, CLOCKS.mbc], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
-                          CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb] };
+                          [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb] };
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;

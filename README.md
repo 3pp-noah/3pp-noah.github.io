@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with thirty-six clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with forty clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,8 +23,8 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Thirty-six clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. Each list has eleven boxes, top down in the order of this table; twelve of the twenty-two are buttons that
+Forty clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has twelve boxes, top down in the order of this table; fourteen of the twenty-four are buttons that
 switch between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third
 (END_OF_SEAL_JUDGMENTS.100D ⇄ its CDOWN), the tenth (ARM_7FOLD_LIGHT_BEGIN.100D ⇄ its CDOWN) and the eleventh
 (KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right the first
@@ -44,6 +44,8 @@ Phones and computers show the same arrangement.
 | left | **TNLDY** | TNLDY, read from Nsukka on the Yg clock | |
 | left | **TNL.YG** | TNLDY / Yg, Yg = 17640/48.3 days | |
 | left | **TNL.YJ** | TNLDY / yJ, yJ = 360 days | |
+| left | **ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D** | (TNLDY − 18840) / 100 | 2021-06-07 16:41:44.348 |
+| left, pressed | **CDOWN_ON_THE_MONEY2.100D** | (TNLDY − 27120) / 100 | 2044-02-07 16:41:44.348 |
 | left | **END_IE_PURPOSE.100D**, aka GOG_ID.100D | (TNLDY − 22440) / 100 | 2031-04-16 12:31:18.261 |
 | left | **AGAIN_BORN_CIRCUMSPECTION.100D** | (TNLDY − 22692) / 100 | 2031-12-24 07:18:15.652 |
 | left | **DAYS-i** | (TNLDY + 2946061.739) / (2800000/23 days) | −6097-04-01 17:44:32.139 (6098 BC) |
@@ -65,6 +67,8 @@ Phones and computers show the same arrangement.
 | right | **HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ**, aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D | (TNLDY − 18794.7) / 360 | 2021-04-23 09:29:44.348 |
 | right, pressed | **HEM-BOSS_HSOTP_EARLY_START.YJ** | (TNLDY − 17112.8) / 360 | 2016-09-13 13:58:57.391 |
 | right, pressed again | **HEM-BOSS_HSOTP_LATE_FINISH.YJ** | (TNLDY − 18912.8) / 360 | 2021-08-19 11:53:44.348 |
+| right | **ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D** | (TNLDY − 18794.7) / 100 | 2021-04-23 09:29:44.348 |
+| right, pressed | **CDOWN_ON_THE_MONEY1.100D** | (TNLDY − 27074.7) / 100 | 2043-12-24 09:29:44.348 |
 | right | **SHULAM-THE-QUEEN.1000D/7** | (TNLDY − 74280/7) / (1000/7 days) | 1998-11-26 02:58:52.919 |
 | right | **DNPS.100D** | (TNLDY − 33·17640/48.3) / 100 | 2002-11-06 00:00:00.000 |
 | right | **MARRIAGE_SUPPER_BEGIN?.100D** | (TNLDY − 18134.8) / 100 | 2019-07-02 22:19:49.565 |
@@ -138,6 +142,10 @@ Phones and computers show the same arrangement.
   only, for `sfo49`'s `*the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-start100d*` (Ztp 18141.8) and
   `*the-light-of-the-sun-is-sevenfold-as-gog-taken-at-armageddon-finish100d*` (Ztp 18148) ("…GOG TAKEN AT
   ARMAGEDDON…ISAIAH 30:26").
+- **ON_THE_MONEY2_BUILDING_MY_OWN_HOUSE.100D** (2026-12-20) is the author's name, used on this page only, for `sfo32`'s
+  `*my-own-house-4680days-100d*` (Ztp 18840); its CDOWN, CDOWN_ON_THE_MONEY2.100D, is `*my-own-house-4680days-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*`
+  (Ztp 27120). **ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D** and **CDOWN_ON_THE_MONEY1.100D** (2026-12-20) are the author's
+  own SFOs, Z = 100·Y + 18794.7 and Z = 100·Y + 27074.7; they share a box under the HEM-BOSS clocks.
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp

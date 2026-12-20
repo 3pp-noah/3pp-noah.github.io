@@ -50,8 +50,8 @@ Phones and computers show the same arrangement.
 | left | **KINGS.3500D** | (TNLDY + 59661.95687) / 3500 | 1806-06-27 11:28:11.649 |
 | left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
 | left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D** | (TNLDY − 8625) / 35 | 1993-06-18 18:46:57.391 |
-| left | **THE_ZERO_BANK_BEGIN.100D** | (TNLDY − 392880/23) / 100 | 2016-08-13 12:31:18.261 |
-| left, pressed | **CDOWN_THE_ZERO_BANK_BEGIN.100D** | (TNLDY − 583320/23) / 100 | 2039-04-16 12:31:18.261 |
+| left | **CA_THE_ZERO_BANK_BEGIN.100D** | (TNLDY − 392880/23) / 100 | 2016-08-13 12:31:18.261 |
+| left, pressed | **CDOWN_CA_THE_ZERO_BANK_BEGIN.100D** | (TNLDY − 583320/23) / 100 | 2039-04-16 12:31:18.261 |
 | right | **MANCHILD_BORN_EASTER.100D** | (TNLDY − 15999) / 100 | 2013-08-27 10:26:05.217 |
 | right, pressed | **CDOWN_MANCHILD_BORN_EASTER.100D** | (TNLDY − 24279) / 100 | 2036-04-28 10:26:05.217 |
 | right | **1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 15672.8) / 100 | 2012-10-04 10:51:07.826 |
@@ -75,8 +75,8 @@ Phones and computers show the same arrangement.
 | right, pressed | **CDOWN_ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 26428) / 100 | 2042-03-18 03:07:49.565 |
 | right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
 | right | **10DT.2800D/23** | (TNLDY − 16282.6) / (2800/23 days) | 2014-06-06 19:37:02.609 |
-| right | **THE_ZERO_BANK_END.100D** | (TNLDY − 434880/23) / 100 | 2021-08-14 12:31:18.261 |
-| right, pressed | **CDOWN_THE_ZERO_BANK_END.100D** | (TNLDY − 625320/23) / 100 | 2044-04-15 12:31:18.261 |
+| right | **CA_THE_ZERO_BANK_END.100D** | (TNLDY − 434880/23) / 100 | 2021-08-14 12:31:18.261 |
+| right, pressed | **CDOWN_CA_THE_ZERO_BANK_END.100D** | (TNLDY − 625320/23) / 100 | 2044-04-15 12:31:18.261 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
@@ -154,7 +154,7 @@ Phones and computers show the same arrangement.
 - **10DT.2800D/23** (2026-12-21) is the author's name, used on this page only, for `sfo12`'s
   `*ten-days-tribulation-unto-armageddon-ca-gathering-starts-2800ddiv23*`: (TNLDY − 16282.6) / (2800/23 days), to 9
   places (a step of about 105 ms).
-- **THE_ZERO_BANK_BEGIN.100D** and **THE_ZERO_BANK_END.100D** (2026-12-21) are the author's own SFOs, Ztp 392880/23 and
+- **CA_THE_ZERO_BANK_BEGIN.100D** and **CA_THE_ZERO_BANK_END.100D** (2026-12-21) are the author's own SFOs, Ztp 392880/23 and
   434880/23, at the bottom of the left and right lists; each switches with a CDOWN at its Ztp + 8280 (583320/23 and
   625320/23), which reads it − 82.80.
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's

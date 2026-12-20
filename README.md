@@ -28,7 +28,7 @@ second. The left list has thirteen boxes and the right twelve, top down in the o
 switch between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third
 (END_OF_SEAL_JUDGMENTS.100D ⇄ its CDOWN), the tenth (ARM_7FOLD_LIGHT_BEGIN.100D ⇄ its CDOWN) and the eleventh
 (KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right the first
-(MANCHILD_BORN_EASTER.100D ⇄ MANCHILD_BORN_CHRISTMAS.100D), the second (1ST_TRUMPET_HAIL_FIRE_BLOOD.100D ⇄ its CDOWN),
+(MANCHILD_BORN_EASTER.100D ⇄ its CDOWN; MANCHILD_BORN_CHRISTMAS.100D ⇄ its CDOWN is the left's first), the second (1ST_TRUMPET_HAIL_FIRE_BLOOD.100D ⇄ its CDOWN),
 the third (END_OF_TRUMPET_JUDGMENTS.100D ⇄ its CDOWN), the fourth (EXE_TPDP.100D ⇄ EXE_CDOWN.100D), the fifth
 (A_RAPTURE_OCCURS_CA_HERE.100D ⇄ its CDOWN), the sixth (the three HEM-BOSS yJ clocks), the ninth
 (MARRIAGE_SUPPER_BEGIN?.100D ⇄ its CDOWN) and the tenth (ARM_7FOLD_LIGHT_END.100D ⇄ its CDOWN).
@@ -169,7 +169,7 @@ Phones and computers show the same arrangement.
   over the clock's own denominator, 23·86 400 000) and are shown floored, as a clock shows the tick it has
   reached. Each clock's tooltip gives its formula and the instant at which it reads 0.
 - **Placement.** The two lists stand below the dial and its panel, the left beside the right, on phones and computers
-  alike (since 2026-12-12), with MY_SALVATION.YJ and the MANCHILD box on top. The panel keeps no height in reserve, so
+  alike (since 2026-12-12), with the two MANCHILD boxes on top. The panel keeps no height in reserve, so
   the first row sits just under "Choose a site.", and choosing a site moves the clocks down. From 2026-12-03 to
   2026-12-12, windows wide enough showed the lists down the window's left and right edges, beside the dial.
 - `clocks.js` holds the definitions, the reading and the two lists (`SIDES`). It also loads under Node

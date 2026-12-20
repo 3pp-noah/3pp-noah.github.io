@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with forty clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with forty-two clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,8 +23,8 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Forty clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. Each list has twelve boxes, top down in the order of this table; fourteen of the twenty-four are buttons that
+Forty-two clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. The left list has thirteen boxes and the right twelve, top down in the order of this table; fifteen of the twenty-five are buttons that
 switch between their clocks: on the left the second (7TH_SEAL_SILENCE_HALF_HOUR.100D ⇄ its CDOWN), the third
 (END_OF_SEAL_JUDGMENTS.100D ⇄ its CDOWN), the tenth (ARM_7FOLD_LIGHT_BEGIN.100D ⇄ its CDOWN) and the eleventh
 (KINGS.3500D → NAPOLEON.3500D → SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D); on the right the first
@@ -36,6 +36,8 @@ Phones and computers show the same arrangement.
 
 | side | clock | reading | it reads 0 at (Nsukka) |
 |---|---|---|---|
+| left | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
+| left, pressed | **CDOWN_MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 24269) / 100 | 2036-04-18 10:26:05.217 |
 | left | **MY_SALVATION.YJ** | (TNLDY − 182500/23) / 360 | 1991-07-29 00:00:00.000 |
 | left | **7TH_SEAL_SILENCE_HALF_HOUR.100D** | (TNLDY − 15491.8) / 100 | 2012-04-06 10:51:07.826 |
 | left, pressed | **CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D** | (TNLDY − 23771.8) / 100 | 2034-12-08 10:51:07.826 |
@@ -55,7 +57,7 @@ Phones and computers show the same arrangement.
 | left, pressed | **NAPOLEON.3500D** | (TNLDY + 82936.95687) / 3500 | 1742-10-04 09:22:58.606 |
 | left, pressed again | **SYNODIC-PERIOD-CONTAINING-70WKS-OF-DANIEL.35D** | (TNLDY − 8625) / 35 | 1993-06-18 18:46:57.391 |
 | right | **MANCHILD_BORN_EASTER.100D** | (TNLDY − 15999) / 100 | 2013-08-27 10:26:05.217 |
-| right, pressed | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
+| right, pressed | **CDOWN_MANCHILD_BORN_EASTER.100D** | (TNLDY − 24279) / 100 | 2036-04-28 10:26:05.217 |
 | right | **1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 15672.8) / 100 | 2012-10-04 10:51:07.826 |
 | right, pressed | **CDOWN_1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 23952.8) / 100 | 2035-06-07 10:51:07.826 |
 | right | **END_OF_TRUMPET_JUDGMENTS.100D** | (TNLDY − 18178) / 100 | 2019-08-15 03:07:49.565 |
@@ -146,6 +148,10 @@ Phones and computers show the same arrangement.
   `*my-own-house-4680days-100d*` (Ztp 18840); its CDOWN, CDOWN_ON_THE_MONEY2.100D, is `*my-own-house-4680days-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*`
   (Ztp 27120). **ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D** and **CDOWN_ON_THE_MONEY1.100D** (2026-12-20) are the author's
   own SFOs, Z = 100·Y + 18794.7 and Z = 100·Y + 27074.7; they share a box under the HEM-BOSS clocks.
+- **The two MANCHILD clocks** have had boxes of their own since 2026-12-21: MANCHILD_BORN_CHRISTMAS.100D heads the left
+  list and MANCHILD_BORN_EASTER.100D the right, each switching with its CDOWN, `sfo43`'s
+  `*manchild-born-christmas-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` (Ztp 24269) and
+  `*manchild-born-easter-etc-…*` (Ztp 24279). From 2026-12-12 to 2026-12-21 they shared one box.
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp

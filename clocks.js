@@ -1,4 +1,4 @@
-/* The forty-seven clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The sixty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -34,7 +34,9 @@
    their own, each with its CDOWN: CHRISTMAS heads the left list, EASTER the right. 10DT.2800D/23 is the author's name
    for sfo12's *ten-days-tribulation-unto-armageddon-ca-gathering-starts-2800ddiv23*, (TNLDY - Ztp) / (2800/23 days).
    CA_THE_ZERO_BANK_BEGIN.100D (Ztp 392880/23) and CA_THE_ZERO_BANK_END.100D (Ztp 434880/23) are the author's own SFOs
-   (2026-12-21), each switching with a CDOWN at its Ztp + 8280.
+   (2026-12-21), each switching with a CDOWN at its Ztp + 8280. Every CDOWN_….100D has a CDOWN_….YG twin (2026-12-23):
+   the same Ztp counted in Yg = 17640/48.3 = 8400/23 days, (TNLDY - Ztp) / Yg, to 9 places; a box steps from the event
+   to its CDOWN_….100D and on to its CDOWN_….YG.
 
      EXE_TPDP.100D                         Ztp 17651.8  = 14160 + 100·34.918, REVOTT's EXE_TPDP slice (crf0 "on EXE_TPDP.100D")
      END_IE_PURPOSE.100D, aka GOG_ID.100D  Ztp 22440    = 14160 + 100·82.80 (crf0 "on GOGID.100D", "on END_IE_PURPOSE_BIRTH.100D")
@@ -223,6 +225,11 @@
     zbe: { name: "CA_THE_ZERO_BANK_END.100D", ztp: [434880n, 23n], ztpText: "434880/23" },
     zbecd: { name: "CDOWN_CA_THE_ZERO_BANK_END.100D", ztp: [625320n, 23n], ztpText: "625320/23" },
   };
+  /* Every CDOWN_….100D gets a CDOWN_….YG twin, key <key>yg: the same Ztp in Yg (8400/23 days). */
+  for (const [k, c] of Object.entries(CLOCKS)) if (/^CDOWN_.*\.100D$/.test(c.name))
+    CLOCKS[k + "yg"] = { name: c.name.replace(/\.100D$/, ".YG"), ztp: c.ztp, ztpText: c.ztpText,
+      unit: [BigInt(Yg.YG_NUM), BigInt(Yg.YG_DEN)], places: 9,
+      detail: `Ztp ${c.ztpText} · Yg = 17640/48.3 d`, formula: `(TNLDY − ${c.ztpText}) / Yg, with Yg = 17640/48.3 = 8400/23 days` };
   for (const c of Object.values(CLOCKS)) {
     if (c.unit === undefined) c.unit = [100n, 1n];       // days per unit, as a fraction
     if (c.places === undefined) c.places = 8;
@@ -242,6 +249,11 @@
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
                           [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb,
                           CLOCKS.tdt, [CLOCKS.zbe, CLOCKS.zbecd]] };
+  /* Each CDOWN_….100D in a box is followed by its CDOWN_….YG twin. */
+  const twin = c => CLOCKS[[...Object.entries(CLOCKS)].find(([, v]) => v === c)[0] + "yg"];
+  for (const list of Object.values(SIDES)) list.forEach((e, i) => {
+    if (Array.isArray(e)) list[i] = e.flatMap(c => twin(c) ? [c, twin(c)] : [c]);
+  });
 
   const api = { CLOCKS, SIDES, fixed, read, zeros };
   root.HubClocks = api;

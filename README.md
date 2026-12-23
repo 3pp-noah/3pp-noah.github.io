@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with sixty-four clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with seventy clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,8 +23,8 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Sixty-four clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
-second. Each list has fourteen boxes, top down in the order of this table; seventeen of the twenty-eight are buttons
+Seventy clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+second. Each list has fifteen boxes, top down in the order of this table; seventeen of the twenty-eight are buttons
 that switch between their clocks (the rows marked "pressed", plus the CDOWN_….YG twins below); each visit starts on
 each box's first clock.
 Phones and computers show the same arrangement.
@@ -34,6 +34,8 @@ Phones and computers show the same arrangement.
 | left | **MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 15989) / 100 | 2013-08-17 10:26:05.217 |
 | left, pressed | **CDOWN_MANCHILD_BORN_CHRISTMAS.100D** | (TNLDY − 24269) / 100 | 2036-04-18 10:26:05.217 |
 | left | **MY_SALVATION.YJ** | (TNLDY − 182500/23) / 360 | 1991-07-29 00:00:00.000 |
+| left | **DANIEL_1126B.100D** | (TNLDY − 14826) / 100 | 2010-06-11 02:05:13.043 |
+| left, pressed | **CDOWN_DANIEL_1126B.100D** (then its .YG twin) | (TNLDY − 23106) / 100 | 2033-02-11 02:05:13.043 |
 | left | **7TH_SEAL_SILENCE_HALF_HOUR.100D** | (TNLDY − 15491.8) / 100 | 2012-04-06 10:51:07.826 |
 | left, pressed | **CDOWN_7TH_SEAL_SILENCE_HALF_HOUR.100D** | (TNLDY − 23771.8) / 100 | 2034-12-08 10:51:07.826 |
 | left | **END_OF_SEAL_JUDGMENTS.100D** | (TNLDY − 18011.8) / 100 | 2019-03-01 22:19:49.565 |
@@ -57,6 +59,8 @@ Phones and computers show the same arrangement.
 | right, pressed | **CDOWN_MANCHILD_BORN_EASTER.100D** | (TNLDY − 24279) / 100 | 2036-04-28 10:26:05.217 |
 | right | **1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 15672.8) / 100 | 2012-10-04 10:51:07.826 |
 | right, pressed | **CDOWN_1ST_TRUMPET_HAIL_FIRE_BLOOD.100D** | (TNLDY − 23952.8) / 100 | 2035-06-07 10:51:07.826 |
+| right | **4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D** | (TNLDY − 16752.8) / 100 | 2015-09-19 19:12:00.000 |
+| right, pressed | **CDOWN_4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D** (then its .YG twin) | (TNLDY − 25032.8) / 100 | 2038-05-22 19:12:00.000 |
 | right | **END_OF_TRUMPET_JUDGMENTS.100D** | (TNLDY − 18178) / 100 | 2019-08-15 03:07:49.565 |
 | right, pressed | **CDOWN_END_OF_TRUMPET_JUDGMENTS.100D** | (TNLDY − 26458) / 100 | 2042-04-17 03:07:49.565 |
 | right | **EXE_TPDP.100D** | (TNLDY − 17651.8) / 100 | 2018-03-07 03:32:52.174 |
@@ -164,6 +168,10 @@ Phones and computers show the same arrangement.
   clock: a press moves from the event to CDOWN_….100D, the next to CDOWN_….YG, the next back to the event. Fifteen twins:
   one per CDOWN_….100D, and EXE_CDOWN.YG for EXE_CDOWN.100D (2026-12-23, at the author's word). WHIZZ-KIDS-BEAST.100D got its CDOWN the same
   day, at 16610 + 8280 = 24890 (the clock is the author's own; the engine has no map for it).
+- **4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D** and **DANIEL_1126B.100D** (2026-12-23) are the author's names, used on
+  this page only, for `sfo26`'s `*fourth-trumpet-a-third-part-of-the-sun-moon-and-stars-are-smitten100d*` (Ztp 16752.8;
+  CDOWN `*fourth-trumpet-etc-with-bb-82pt80-…-100d*`, 25032.8) and `sfo08`'s `*and-many-shall-fall-down-slain100d*` (Ztp
+  14826; CDOWN `*and-many-etc-with-bb-82pt80-…-100d*`, 23106). They stand side by side in the third row.
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp

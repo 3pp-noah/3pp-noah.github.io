@@ -1,4 +1,4 @@
-/* The sixty-four clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The seventy clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -61,6 +61,12 @@
                                                           ztp-100d-by-tnldy*; named by the author (2026-12-13)
      WHIZZ-KIDS-BEAST.100D                 Ztp 16610    the author's (2026-11-22)
      CDOWN_WHIZZ-KIDS-BEAST.100D           Ztp 24890    = 16610 + 8280, with its .YG twin (2026-12-23)
+     4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D
+                                           Ztp 16752.8  sfo26 *fourth-trumpet-a-third-part-of-the-sun-moon-and-stars-are-
+                                                          smitten100d-by-tnldy*; CDOWN 25032.8 = sfo26 *fourth-trumpet-etc-
+                                                          with-bb-82pt80-…-100d*; named by the author (2026-12-23)
+     DANIEL_1126B.100D                     Ztp 14826    sfo08 *and-many-shall-fall-down-slain100d-by-tnldy*; CDOWN 23106 =
+                                                          sfo08 *and-many-etc-with-bb-82pt80-…-100d*; named by the author
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
        aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D             nearest Ztp is 18794.8 (sfo11 HEM_BOSS.100D setting 0;
                                                           sfo30 ON THE MONEY1, 360D); HEM-BOSS.100D's own is 18793.8
@@ -179,6 +185,10 @@
     msbcd: { name: "CDOWN_MARRIAGE_SUPPER_BEGIN?.100D", ztp: Yg.frac("26414.8"), ztpText: "26414.8" },  // ARM_CDOWN.100D till 2026-12-13
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
     wkbcd: { name: "CDOWN_WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("24890"), ztpText: "24890" },
+    trump4: { name: "4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D", ztp: Yg.frac("16752.8"), ztpText: "16752.8" },
+    trump4cd: { name: "CDOWN_4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D", ztp: Yg.frac("25032.8"), ztpText: "25032.8" },
+    dan: { name: "DANIEL_1126B.100D", ztp: Yg.frac("14826"), ztpText: "14826" },
+    dancd: { name: "CDOWN_DANIEL_1126B.100D", ztp: Yg.frac("23106"), ztpText: "23106" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
     hbes: { name: "HEM-BOSS_HSOTP_EARLY_START.YJ", ztp: Yg.frac("17112.8"), ztpText: "17112.8", unit: [360n, 1n], places: 9,
@@ -245,10 +255,10 @@
 
   /* The two sides of the page, each listed top down. An entry of several clocks is a button that steps through them in
      turn; every visit starts on the first. */
-  const SIDES = { left: [[CLOCKS.mbc, CLOCKS.mbccd], CLOCKS.mysal, [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
+  const SIDES = { left: [[CLOCKS.mbc, CLOCKS.mbccd], CLOCKS.mysal, [CLOCKS.dan, CLOCKS.dancd], [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
                          CLOCKS.tnlyg, CLOCKS.tnlyj, [CLOCKS.otm2, CLOCKS.otm2cd], CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.light7b, CLOCKS.light7bcd],
                          [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], [CLOCKS.zbb, CLOCKS.zbbcd]],
-                  right: [[CLOCKS.mbe, CLOCKS.mbecd], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
+                  right: [[CLOCKS.mbe, CLOCKS.mbecd], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trump4, CLOCKS.trump4cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
                           [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], [CLOCKS.wkb, CLOCKS.wkbcd],
                           CLOCKS.tdt, [CLOCKS.zbe, CLOCKS.zbecd]] };

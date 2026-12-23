@@ -4,7 +4,7 @@
 
 `index.html` is the page: a large Ω with nine radio buttons around it —
 NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
-which has its own home under the 3pp-noah organisation — with sixty-two clocks below the dial and, behind the ✦ beside
+which has its own home under the 3pp-noah organisation — with sixty-four clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
 directly. No build step, no dependencies.
@@ -23,7 +23,7 @@ directly. No build step, no dependencies.
 
 ## The clocks below the dial
 
-Sixty-two clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
+Sixty-four clocks run in two lists below the dial, the left beside the right, all read at one instant, ten times a
 second. Each list has fourteen boxes, top down in the order of this table; seventeen of the twenty-eight are buttons
 that switch between their clocks (the rows marked "pressed", plus the CDOWN_….YG twins below); each visit starts on
 each box's first clock.
@@ -75,6 +75,7 @@ Phones and computers show the same arrangement.
 | right | **ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 18148) / 100 | 2019-07-16 03:07:49.565 |
 | right, pressed | **CDOWN_ARM_7FOLD_LIGHT_END.100D** | (TNLDY − 26428) / 100 | 2042-03-18 03:07:49.565 |
 | right | **WHIZZ-KIDS-BEAST.100D** | (TNLDY − 16610) / 100 | 2015-04-30 00:00:00.000 |
+| right, pressed | **CDOWN_WHIZZ-KIDS-BEAST.100D** (then its .YG twin) | (TNLDY − 24890) / 100 | 2037-12-31 00:00:00.000 |
 | right | **10DT.2800D/23** | (TNLDY − 16282.6) / (2800/23 days) | 2014-06-06 19:37:02.609 |
 | right | **CA_THE_ZERO_BANK_END.100D** | (TNLDY − 434880/23) / 100 | 2021-08-14 12:31:18.261 |
 | right, pressed | **CDOWN_CA_THE_ZERO_BANK_END.100D** | (TNLDY − 625320/23) / 100 | 2044-04-15 12:31:18.261 |
@@ -161,7 +162,8 @@ Phones and computers show the same arrangement.
 - **The CDOWN_….YG twins** (2026-12-23): every CDOWN_….100D clock has a twin with the same name ending .YG and the same
   Ztp, counted in Yg = 17640/48.3 = 8400/23 days: (TNLDY − Ztp) / Yg, to 9 places. In each box it follows its .100D
   clock: a press moves from the event to CDOWN_….100D, the next to CDOWN_….YG, the next back to the event. Fifteen twins:
-  one per CDOWN_….100D, and EXE_CDOWN.YG for EXE_CDOWN.100D (2026-12-23, at the author's word).
+  one per CDOWN_….100D, and EXE_CDOWN.YG for EXE_CDOWN.100D (2026-12-23, at the author's word). WHIZZ-KIDS-BEAST.100D got its CDOWN the same
+  day, at 16610 + 8280 = 24890 (the clock is the author's own; the engine has no map for it).
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;
   `sfo26` first trumpet, Ztp 23952.8; `sfo50` end of the seal judgments, Ztp 26291.8, and of the trumpet judgments, Ztp

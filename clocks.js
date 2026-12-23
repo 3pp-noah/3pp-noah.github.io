@@ -1,4 +1,4 @@
-/* The sixty-two clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The sixty-four clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -60,6 +60,7 @@
      CDOWN_ARM_7FOLD_LIGHT_END.100D        Ztp 26428    sfo49 *the-light-of-the-sun2-etc-with-bb-82pt80-ie-on-gogid-placed-as-
                                                           ztp-100d-by-tnldy*; named by the author (2026-12-13)
      WHIZZ-KIDS-BEAST.100D                 Ztp 16610    the author's (2026-11-22)
+     CDOWN_WHIZZ-KIDS-BEAST.100D           Ztp 24890    = 16610 + 8280, with its .YG twin (2026-12-23)
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
        aka HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D             nearest Ztp is 18794.8 (sfo11 HEM_BOSS.100D setting 0;
                                                           sfo30 ON THE MONEY1, 360D); HEM-BOSS.100D's own is 18793.8
@@ -140,7 +141,8 @@
    one between ON_THE_MONEY1_BUILDING_MY_OWN_HOUSE.100D and CDOWN_ON_THE_MONEY1.100D,
    SHULAM-THE-QUEEN.1000D/7, DNPS.100D, a button that switches between MARRIAGE_SUPPER_BEGIN?.100D and
    CDOWN_MARRIAGE_SUPPER_BEGIN?.100D, one between ARM_7FOLD_LIGHT_END.100D and CDOWN_ARM_7FOLD_LIGHT_END.100D (each
-   starts on the first), WHIZZ-KIDS-BEAST.100D, 10DT.2800D/23 and a button between
+   starts on the first), a button that steps WHIZZ-KIDS-BEAST.100D → CDOWN_WHIZZ-KIDS-BEAST.100D → its .YG,
+   10DT.2800D/23 and a button between
    CA_THE_ZERO_BANK_END.100D and CDOWN_CA_THE_ZERO_BANK_END.100D. Phones and computers show the same
    arrangement: the two lists below the dial and its panel, the left beside the right.
 
@@ -176,6 +178,7 @@
     execd: { name: "EXE_CDOWN.100D", ztp: Yg.frac("25931.8"), ztpText: "25931.8" },
     msbcd: { name: "CDOWN_MARRIAGE_SUPPER_BEGIN?.100D", ztp: Yg.frac("26414.8"), ztpText: "26414.8" },  // ARM_CDOWN.100D till 2026-12-13
     wkb: { name: "WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("16610"), ztpText: "16610" },
+    wkbcd: { name: "CDOWN_WHIZZ-KIDS-BEAST.100D", ztp: Yg.frac("24890"), ztpText: "24890" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
     hbes: { name: "HEM-BOSS_HSOTP_EARLY_START.YJ", ztp: Yg.frac("17112.8"), ztpText: "17112.8", unit: [360n, 1n], places: 9,
@@ -247,7 +250,7 @@
                          [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], [CLOCKS.zbb, CLOCKS.zbbcd]],
                   right: [[CLOCKS.mbe, CLOCKS.mbecd], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
-                          [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], CLOCKS.wkb,
+                          [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], [CLOCKS.wkb, CLOCKS.wkbcd],
                           CLOCKS.tdt, [CLOCKS.zbe, CLOCKS.zbecd]] };
   /* Each CDOWN_….100D in a box is followed by its CDOWN_….YG twin. */
   const twin = c => CLOCKS[[...Object.entries(CLOCKS)].find(([, v]) => v === c)[0] + "yg"];

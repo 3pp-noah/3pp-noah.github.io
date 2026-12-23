@@ -1,4 +1,4 @@
-/* The sixty-one clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The sixty-two clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -34,7 +34,7 @@
    their own, each with its CDOWN: CHRISTMAS heads the left list, EASTER the right. 10DT.2800D/23 is the author's name
    for sfo12's *ten-days-tribulation-unto-armageddon-ca-gathering-starts-2800ddiv23*, (TNLDY - Ztp) / (2800/23 days).
    CA_THE_ZERO_BANK_BEGIN.100D (Ztp 392880/23) and CA_THE_ZERO_BANK_END.100D (Ztp 434880/23) are the author's own SFOs
-   (2026-12-21), each switching with a CDOWN at its Ztp + 8280. Every CDOWN_….100D has a CDOWN_….YG twin (2026-12-23):
+   (2026-12-21), each switching with a CDOWN at its Ztp + 8280. Every CDOWN_….100D, and EXE_CDOWN.100D, has a …YG twin (2026-12-23):
    the same Ztp counted in Yg = 17640/48.3 = 8400/23 days, (TNLDY - Ztp) / Yg, to 9 places; a box steps from the event
    to its CDOWN_….100D and on to its CDOWN_….YG.
 
@@ -225,8 +225,8 @@
     zbe: { name: "CA_THE_ZERO_BANK_END.100D", ztp: [434880n, 23n], ztpText: "434880/23" },
     zbecd: { name: "CDOWN_CA_THE_ZERO_BANK_END.100D", ztp: [625320n, 23n], ztpText: "625320/23" },
   };
-  /* Every CDOWN_….100D gets a CDOWN_….YG twin, key <key>yg: the same Ztp in Yg (8400/23 days). */
-  for (const [k, c] of Object.entries(CLOCKS)) if (/^CDOWN_.*\.100D$/.test(c.name))
+  /* Every CDOWN_….100D, and EXE_CDOWN.100D, gets a ….YG twin, key <key>yg: the same Ztp in Yg (8400/23 days). */
+  for (const [k, c] of Object.entries(CLOCKS)) if (/^(CDOWN_.*|EXE_CDOWN)\.100D$/.test(c.name))
     CLOCKS[k + "yg"] = { name: c.name.replace(/\.100D$/, ".YG"), ztp: c.ztp, ztpText: c.ztpText,
       unit: [BigInt(Yg.YG_NUM), BigInt(Yg.YG_DEN)], places: 9,
       detail: `Ztp ${c.ztpText} · Yg = 17640/48.3 d`, formula: `(TNLDY − ${c.ztpText}) / Yg, with Yg = 17640/48.3 = 8400/23 days` };

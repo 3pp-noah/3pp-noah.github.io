@@ -65,7 +65,7 @@
                                            Ztp 16752.8  sfo26 *fourth-trumpet-a-third-part-of-the-sun-moon-and-stars-are-
                                                           smitten100d-by-tnldy*; CDOWN 25032.8 = sfo26 *fourth-trumpet-etc-
                                                           with-bb-82pt80-…-100d*; named by the author (2026-12-23)
-     PHDP_NENE_40YG.1000D/6.9 … ROUND_AIMEE_PROPER.2731D/18 (one box, bottom right, 2026-12-27): sfo02's
+     PHDP_NMI_40YG.1000D/6.9 … ROUND_ARM_PROPER.2731D/18 (one box, bottom right, 2026-12-27): sfo02's
        *project-hybridization-development-parametric40yg-maryann1000ddiv6pt9* (Ztp 332550/23), *…-obianuju…* (337380/23),
        *…-nkechichiomaosoka40yj-taop1-internals1000ddiv7* (2354400/161), *…-taop2-…* (102420/7), *…28yg-jennifer700ddiv6pt9*
        (14040) and sfo04's *roundabout-aimee-magnified-proper2731ddiv18* (16348); the engine's decimals for 2354400/161 and
@@ -196,7 +196,7 @@
     trump4cd: { name: "CDOWN_4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D", ztp: Yg.frac("25032.8"), ztpText: "25032.8" },
     dan: { name: "DANIEL_1126B.100D", ztp: Yg.frac("14826"), ztpText: "14826" },
     dancd: { name: "CDOWN_DANIEL_1126B.100D", ztp: Yg.frac("23106"), ztpText: "23106" },
-    nene: { name: "PHDP_NENE_40YG.1000D/6.9", ztp: [332550n, 23n], ztpText: "332550/23", unit: [10000n, 69n], places: 8,
+    nene: { name: "PHDP_NMI_40YG.1000D/6.9", ztp: [332550n, 23n], ztpText: "332550/23", unit: [10000n, 69n], places: 8,
       detail: "Ztp 332550/23 · 1000/6.9 d", formula: "(TNLDY − 332550/23) · 6.9 / 1000" },
     ueo: { name: "PHDP_UEO_40YG.1000D/6.9", ztp: [337380n, 23n], ztpText: "337380/23", unit: [10000n, 69n], places: 8,
       detail: "Ztp 337380/23 · 1000/6.9 d", formula: "(TNLDY − 337380/23) · 6.9 / 1000" },
@@ -204,9 +204,9 @@
       detail: "Ztp 2354400/161 · 1000/7 d", formula: "(TNLDY − 2354400/161) · 7 / 1000" },
     nco2: { name: "PHDP_NCO2_40YJ.1000D/7", ztp: [102420n, 7n], ztpText: "102420/7", unit: [1000n, 7n], places: 8,
       detail: "Ztp 102420/7 · 1000/7 d", formula: "(TNLDY − 102420/7) · 7 / 1000" },
-    jenny: { name: "PHDP_JENNY_28YG.700D/6.9", ztp: [14040n, 1n], ztpText: "14040", unit: [7000n, 69n], places: 8,
+    jenny: { name: "PHDP_JNO_28YG.700D/6.9", ztp: [14040n, 1n], ztpText: "14040", unit: [7000n, 69n], places: 8,
       detail: "Ztp 14040 · 700/6.9 d", formula: "(TNLDY − 14040) · 6.9 / 700" },
-    aimee: { name: "ROUND_AIMEE_PROPER.2731D/18", ztp: [16348n, 1n], ztpText: "16348", unit: [2731n, 18n], places: 8,
+    aimee: { name: "ROUND_ARM_PROPER.2731D/18", ztp: [16348n, 1n], ztpText: "16348", unit: [2731n, 18n], places: 8,
       detail: "Ztp 16348 · 2731/18 d", formula: "(TNLDY − 16348) · 18 / 2731" },
     fig904: { name: "BIRTH_FIG_M904TNLDY.YJ", ztp: [-41581n, 46n], ztpText: "−41581/46", unit: [360n, 1n], places: 9,
       detail: "Ztp −41581/46 · yJ = 360 d", formula: "(TNLDY + 41581/46) / 360" },

@@ -89,12 +89,12 @@ Phones and computers show the same arrangement.
 | right | **10DT.2800D/23** | (TNLDY − 16282.6) / (2800/23 days) | 2014-06-06 19:37:02.609 |
 | right | **CA_THE_ZERO_BANK_END.100D** | (TNLDY − 434880/23) / 100 | 2021-08-14 12:31:18.261 |
 | right, pressed | **CDOWN_CA_THE_ZERO_BANK_END.100D** | (TNLDY − 625320/23) / 100 | 2044-04-15 12:31:18.261 |
-| right (last box) | **PHDP_NENE_40YG.1000D/6.9** | (TNLDY − 332550/23) · 6.9 / 1000 | 2009-06-09 00:00:00.000 |
+| right (last box) | **PHDP_NMI_40YG.1000D/6.9** | (TNLDY − 332550/23) · 6.9 / 1000 | 2009-06-09 00:00:00.000 |
 | right (last box), pressed | **PHDP_UEO_40YG.1000D/6.9** | (TNLDY − 337380/23) · 6.9 / 1000 | 2010-01-04 18:46:57.391 |
 | right (last box), pressed ×2 | **PHDP_NCO1_40YJ.1000D/7** | (TNLDY − 2354400/161) · 7 / 1000 | 2009-11-20 21:45:50.311 |
 | right (last box), pressed ×3 | **PHDP_NCO2_40YJ.1000D/7** | (TNLDY − 102420/7) · 7 / 1000 | 2009-11-28 17:35:24.224 |
-| right (last box), pressed ×4 | **PHDP_JENNY_28YG.700D/6.9** | (TNLDY − 14040) · 6.9 / 700 | 2008-04-15 12:31:18.261 |
-| right (last box), pressed ×5 | **ROUND_AIMEE_PROPER.2731D/18** | (TNLDY − 16348) · 18 / 2731 | 2014-08-11 05:13:02.609 |
+| right (last box), pressed ×4 | **PHDP_JNO_28YG.700D/6.9** | (TNLDY − 14040) · 6.9 / 700 | 2008-04-15 12:31:18.261 |
+| right (last box), pressed ×5 | **ROUND_ARM_PROPER.2731D/18** | (TNLDY − 16348) · 18 / 2731 | 2014-08-11 05:13:02.609 |
 
 - **TNLDY** comes from `nsukka-yg-clock.js`, a byte-identical copy of the Nsukka/Yg clock that every
   other 3PP-NOAH site uses: the Yg year (17640/48.3 days) laid on Nsukka's calendar from 1 December and
@@ -187,9 +187,9 @@ Phones and computers show the same arrangement.
 - **The last boxes** (2026-12-27), each stepping through six clocks: on the left the birth of the fig tree, `sfo38`'s
   `*birth-of-the-fig-tree-…-yj*` maps (BIRTH_FIG_M904TNLDY.YJ, M898, M884, M879, M1800 and 0TNLDY.YJ; Ztps −41581/46,
   −41305/46, −40661/46, −40431/46, −1800 and 0, i.e. −903, −897, −883 and −878 each − 43/46; unit 360 d); on the right
-  `sfo02`'s project-hybridization-development-parametric maps (PHDP_NENE_40YG.1000D/6.9, Ztp 332550/23; PHDP_UEO_40YG.1000D/6.9,
-  337380/23; PHDP_NCO1_40YJ.1000D/7, 2354400/161; PHDP_NCO2_40YJ.1000D/7, 102420/7; PHDP_JENNY_28YG.700D/6.9, 14040) and
-  `sfo04`'s `*roundabout-aimee-magnified-proper2731ddiv18*` (ROUND_AIMEE_PROPER.2731D/18, 16348). The engine writes the
+  `sfo02`'s project-hybridization-development-parametric maps (PHDP_NMI_40YG.1000D/6.9, Ztp 332550/23; PHDP_UEO_40YG.1000D/6.9,
+  337380/23; PHDP_NCO1_40YJ.1000D/7, 2354400/161; PHDP_NCO2_40YJ.1000D/7, 102420/7; PHDP_JNO_28YG.700D/6.9, 14040) and
+  `sfo04`'s `*roundabout-aimee-magnified-proper2731ddiv18*` (ROUND_ARM_PROPER.2731D/18, 16348). The engine writes the
   NCO1 and NCO2 Ztps as decimals one unit in the last place of a double off these exact ratios. Page-only names.
 - **The eight CDOWN clocks** (2026-12-13) are the author's names, used on this page only, for the engine's
   `*…-etc-with-bb-82pt80-ie-on-gogid-placed-as-ztp-100d*` maps of the same eight events (`sfo43` seventh seal, Ztp 23771.8;

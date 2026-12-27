@@ -1,4 +1,4 @@
-/* The seventy clocks of the 3PP-NOAH page, in two lists side by side below the dial.
+/* The eighty-two clocks of the 3PP-NOAH page, in two lists side by side below the dial.
 
    TNLDY is read from Nsukka on the Yg clock (nsukka-yg-clock.js). TNL.YG and TNL.YJ are TNLDY counted in Yg and in yJ,
    the engine's *tnl-yg* and *tnl-yj* (sfo10: (Z - 0)·48.3/17640 and (Z - 0)/360). Thirty are 100-day clocks, each
@@ -65,6 +65,13 @@
                                            Ztp 16752.8  sfo26 *fourth-trumpet-a-third-part-of-the-sun-moon-and-stars-are-
                                                           smitten100d-by-tnldy*; CDOWN 25032.8 = sfo26 *fourth-trumpet-etc-
                                                           with-bb-82pt80-…-100d*; named by the author (2026-12-23)
+     PHDP_NENE_40YG.1000D/6.9 … ROUND_AIMEE_PROPER.2731D/18 (one box, bottom right, 2026-12-27): sfo02's
+       *project-hybridization-development-parametric40yg-maryann1000ddiv6pt9* (Ztp 332550/23), *…-obianuju…* (337380/23),
+       *…-nkechichiomaosoka40yj-taop1-internals1000ddiv7* (2354400/161), *…-taop2-…* (102420/7), *…28yg-jennifer700ddiv6pt9*
+       (14040) and sfo04's *roundabout-aimee-magnified-proper2731ddiv18* (16348); the engine's decimals for 2354400/161 and
+       102420/7 differ from the exact ratios by one unit in the last place of a double
+     BIRTH_FIG_M904TNLDY.YJ … BIRTH_FIG_0TNLDY.YJ (one box, bottom left, 2026-12-27): sfo38's *birth-of-the-fig-tree-…-yj*
+       maps, Ztp −41581/46, −41305/46, −40661/46, −40431/46 (−903, −897, −883, −878, each − 43/46), −1800 and 0; unit 360 d
      DANIEL_1126B.100D                     Ztp 14826    sfo08 *and-many-shall-fall-down-slain100d-by-tnldy*; CDOWN 23106 =
                                                           sfo08 *and-many-etc-with-bb-82pt80-…-100d*; named by the author
      HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ,     Ztp 18794.7  the author's (2026-12-02); unit yJ = 360 d. The engine's
@@ -189,6 +196,30 @@
     trump4cd: { name: "CDOWN_4TH_TRUMPET_1/3_SUN_MOON_STARS_SMITTEN.100D", ztp: Yg.frac("25032.8"), ztpText: "25032.8" },
     dan: { name: "DANIEL_1126B.100D", ztp: Yg.frac("14826"), ztpText: "14826" },
     dancd: { name: "CDOWN_DANIEL_1126B.100D", ztp: Yg.frac("23106"), ztpText: "23106" },
+    nene: { name: "PHDP_NENE_40YG.1000D/6.9", ztp: [332550n, 23n], ztpText: "332550/23", unit: [10000n, 69n], places: 8,
+      detail: "Ztp 332550/23 · 1000/6.9 d", formula: "(TNLDY − 332550/23) · 6.9 / 1000" },
+    ueo: { name: "PHDP_UEO_40YG.1000D/6.9", ztp: [337380n, 23n], ztpText: "337380/23", unit: [10000n, 69n], places: 8,
+      detail: "Ztp 337380/23 · 1000/6.9 d", formula: "(TNLDY − 337380/23) · 6.9 / 1000" },
+    nco1: { name: "PHDP_NCO1_40YJ.1000D/7", ztp: [2354400n, 161n], ztpText: "2354400/161", unit: [1000n, 7n], places: 8,
+      detail: "Ztp 2354400/161 · 1000/7 d", formula: "(TNLDY − 2354400/161) · 7 / 1000" },
+    nco2: { name: "PHDP_NCO2_40YJ.1000D/7", ztp: [102420n, 7n], ztpText: "102420/7", unit: [1000n, 7n], places: 8,
+      detail: "Ztp 102420/7 · 1000/7 d", formula: "(TNLDY − 102420/7) · 7 / 1000" },
+    jenny: { name: "PHDP_JENNY_28YG.700D/6.9", ztp: [14040n, 1n], ztpText: "14040", unit: [7000n, 69n], places: 8,
+      detail: "Ztp 14040 · 700/6.9 d", formula: "(TNLDY − 14040) · 6.9 / 700" },
+    aimee: { name: "ROUND_AIMEE_PROPER.2731D/18", ztp: [16348n, 1n], ztpText: "16348", unit: [2731n, 18n], places: 8,
+      detail: "Ztp 16348 · 2731/18 d", formula: "(TNLDY − 16348) · 18 / 2731" },
+    fig904: { name: "BIRTH_FIG_M904TNLDY.YJ", ztp: [-41581n, 46n], ztpText: "−41581/46", unit: [360n, 1n], places: 9,
+      detail: "Ztp −41581/46 · yJ = 360 d", formula: "(TNLDY + 41581/46) / 360" },
+    fig898: { name: "BIRTH_FIG_M898TNLDY.YJ", ztp: [-41305n, 46n], ztpText: "−41305/46", unit: [360n, 1n], places: 9,
+      detail: "Ztp −41305/46 · yJ = 360 d", formula: "(TNLDY + 41305/46) / 360" },
+    fig884: { name: "BIRTH_FIG_M884TNLDY.YJ", ztp: [-40661n, 46n], ztpText: "−40661/46", unit: [360n, 1n], places: 9,
+      detail: "Ztp −40661/46 · yJ = 360 d", formula: "(TNLDY + 40661/46) / 360" },
+    fig879: { name: "BIRTH_FIG_M879TNLDY.YJ", ztp: [-40431n, 46n], ztpText: "−40431/46", unit: [360n, 1n], places: 9,
+      detail: "Ztp −40431/46 · yJ = 360 d", formula: "(TNLDY + 40431/46) / 360" },
+    fig1800: { name: "BIRTH_FIG_M1800TNLDY.YJ", ztp: [-1800n, 1n], ztpText: "−1800", unit: [360n, 1n], places: 9,
+      detail: "Ztp −1800 · yJ = 360 d", formula: "(TNLDY + 1800) / 360" },
+    fig0: { name: "BIRTH_FIG_0TNLDY.YJ", ztp: [0n, 1n], ztpText: "0", unit: [360n, 1n], places: 9,
+      detail: "Ztp 0 · yJ = 360 d", formula: "TNLDY / 360" },
     hbwmi: { name: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.YJ", aka: "HEM-BOSS-I-KNOW-WHAT-MONEY-IS.360D", ztp: Yg.frac("18794.7"),
              ztpText: "18794.7", unit: [360n, 1n], places: 9, formula: "(TNLDY − 18794.7) / 360" },
     hbes: { name: "HEM-BOSS_HSOTP_EARLY_START.YJ", ztp: Yg.frac("17112.8"), ztpText: "17112.8", unit: [360n, 1n], places: 9,
@@ -257,11 +288,13 @@
      turn; every visit starts on the first. */
   const SIDES = { left: [[CLOCKS.mbc, CLOCKS.mbccd], CLOCKS.mysal, [CLOCKS.dan, CLOCKS.dancd], [CLOCKS.seal7, CLOCKS.seal7cd], [CLOCKS.sealend, CLOCKS.sealendcd], CLOCKS.tnldy,
                          CLOCKS.tnlyg, CLOCKS.tnlyj, [CLOCKS.otm2, CLOCKS.otm2cd], CLOCKS.end, CLOCKS.circ, CLOCKS.daysi, [CLOCKS.light7b, CLOCKS.light7bcd],
-                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], [CLOCKS.zbb, CLOCKS.zbbcd]],
+                         [CLOCKS.kgs, CLOCKS.np, CLOCKS.syn], [CLOCKS.zbb, CLOCKS.zbbcd],
+                         [CLOCKS.fig904, CLOCKS.fig898, CLOCKS.fig884, CLOCKS.fig879, CLOCKS.fig1800, CLOCKS.fig0]],
                   right: [[CLOCKS.mbe, CLOCKS.mbecd], [CLOCKS.trump1, CLOCKS.trump1cd], [CLOCKS.trump4, CLOCKS.trump4cd], [CLOCKS.trumpend, CLOCKS.trumpendcd],
                           [CLOCKS.exe, CLOCKS.execd], [CLOCKS.rapt, CLOCKS.raptcd], [CLOCKS.hbwmi, CLOCKS.hbes, CLOCKS.hblf],
                           [CLOCKS.otm1, CLOCKS.otm1cd], CLOCKS.stq, CLOCKS.dnps, [CLOCKS.msb, CLOCKS.msbcd], [CLOCKS.light7e, CLOCKS.light7ecd], [CLOCKS.wkb, CLOCKS.wkbcd],
-                          CLOCKS.tdt, [CLOCKS.zbe, CLOCKS.zbecd]] };
+                          CLOCKS.tdt, [CLOCKS.zbe, CLOCKS.zbecd],
+                          [CLOCKS.nene, CLOCKS.ueo, CLOCKS.nco1, CLOCKS.nco2, CLOCKS.jenny, CLOCKS.aimee]] };
   /* Each CDOWN_….100D in a box is followed by its CDOWN_….YG twin. */
   const twin = c => CLOCKS[[...Object.entries(CLOCKS)].find(([, v]) => v === c)[0] + "yg"];
   for (const list of Object.values(SIDES)) list.forEach((e, i) => {
@@ -286,7 +319,8 @@
     const name = part(el, "name");
     name.textContent = "";
     let from = 0;                                  // where a name is too wide, it breaks after any "_" or before its unit (".100D")
-    const breaks = [...c.name.matchAll(/_/g)].map(m => m.index + 1).concat(c.name.lastIndexOf("."));
+    const breaks = [...c.name.matchAll(/_/g)].map(m => m.index + 1)    // the unit's "." is the first after the last "_"
+      .concat(c.name.indexOf(".", c.name.lastIndexOf("_") + 1));
     for (const at of breaks.filter(i => i > 0 && i < c.name.length).sort((a, b) => a - b)) {
       if (at > from) { name.append(c.name.slice(from, at), document.createElement("wbr")); from = at; }
     }

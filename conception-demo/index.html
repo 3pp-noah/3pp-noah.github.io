@@ -1,0 +1,88 @@
+<!doctype html>
+<!-- built from ~/gestation-simulation by deploy_hub.sh; ?v= is the first 8 hex digits of each file's SHA-256 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Conception Demo</title>
+<meta name="description" content="Gestation simulation keyed to the SFO-BB ledger, −147.60 to 212.40.">
+<link rel="stylesheet" href="style.css?v=09d50737">
+</head>
+<body>
+<header>
+  <h1>CONCEPTION DEMO</h1>
+  <p class="sub">Gestation simulation · SFO_BB −147.60 … 212.40 · twins A (boy) and B (girl) · <a href="https://3pp-noah.github.io/">3PP-NOAH</a></p>
+</header>
+<main>
+  <section class="stage">
+    <div class="view" id="view">
+      <canvas id="c2d" aria-label="Simulation view"></canvas>
+      <canvas id="cgl" hidden></canvas>
+      <canvas id="over" aria-hidden="true"></canvas>
+      <div class="regime" id="regime"></div>
+    </div>
+    <div class="readout" role="status" aria-live="polite">
+      <div><span class="k">SFO_BB</span> <span id="r-bb" class="v"></span></div>
+      <div><span class="k">day</span> <span id="r-d" class="v"></span></div>
+      <div><span class="k">week</span> <span id="r-w" class="v"></span></div>
+      <div><span class="k">somites</span> <span id="r-s" class="v"></span></div>
+    </div>
+    <div class="entry" id="entry">
+      <div class="entry-head"><span id="e-n"></span><span id="e-bb"></span><span id="e-line"></span></div>
+      <div id="e-label" class="entry-label"></div>
+      <div id="e-twin" class="entry-twin"></div>
+    </div>
+    <div class="bind">
+      <div class="bind-row">
+        <label class="clk">Clock
+          <select id="clock"><option value="">none: free SFO_BB</option></select>
+        </label>
+        <div class="seg" id="timeseg" role="group" aria-label="Time" hidden>
+          <button id="t-live" aria-pressed="true">Live</button><button id="t-travel" aria-pressed="false">Time travel</button>
+        </div>
+      </div>
+      <div id="travel" hidden>
+        <input id="tslider" type="range" min="0" max="1" step="0.00001" value="0" aria-label="Time travel">
+        <div class="bind-row"><label class="clk">Nsukka time <input id="tinput" type="datetime-local" step="1"></label><button id="t-now">Now</button></div>
+      </div>
+      <div id="binfo" class="binfo" hidden></div>
+    </div>
+    <input id="slider" type="range" min="-147.6" max="212.4" step="0.01" value="-147.6" aria-label="SFO_BB">
+    <div class="controls">
+      <button id="prev" title="Previous entry">◀ Entry</button>
+      <button id="play">▶ Play</button>
+      <button id="next" title="Next entry">Entry ▶</button>
+      <label class="dur">Full sweep
+        <select id="dur">
+          <option value="1">1 min</option><option value="5">5 min</option><option value="10" selected>10 min</option>
+          <option value="30">30 min</option><option value="60">60 min</option><option value="180">180 min</option>
+          <option value="custom">other…</option>
+        </select>
+        <input id="durc" type="number" min="0.1" step="0.1" value="10" hidden aria-label="Minutes">
+      </label>
+    </div>
+    <div class="controls second">
+      <div class="seg" id="modeseg" role="group" aria-label="Ultrasound mode">
+        <button id="m-b" aria-pressed="true">B-mode</button><button id="m-3" aria-pressed="false">3D</button>
+      </div>
+      <button id="voice" disabled>Voice</button>
+      <button id="light" disabled>Light</button>
+    </div>
+    <p class="note">A rendering keyed to the SFO-BB ledger; not a medical scan. d = (BB + 18.00)/0.36, days from the LMP.</p>
+  </section>
+  <section class="list">
+    <h2>Ledger entries <span class="count">119</span></h2>
+    <ol id="entries"></ol>
+  </section>
+</main>
+<script src="../nsukka-yg-clock.js?v=889a50eb"></script>
+<script src="../clocks.js?v=052226ec"></script>
+<script src="bind.js?v=94ba2103"></script>
+<script src="ledger.js?v=2c2a3523"></script>
+<script src="state.js?v=69aefd06"></script>
+<script src="body.js?v=74e9f620"></script>
+<script src="draw2d.js?v=1f4026f3"></script>
+<script src="gl.js?v=817764a9"></script>
+<script src="app.js?v=9c2a8573"></script>
+</body>
+</html>

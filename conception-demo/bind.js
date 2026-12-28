@@ -9,9 +9,11 @@
   const KEY = new Map(Object.entries(H.CLOCKS).map(([k, c]) => [c, k]));
   const MAXMS = 8.64e15;
 
-  // every clock on display, in page order (left list top down, then right), with its side
+  // every clock on display, in page order (left list top down, then right), with its side — except the countdowns:
+  // a CDOWN clock (CDOWN_…, EXE_CDOWN, and their .YG twins) cannot by definition carry a gestation
+  const isCountdown = c => /(^|_)CDOWN(_|\.)/.test(c.name);
   const LIST = [];
-  for (const side of ["left", "right"]) for (const e of H.SIDES[side]) for (const c of [].concat(e)) LIST.push({ key: KEY.get(c), name: c.name, side, c });
+  for (const side of ["left", "right"]) for (const e of H.SIDES[side]) for (const c of [].concat(e)) if (!isCountdown(c)) LIST.push({ key: KEY.get(c), name: c.name, side, c });
 
   const unitDays = c => Number(c.unit[0]) / Number(c.unit[1]);
   const ztpDays = c => Number(c.ztp[0]) / Number(c.ztp[1]);
@@ -51,6 +53,6 @@
     return { start: instantOf(key, -147.60), birth: instantOf(key, 82.80), end: instantOf(key, 212.40) };
   }
 
-  const API = { LIST, reading, instantOf, windowOf, nsukka, H, Yg };
+  const API = { LIST, isCountdown, reading, instantOf, windowOf, nsukka, H, Yg };
   if (typeof module !== "undefined") module.exports = API; else root.BIND = API;
 })(this);

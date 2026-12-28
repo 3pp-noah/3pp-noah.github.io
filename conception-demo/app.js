@@ -241,7 +241,7 @@
       twins: P.twin.map(t => ({ label: t.label, entries: t.entries })) }; },
     renderNow: () => { if (st.clock && st.live) followClock(); render(now()); clockInfo(); }, glError: () => glErr,
     startLoop: () => { window.__SIM_MANUAL = false; lastFrame = performance.now(); requestAnimationFrame(loop); },
-    bind: k => { csel.value = k || ""; bindClock(k); }, setLive, travelTo: ms => { pause(); setLive(false); st.tms = ms; followClock(); },
+    bind: k => { if (k && !BIND.LIST.some(x => x.key === k)) k = null; csel.value = k || ""; bindClock(k); }, setLive, travelTo: ms => { pause(); setLive(false); st.tms = ms; followClock(); },
     clock: () => ({ key: st.clock, live: st.live, tms: st.tms, bbRaw: st.bbRaw, reading: st.reading && st.reading.text }),
   };
 })();

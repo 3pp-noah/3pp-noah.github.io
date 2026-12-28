@@ -222,7 +222,8 @@ Phones and computers show the same arrangement.
 https://3pp-noah.github.io/conception-demo/ — the gestation simulation conceived on page 36 of the ca. 2003 concept
 notes, linked from NTH-HOME (not a button here). Twins, a boy and a girl, through the 119 development entries of the
 SFO-BB ledger, −147.60 … 212.40: ovary (1–16), microscope (17–25), ultrasound B-mode or 3D (26–113), 3D after birth
-(114–119). It loads this page's `nsukka-yg-clock.js` and `clocks.js`, so it binds to any of the clocks below the dial:
+(114–119). It loads this page's `nsukka-yg-clock.js` and `clocks.js`, so it binds to any of the clocks below the dial except the CDOWN countdowns (CDOWN_…, EXE_CDOWN and their .YG twins,
+36 of the 82), which by definition cannot carry a gestation:
 **Live** (the clock read now is the SFO_BB) or **Time travel** (a date slider or a Nsukka time sets the instant; the
 SFO_BB slider, the entries and Play move the instant). A full sweep takes 10 minutes by default. `?clock=<key>` opens it
 bound (e.g. `?clock=wkb`). The files are built by `deploy_hub.sh` in the local working folder `~/gestation-simulation`

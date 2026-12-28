@@ -26,6 +26,7 @@
       try { const s = localStorage.getItem(store()); if (s) { key = await crypto.subtle.importKey("raw", b64(s), "AES-GCM", true, ["decrypt", "encrypt"]); if (await verify()) return true; key = null; } } catch {}
       return false; },
     async unlock(pass, remember) {
+      pass = String(pass).trim();   // a pasted passphrase may carry a stray space or line break
       key = await derive(pass);
       if (!(await verify())) { key = null; return false; }
       if (remember) { try { localStorage.setItem(store(), toB64(await crypto.subtle.exportKey("raw", key))); } catch {} }

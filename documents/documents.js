@@ -44,7 +44,9 @@
       else if (/^\s*[-*] /.test(l)) { o += "<ul>"; while (i < L.length && /^\s*[-*] /.test(L[i])) { o += `<li>${inl(L[i].replace(/^\s*[-*] /, ""))}</li>`; i++; } o += "</ul>"; }
       else if (l.trim()) { o += `<p>${inl(l)}</p>`; i++; } else i++; }
     return o; }
+  let showing = 0;     // only the latest choice may draw (an earlier one may still be decrypting)
   async function show(f) {
+    const my = ++showing, live = () => my === showing;
     for (const b of $("files").querySelectorAll("button")) b.classList.toggle("cur", M.files[+b.dataset.i] === f);
     const v = $("view"); v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">Opening…</p>`;
     if (f.link && f.drive) {
@@ -53,9 +55,10 @@
         <iframe class="dprev" src="https://drive.google.com/file/d/${f.drive}/preview" title="${esc(f.path)}" loading="lazy"></iframe>`; return; }
     if (f.link) { v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">A shortcut on the author's computer, pointing to:</p><p><code>${esc(f.link)}</code></p>`; return; }
     const ext = f.path.split(".").pop().toLowerCase();
-    if (ext === "md") { v.innerHTML = `<h2>${esc(f.path)}</h2><div class="md">${md(await text(f))}</div><p class="note">Links to file:/// paths work only on the author's computer.</p>`; return; }
+    if (ext === "md") { const t = await text(f); if (!live()) return; v.innerHTML = `<h2>${esc(f.path)}</h2><div class="md">${md(t)}</div><p class="note">Links to file:/// paths work only on the author's computer.</p>`; return; }
     if (ext === "csv") {
-      const rows = csvRows(await text(f)), head = rows.shift() || [];
+      const t = await text(f); if (!live()) return;
+      const rows = csvRows(t), head = rows.shift() || [];
       v.innerHTML = `<h2>${esc(f.path)}</h2><div class="filter"><input id="flt" type="search" placeholder="Filter ${rows.length.toLocaleString()} rows" aria-label="Filter rows"></div><p class="note" id="cnt"></p><div id="tb"></div>`;
       const N = rows.map(r => norm(r.join(" ")));
       const draw = () => { const ts = norm($("flt").value).split(/\s+/).filter(Boolean); const hit = rows.filter((r, k) => ts.every(t => N[k].includes(t)));
@@ -63,7 +66,8 @@
         $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => `<tr>${r.map(c => `<td>${/^https?:\/\//.test(c) ? `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c)}</a>` : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
       $("flt").oninput = draw; draw(); return; }
     const types = { html: "text/html", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pdf: "application/pdf" };
-    const url = URL.createObjectURL(new Blob([await bytes(f)], { type: types[ext] || "application/octet-stream" }));
+    const raw = await bytes(f); if (!live()) return;
+    const url = URL.createObjectURL(new Blob([raw], { type: types[ext] || "application/octet-stream" }));
     v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">${size(f.size)}</p><p>${ext === "html" || ext === "pdf" ? `<a href="${url}" target="_blank" rel="noopener">Open in a new tab</a> · ` : ""}<a href="${url}" download="${esc(f.path.split("/").pop())}">Download</a></p>${ext === "html" ? '<p class="note">The index opens from this browser; its file:/// links work only on the author\'s computer.</p>' : ""}`;
   }
   async function searchAll(q) {

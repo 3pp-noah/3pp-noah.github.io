@@ -73,17 +73,19 @@ fieldset legend{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect
   background:var(--plane);padding:1px 6px;border-radius:6px}
 .opt:hover input{border-color:var(--muted)}
 .opt .nw{white-space:nowrap;padding:0}
-/* nine points around the Ω: nth-home at the top, then clockwise.
-   button k at angle −90° + 360°·k/9: left = 50 + 43·cos, top = 45.5 + 42.5·sin, left kept within 13–87 % */
+/* ten points around the Ω: nth-home at the top, then clockwise.
+   button k at angle −90° + 360°·k/10: left = 50 + 43·cos, top = 45.5 + 42.5·sin, left kept within 13–87 %;
+   p1 and p9 sit a little lower and wider (76/24 %, 16 %) so they clear NTH-HOME when it wraps on small dials */
 .p0{left:50%;top:3%}
-.p1{left:78%;top:13%}
-.p2{left:87%;top:38%}
-.p3{left:87%;top:67%}
-.p4{left:65%;top:85%}
-.p5{left:35%;top:85%}
-.p6{left:13%;top:67%}
-.p7{left:13%;top:38%}
-.p8{left:22%;top:13%}
+.p1{left:76%;top:16%}
+.p2{left:87%;top:32%}
+.p3{left:87%;top:59%}
+.p4{left:75%;top:80%}
+.p5{left:50%;top:88%}
+.p6{left:25%;top:80%}
+.p7{left:13%;top:59%}
+.p8{left:13%;top:32%}
+.p9{left:24%;top:16%}
 .panel{max-width:520px;width:100%;text-align:center;margin-top:6px}
 .panel p{margin:0 0 10px;color:var(--ink-2)}
 .panel .hint{color:var(--muted);font-size:13px}
@@ -208,6 +210,7 @@ dialog.gpbs::backdrop{background:rgba(8,8,8,.55)}
     <label class="opt p6"><input type="radio" name="site" value="gematria"><span>H-GEMATRIA/ASCII</span></label>
     <label class="opt p7"><input type="radio" name="site" value="alien-corridor"><span>ALIEN CORRIDOR</span></label>
     <label class="opt p8"><input type="radio" name="site" value="jomo-sfo-wam"><span>JOMO <span class="nw">SFO-WAM</span></span></label>
+    <label class="opt p9"><input type="radio" name="site" value="conception-demo"><span>CONCEPTION DEMO</span></label>
   </fieldset>
 </div>
 
@@ -261,6 +264,7 @@ const SITES = {
   "gematria": ["H-Gematria/ASCII", "The two name-value programs in the browser: a full name as you type, or a list of any size to one CSV."],
   "alien-corridor": ["Alien Corridor Support System", "The 3PP-NOAH84 / MDQNM engine and its GUI, running entirely in the browser."],
   "jomo-sfo-wam": ["JOMO SFO-WAM", "The research-agent kernel: 790 agents on the invariant 400-node SFO-WAM, with its causal and research layers running in the browser.", "https://3pp-noah.github.io/jomo-sfo-wam/"],
+  "conception-demo": ["CONCEPTION DEMO", "The gestation simulation: twins from primordial follicles to toddlers through the SFO-BB ledger's 119 development entries, bound to any clock below (except the countdowns), live or by time travel.", "https://3pp-noah.github.io/conception-demo/"],
 };
 // An entry's third element is its own address; otherwise it is an nth-member site.
 const url = k => SITES[k][2] ?? (k === "nth-member" ? "https://nth-member.github.io/" : `https://nth-member.github.io/${k}/`);

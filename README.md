@@ -2,8 +2,8 @@
 
 **The nth-member sites, REVOTT stamps, SOLID STAMP and JOMO SFO-WAM from one place.** Served at https://3pp-noah.github.io/.
 
-`index.html` is the page: a large Ω with nine radio buttons around it —
-NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites and JOMO SFO-WAM,
+`index.html` is the page: a large Ω with ten radio buttons around it —
+NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites, JOMO SFO-WAM and the CONCEPTION DEMO,
 which has its own home under the 3pp-noah organisation — with eighty-two clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
@@ -20,6 +20,7 @@ directly. No build step, no dependencies.
 | H-GEMATRIA/ASCII | https://nth-member.github.io/gematria/ |
 | ALIEN CORRIDOR | https://nth-member.github.io/alien-corridor/ |
 | JOMO SFO-WAM | https://3pp-noah.github.io/jomo-sfo-wam/ — repository 3pp-noah/jomo-sfo-wam |
+| CONCEPTION DEMO | https://3pp-noah.github.io/conception-demo/ — the gestation simulation, kept in this repository (below) |
 
 ## The clocks below the dial
 
@@ -220,7 +221,7 @@ Phones and computers show the same arrangement.
 ## CONCEPTION DEMO (`conception-demo/`)
 
 https://3pp-noah.github.io/conception-demo/ — the gestation simulation conceived on page 36 of the ca. 2003 concept
-notes, linked from NTH-HOME (not a button here). Twins, a boy and a girl, through the 119 development entries of the
+notes, linked from NTH-HOME and from its own button here (the tenth, after JOMO SFO-WAM). Twins, a boy and a girl, through the 119 development entries of the
 SFO-BB ledger, −147.60 … 212.40: ovary (1–16), microscope (17–25), ultrasound B-mode or 3D (26–113), 3D after birth
 (114–119). It loads this page's `nsukka-yg-clock.js` and `clocks.js`, so it binds to any of the clocks below the dial except the CDOWN countdowns (CDOWN_…, EXE_CDOWN and their .YG twins,
 36 of the 82), which by definition cannot carry a gestation:

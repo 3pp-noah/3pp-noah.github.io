@@ -5,7 +5,7 @@
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
-  let dayZ = null, DATA = null, BOOK = {}, ORDER = [], BYID = {}, NORM = [], byDay = {}, years = [], curList = [], curEntry = null, terms = [];
+  let READY = false, dayZ = null, DATA = null, BOOK = {}, ORDER = [], BYID = {}, NORM = [], byDay = {}, years = [], curList = [], curEntry = null, terms = [];
   const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
   const MONL = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
   const norm = s => s.normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
@@ -36,7 +36,7 @@
     for (const e of ORDER) if (e.iso) (byDay[e.iso] ||= []).push(e);
     years = [...new Set(ORDER.filter(e => e.y !== null && e.y > 1800).map(e => e.y))].sort((a, b) => a - b);
     $("status").textContent = `${ORDER.length.toLocaleString()} entries in ${DATA.books.length} diaries, ${years[0]}–${years[years.length - 1]} · built ${DATA.built.slice(0, 10)}`;
-    drawYears(); await stampInit(); route(); window.addEventListener("hashchange", route);
+    drawYears(); await stampInit(); route(); window.addEventListener("hashchange", route); READY = true;
   }
   const key = e => e.y === null ? 1e9 : e.y * 10000 + (e.m || 0) * 100 + (e.d || 0);
 
@@ -395,5 +395,5 @@
     }
   }
 
-  window.DIARY = { stamp: S => runStamp(S), stampTargets: S => stampTargets(S), search: q => search(q), entries: () => ORDER, current: () => curEntry, ready: () => !!DATA };
+  window.DIARY = { stamp: S => runStamp(S), stampTargets: S => stampTargets(S), search: q => search(q), entries: () => ORDER, current: () => curEntry, ready: () => READY };
 })();

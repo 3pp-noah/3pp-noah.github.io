@@ -148,14 +148,17 @@
         ? `<div class="fx-item"><iframe loading="lazy" src="https://drive.google.com/file/d/${f.id}/preview" title="Facsimile ${esc(f.p)}" allow="autoplay"></iframe><div class="fx-bar"><span>${esc(f.p)}</span><a href="https://drive.google.com/file/d/${f.id}/view" target="_blank" rel="noopener">Open the facsimile in Google Drive ↗</a></div></div>`
         : `<div class="fx-item"><div class="fx-bar"><span>Facsimile ${esc(f.p)} — not on Google Drive yet</span></div></div>`).join("")
       : `<p class="empty">No facsimile image for this entry${B.pdfs.some(p => p.id) ? " — see the edition PDF" : ""}.</p>`;
-    const pdfs = B.pdfs.filter(p => p.id).map(p => `<a href="https://drive.google.com/file/d/${p.id}/view" target="_blank" rel="noopener">${esc(p.name)} ↗</a>`).join(" · ");
+    const ill = (B.eds || []).find(x => x.label === "illustrated edition" && x.id);
+    const edLinks = (B.eds || []).filter(x => x.id).map(x => `<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`).join(" · ");
+    const pdfs = edLinks;
+    const fxEd = ill ? `<div class="fx-item"><div class="fx-bar"><span>Facsimile: page <b>${e.pg || "—"}</b> of the illustrated edition (scan beside transcription)</span><a href="https://drive.google.com/file/d/${ill.id}/view" target="_blank" rel="noopener">Open it on Google Drive ↗</a></div></div>` : "";
     $("entry").innerHTML = `<div class="e-head"><span class="e-date">${esc(fmtDate(e))}</span>${e.ap ? '<span class="ap-flag">filed by nearest date</span>' : ""}
       <span class="e-meta">${esc(B.title)} · leaf ${esc(e.leaf)}${e.sc ? " · " + esc(e.sc) : ""}</span>
       <span class="e-nav"><button type="button" id="prev" ${prev ? "" : "disabled"}>◀ Earlier</button><button type="button" id="next" ${next ? "" : "disabled"}>Later ▶</button></span></div>
       ${e.dt ? `<div class="e-meta">As written: ${hl(e.dt)}</div>` : ""}${e.nt ? `<div class="e-note">${hl(e.nt)}</div>` : ""}
-      <div class="fx">${e.att ? `<div class="att">${e.att.map(a => `<div class="fx-item"><div class="fx-bar"><span>${esc(a.kind)} · opening…</span></div></div>`).join("")}</div>` : fx}</div>
+      <div class="fx">${e.att ? `<div class="att">${e.att.map(a => `<div class="fx-item"><div class="fx-bar"><span>${esc(a.kind)} · opening…</span></div></div>`).join("")}</div>` : (e.fx.some(f => f.id) ? fx : fxEd || fx)}</div>
       <div class="e-text">${hl(e.tx || "")}</div>
-      <p class="e-meta">${B.drive ? `<a href="https://drive.google.com/drive/folders/${B.drive}" target="_blank" rel="noopener">This diary on Google Drive ↗</a>` : "This diary is not on Google Drive yet."}${pdfs ? " · " + pdfs : ""}</p>`;
+      <p class="e-meta">${pdfs ? "On Google Drive: " + pdfs : "This diary's editions are not on Google Drive yet."}${B.edfolder ? ` · <a href="https://drive.google.com/drive/folders/${B.edfolder}" target="_blank" rel="noopener">all editions ↗</a>` : ""}</p>`;
     if (e.att && e.att.length) showAttachments(e);
     $("prev").onclick = () => prev && (location.hash = "e=" + encodeURIComponent(prev.id));
     $("next").onclick = () => next && (location.hash = "e=" + encodeURIComponent(next.id));

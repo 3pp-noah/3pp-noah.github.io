@@ -16,7 +16,7 @@
     $("gate").hidden = true; $("app").hidden = false; $("lockbtn").hidden = false; $("status").textContent = "Decrypting…";
     M = await LOCK.json("data/manifest.bin");
     $("status").textContent = `${M.folder} · ${M.files.length} items · built ${M.built.slice(0, 10)}`;
-    $("files").innerHTML = "<ul>" + M.files.map((f, i) => `<li><button type="button" data-i="${i}">${esc(f.path)} <span class="sz">${f.link ? "shortcut" : size(f.size)}</span></button></li>`).join("") + "</ul>";
+    $("files").innerHTML = "<ul>" + M.files.map((f, i) => `<li><button type="button" data-i="${i}">${esc(f.path)} <span class="sz">${f.link ? (f.drive ? "on Drive" : "shortcut") : size(f.size)}</span></button></li>`).join("") + "</ul>";
     $("files").onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) location.hash = "f=" + encodeURIComponent(M.files[+b.dataset.i].path); };
     window.addEventListener("hashchange", route); route();
   }
@@ -47,6 +47,10 @@
   async function show(f) {
     for (const b of $("files").querySelectorAll("button")) b.classList.toggle("cur", M.files[+b.dataset.i] === f);
     const v = $("view"); v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">Opening…</p>`;
+    if (f.link && f.drive) {
+      v.innerHTML = `<h2>${esc(f.path.split("/").pop())}</h2><p class="note">${esc(f.path)} · on Google Drive (approved Google accounts)</p>
+        <p><a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open it on Google Drive ↗</a>${M.keyFolder ? ` · <a href="https://drive.google.com/drive/folders/${M.keyFolder}" target="_blank" rel="noopener">all Key documents ↗</a>` : ""}</p>
+        <iframe class="dprev" src="https://drive.google.com/file/d/${f.drive}/preview" title="${esc(f.path)}" loading="lazy"></iframe>`; return; }
     if (f.link) { v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">A shortcut on the author's computer, pointing to:</p><p><code>${esc(f.link)}</code></p>`; return; }
     const ext = f.path.split(".").pop().toLowerCase();
     if (ext === "md") { v.innerHTML = `<h2>${esc(f.path)}</h2><div class="md">${md(await text(f))}</div><p class="note">Links to file:/// paths work only on the author's computer.</p>`; return; }

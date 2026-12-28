@@ -20,19 +20,28 @@
     $("files").onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) location.hash = "f=" + encodeURIComponent(M.files[+b.dataset.i].path); };
     window.addEventListener("hashchange", route); route();
   }
-  let BYPATH = new Map(), BYNAME = new Map();
+  // the 37 Key documents are on Drive; a cell names one by its target path, its shortcut path (under any name of the
+  // index folder) or its SHA-256 (the same file kept at another path)
+  let BYPATH = new Map(), BYSHA = new Map(), BYREL = new Map();
   function driveIndex() {
     for (const f of M.files) if (f.link && f.drive) {
-      BYPATH.set(f.link, f); BYPATH.set("file://" + f.link, f); BYPATH.set("file://" + encodeURI(f.link), f);
-      BYNAME.set(f.link.split("/").pop().toLowerCase(), f);
+      BYPATH.set(f.link, f); if (f.sha256) BYSHA.set(f.sha256, f);
+      BYREL.set(f.path.replace(/^Key documents\//, ""), f);
     }
   }
-  const driveOf = c => { if (!c) return null; const s = String(c).trim(); let f = BYPATH.get(s); if (!f) { try { f = BYPATH.get(decodeURI(s.replace(/^file:\/\//, ""))); } catch {} } return f || null; };
+  const driveOf = c => {
+    if (!c) return null; let s = String(c).trim();
+    if (/^[0-9a-f]{64}$/.test(s)) return BYSHA.get(s) || null;
+    try { s = decodeURI(s.replace(/^file:\/\//, "")); } catch {}
+    const m = /\/Key documents\/(.+)$/.exec(s); if (m && BYREL.has(m[1])) return BYREL.get(m[1]);
+    return BYPATH.get(s) || null;
+  };
+  const rowDrive = r => { for (const c of r) { const f = driveOf(c); if (f) return f; } return null; };
   // a table cell: web links clickable; a path to a Key document opens its Drive copy; other local paths are marked
-  function cell(c) {
+  function cell(c, rowF) {
     const s = String(c);
     if (/^https?:\/\//.test(s)) return `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.length > 60 ? s.slice(0, 57) + "…" : s)}</a>`;
-    const f = driveOf(s);
+    const f = driveOf(s) || (rowF && /^(\/|file:\/\/)/.test(s) ? rowF : null);
     if (f) return `<a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open on Drive ↗</a> <span class="sz">${esc(s)}</span>`;
     if (/^(\/|file:\/\/)/.test(s)) return `${esc(s)} <span class="sz">(on this computer only)</span>`;
     return esc(s);
@@ -81,7 +90,7 @@
       const N = rows.map(r => norm(r.join(" ")));
       const draw = () => { const ts = norm($("flt").value).split(/\s+/).filter(Boolean); const hit = rows.filter((r, k) => ts.every(t => N[k].includes(t)));
         $("cnt").textContent = `${hit.length.toLocaleString()} of ${rows.length.toLocaleString()} rows${hit.length > 500 ? " (showing 500)" : ""}`;
-        $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
+        $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => { const rf = rowDrive(r); return `<tr>${r.map(c => `<td>${cell(c, rf)}</td>`).join("")}</tr>`; }).join("")}</tbody></table>`; };
       $("flt").oninput = draw; draw(); return; }
     const types = { html: "text/html", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pdf: "application/pdf" };
     const raw = await bytes(f); if (!live()) return;
@@ -97,7 +106,7 @@
       const t = await text(f);
       if (/\.md$/i.test(f.path)) { const lines = t.split("\n").filter(l => ts.every(x => norm(l).includes(x))); if (lines.length) { total += lines.length; o += `<div class="hit"><h3>${esc(f.path)} · ${lines.length}</h3><div class="md">${md(lines.slice(0, 30).join("\n\n"))}</div></div>`; } continue; }
       const rows = csvRows(t), head = rows.shift() || [], hit = rows.filter(r => { const n = norm(r.join(" ")); return ts.every(x => n.includes(x)); });
-      if (hit.length) { total += hit.length; o += `<div class="hit"><h3>${esc(f.path)} · ${hit.length.toLocaleString()} rows</h3><div style="overflow:auto"><table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 50).map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`; }
+      if (hit.length) { total += hit.length; o += `<div class="hit"><h3>${esc(f.path)} · ${hit.length.toLocaleString()} rows</h3><div style="overflow:auto"><table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 50).map(r => { const rf = rowDrive(r); return `<tr>${r.map(c => `<td>${cell(c, rf)}</td>`).join("")}</tr>`; }).join("")}</tbody></table></div></div>`; }
     }
     v.innerHTML = o + (total ? "" : `<p class="note">Nothing found.</p>`);
   }

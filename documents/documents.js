@@ -1,0 +1,78 @@
+// DOCUMENTS: the whole project-document index folder, file by file, unlocked in the browser. Markdown is rendered, CSV
+// files become searchable tables, the HTML index opens in a new tab, other files download. Shortcuts show their targets
+// (paths on the author's computer). The search box searches every table at once.
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const norm = s => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase();
+  let M = null; const cache = {};
+  (async () => { if (await LOCK.init("data/")) start(); else { $("gate").hidden = false; $("pass").focus(); } })();
+  $("gate").addEventListener("submit", async ev => { ev.preventDefault(); $("gate-msg").textContent = "Opening…";
+    if (await LOCK.unlock($("pass").value, $("remember").checked)) { $("pass").value = ""; start(); } else $("gate-msg").textContent = "That passphrase does not open this archive."; });
+  $("lockbtn").addEventListener("click", () => { LOCK.forget(); location.reload(); });
+  const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : n > 1e3 ? Math.round(n / 1e3) + " kB" : n + " B";
+  async function start() {
+    $("gate").hidden = true; $("app").hidden = false; $("lockbtn").hidden = false; $("status").textContent = "Decrypting…";
+    M = await LOCK.json("data/manifest.bin");
+    $("status").textContent = `${M.folder} · ${M.files.length} items · built ${M.built.slice(0, 10)}`;
+    $("files").innerHTML = "<ul>" + M.files.map((f, i) => `<li><button type="button" data-i="${i}">${esc(f.path)} <span class="sz">${f.link ? "shortcut" : size(f.size)}</span></button></li>`).join("") + "</ul>";
+    $("files").onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) location.hash = "f=" + encodeURIComponent(M.files[+b.dataset.i].path); };
+    window.addEventListener("hashchange", route); route();
+  }
+  async function bytes(f) { return cache[f.blob] ||= await LOCK.fetch("data/" + f.blob); }
+  async function text(f) { return new TextDecoder().decode(await bytes(f)); }
+  function route() {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (h.get("q")) { $("q").value = h.get("q"); return searchAll(h.get("q")); }
+    const f = M.files.find(x => x.path === h.get("f")) || M.files.find(x => /read ?me/i.test(x.path)) || M.files[0];
+    show(f);
+  }
+  function csvRows(t) { const rows = []; let row = [], c = "", q = false;
+    for (let i = 0; i < t.length; i++) { const ch = t[i];
+      if (q) { if (ch === '"') { if (t[i + 1] === '"') { c += '"'; i++; } else q = false; } else c += ch; }
+      else if (ch === '"') q = true; else if (ch === ",") { row.push(c); c = ""; } else if (ch === "\n" || ch === "\r") { if (ch === "\r" && t[i + 1] === "\n") i++; row.push(c); rows.push(row); row = []; c = ""; } else c += ch; }
+    if (c || row.length) { row.push(c); rows.push(row); } return rows; }
+  function md(t) { // a small Markdown renderer: headings, lists, tables, links, bold, code
+    const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>")
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => /^https?:/.test(u.replace(/&amp;/g, "&")) ? `<a href="${u}" target="_blank" rel="noopener">${a}</a>` : `<span title="${u}">${a}</span>`);
+    const L = t.split("\n"); let o = "", i = 0;
+    while (i < L.length) { const l = L[i];
+      if (/^#{1,6} /.test(l)) { const n = l.match(/^#+/)[0].length; o += `<h${Math.min(n + 1, 6)}>${inl(l.slice(n + 1))}</h${Math.min(n + 1, 6)}>`; i++; }
+      else if (/^\|/.test(l)) { let rows = []; while (i < L.length && /^\|/.test(L[i])) { if (!/^\|[\s:|-]+\|$/.test(L[i])) rows.push(L[i].slice(1, -1).split("|")); i++; }
+        o += "<table>" + rows.map((r, k) => "<tr>" + r.map(c => k ? `<td>${inl(c.trim())}</td>` : `<th>${inl(c.trim())}</th>`).join("") + "</tr>").join("") + "</table>"; }
+      else if (/^\s*[-*] /.test(l)) { o += "<ul>"; while (i < L.length && /^\s*[-*] /.test(L[i])) { o += `<li>${inl(L[i].replace(/^\s*[-*] /, ""))}</li>`; i++; } o += "</ul>"; }
+      else if (l.trim()) { o += `<p>${inl(l)}</p>`; i++; } else i++; }
+    return o; }
+  async function show(f) {
+    for (const b of $("files").querySelectorAll("button")) b.classList.toggle("cur", M.files[+b.dataset.i] === f);
+    const v = $("view"); v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">Opening…</p>`;
+    if (f.link) { v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">A shortcut on the author's computer, pointing to:</p><p><code>${esc(f.link)}</code></p>`; return; }
+    const ext = f.path.split(".").pop().toLowerCase();
+    if (ext === "md") { v.innerHTML = `<h2>${esc(f.path)}</h2><div class="md">${md(await text(f))}</div><p class="note">Links to file:/// paths work only on the author's computer.</p>`; return; }
+    if (ext === "csv") {
+      const rows = csvRows(await text(f)), head = rows.shift() || [];
+      v.innerHTML = `<h2>${esc(f.path)}</h2><div class="filter"><input id="flt" type="search" placeholder="Filter ${rows.length.toLocaleString()} rows" aria-label="Filter rows"></div><p class="note" id="cnt"></p><div id="tb"></div>`;
+      const N = rows.map(r => norm(r.join(" ")));
+      const draw = () => { const ts = norm($("flt").value).split(/\s+/).filter(Boolean); const hit = rows.filter((r, k) => ts.every(t => N[k].includes(t)));
+        $("cnt").textContent = `${hit.length.toLocaleString()} of ${rows.length.toLocaleString()} rows${hit.length > 500 ? " (showing 500)" : ""}`;
+        $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => `<tr>${r.map(c => `<td>${/^https?:\/\//.test(c) ? `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c)}</a>` : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
+      $("flt").oninput = draw; draw(); return; }
+    const types = { html: "text/html", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pdf: "application/pdf" };
+    const url = URL.createObjectURL(new Blob([await bytes(f)], { type: types[ext] || "application/octet-stream" }));
+    v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">${size(f.size)}</p><p>${ext === "html" || ext === "pdf" ? `<a href="${url}" target="_blank" rel="noopener">Open in a new tab</a> · ` : ""}<a href="${url}" download="${esc(f.path.split("/").pop())}">Download</a></p>${ext === "html" ? '<p class="note">The index opens from this browser; its file:/// links work only on the author\'s computer.</p>' : ""}`;
+  }
+  async function searchAll(q) {
+    const ts = norm(q).split(/\s+/).filter(Boolean), v = $("view"); v.innerHTML = `<h2>Search: ${esc(q)}</h2><p class="note">Searching…</p>`;
+    let o = `<h2>Search: ${esc(q)}</h2>`, total = 0;
+    for (const f of M.files.filter(f => f.blob && /\.(csv|md)$/i.test(f.path))) {
+      const t = await text(f);
+      if (/\.md$/i.test(f.path)) { const lines = t.split("\n").filter(l => ts.every(x => norm(l).includes(x))); if (lines.length) { total += lines.length; o += `<div class="hit"><h3>${esc(f.path)} · ${lines.length}</h3><ul>${lines.slice(0, 30).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`; } continue; }
+      const rows = csvRows(t), head = rows.shift() || [], hit = rows.filter(r => { const n = norm(r.join(" ")); return ts.every(x => n.includes(x)); });
+      if (hit.length) { total += hit.length; o += `<div class="hit"><h3>${esc(f.path)} · ${hit.length.toLocaleString()} rows</h3><div style="overflow:auto"><table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 50).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`; }
+    }
+    v.innerHTML = o + (total ? "" : `<p class="note">Nothing found.</p>`);
+  }
+  $("searchform").addEventListener("submit", ev => { ev.preventDefault(); const q = $("q").value.trim(); if (q) location.hash = "q=" + encodeURIComponent(q); });
+  window.DOCS = { ready: () => !!M, files: () => M && M.files };
+})();

@@ -2,8 +2,8 @@
 
 **The nth-member sites, REVOTT stamps, SOLID STAMP and JOMO SFO-WAM from one place.** Served at https://3pp-noah.github.io/.
 
-`index.html` is the page: a large Ω with ten radio buttons around it —
-NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites, JOMO SFO-WAM and the CONCEPTION DEMO,
+`index.html` is the page: a large Ω with twelve radio buttons around it —
+NTH-HOME (the nth-member page) at the top, then clockwise the nth-member sites (DIARY after GDELT), JOMO SFO-WAM, the CONCEPTION DEMO and DOCUMENTS,
 which has its own home under the 3pp-noah organisation — with eighty-two clocks below the dial and, behind the ✦ beside
 the title, the GPBS power cycle, live (both below).
 Choosing a button shows what the site is and an **Open** button; Enter or a double-click opens it
@@ -17,10 +17,12 @@ directly. No build step, no dependencies.
 | REVOTT STAMPS | https://nth-member.github.io/revott-stamps/ — feed items stamped onto a (Y, X) of REVOTT |
 | SOLID STAMP | https://nth-member.github.io/solid-stamp/ — a notification at every TNLDY that matches SFO-BBs |
 | GDELT | https://nth-member.github.io/gdelt/ |
+| DIARY | https://3pp-noah.github.io/diary/ — the diaries as one searchable calendar, locked (below) |
 | H-GEMATRIA/ASCII | https://nth-member.github.io/gematria/ |
 | ALIEN CORRIDOR | https://nth-member.github.io/alien-corridor/ |
 | JOMO SFO-WAM | https://3pp-noah.github.io/jomo-sfo-wam/ — repository 3pp-noah/jomo-sfo-wam |
 | CONCEPTION DEMO | https://3pp-noah.github.io/conception-demo/ — the gestation simulation, kept in this repository (below) |
+| DOCUMENTS | https://3pp-noah.github.io/documents/ — the project document index, locked (below) |
 
 ## The clocks below the dial
 
@@ -229,6 +231,16 @@ SFO-BB ledger, −147.60 … 212.40: ovary (1–16), microscope (17–25), ultra
 SFO_BB slider, the entries and Play move the instant). A full sweep takes 10 minutes by default. `?clock=<key>` opens it
 bound (e.g. `?clock=wkb`). The files are built by `deploy_hub.sh` in the local working folder `~/gestation-simulation`
 (source, ledger extractor and tests); do not edit them here.
+
+## DIARY and DOCUMENTS (`diary/`, `documents/`)
+
+Both are locked: their data are gzip + AES-GCM-256 under a key derived from a passphrase (PBKDF2-SHA-256, 600 000
+rounds), decrypted only in the reader's browser. The repository holds ciphertext only. They are built by
+`~/diary-archive/update.sh` from the author's `~/Documents/*_diary` folders (read, never changed); do not edit them here.
+DIARY: every diary entry on one calendar; search a word, a date, or STAMP by SFO (a REVOTT pair or a clock below);
+facsimiles open from Google Drive for approved Google accounts. New entries (text, photos and scans, sketches, voice,
+files) are written from the page and committed, encrypted, to `diary/data/live.bin` and `diary/data/live/` through the
+GitHub API with the author's token — so pull before pushing here.
 
 ## The GPBS power cycle (✦)
 

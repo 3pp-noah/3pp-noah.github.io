@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>DIARY</title>
+<meta name="description" content="The diaries as one searchable calendar, locked with a passphrase.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext x='32' y='50' font-size='52' text-anchor='middle' font-family='Georgia,serif'%3E%CE%A9%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=39cb5f8d">
+</head>
+<body>
+<header>
+  <h1><a href="https://3pp-noah.github.io/">3PP-NOAH</a> · DIARY</h1>
+  <span class="hbtns"><button id="newbtn" type="button" class="go" hidden>New entry</button> <button id="lockbtn" type="button" hidden>Lock</button></span>
+</header>
+
+<form id="gate" class="gate" autocomplete="off">
+  <p>This archive is locked. Enter the passphrase.</p>
+  <input id="pass" type="password" aria-label="Passphrase" placeholder="Passphrase" autocomplete="current-password">
+  <label class="rem"><input id="remember" type="checkbox"> Remember on this device</label>
+  <button type="submit">Open</button>
+  <p id="gate-msg" class="msg" role="alert"></p>
+</form>
+
+<dialog id="newdlg" class="newdlg" aria-labelledby="new-title">
+  <form id="newform" method="dialog">
+    <h2 id="new-title">New entry</h2>
+    <p class="note" id="new-when" role="timer"></p>
+    <textarea id="new-text" rows="9" placeholder="Write the entry — or attach a photo, a scan, a sketch, a recording." aria-label="Entry text"></textarea>
+    <div class="att-btns">
+      <label class="btn">Photo / scan<input id="att-photo" type="file" accept="image/*" capture="environment" multiple hidden></label>
+      <button type="button" id="att-sketch">Sketch</button>
+      <button type="button" id="att-voice">Voice</button>
+      <label class="btn">File<input id="att-file" type="file" multiple hidden></label>
+    </div>
+    <div id="sketchbox" class="sketchbox" hidden>
+      <canvas id="sketch" width="1200" height="800" aria-label="Sketch pad"></canvas>
+      <div class="dlg-btns"><input id="sk-pen" type="color" value="#111111" aria-label="Pen colour"><button type="button" id="sk-clear">Clear</button><button type="button" id="sk-cancel">Cancel</button><button type="button" id="sk-add" class="go">Add the sketch</button></div>
+    </div>
+    <ul id="att-list" class="att-list"></ul>
+    <div id="new-tokrow" hidden>
+      <p class="note">Saving writes the entry, encrypted, into the 3PP-NOAH repository on GitHub. Paste a fine-grained GitHub token with <b>Contents: read and write</b> on 3pp-noah/3pp-noah.github.io. It is kept on this device, encrypted with the passphrase.</p>
+      <input id="new-token" type="password" placeholder="github_pat_…" aria-label="GitHub token" autocomplete="off">
+    </div>
+    <p class="msg" id="new-msg" role="alert"></p>
+    <div class="dlg-btns"><button type="button" id="new-cancel">Cancel</button><button type="submit" id="new-save" class="go">Save</button></div>
+  </form>
+</dialog>
+<main id="app" hidden>
+  <form id="searchform" class="search" role="search">
+    <input id="q" type="search" placeholder="A word, or a date: 2015-11-23 · 23 Nov 2015 · Nov 2015 · 2015" aria-label="Search the diaries" autocomplete="off">
+    <button type="submit">Search</button>
+  </form>
+  <details class="stamp" id="stamp">
+    <summary>STAMP by SFO — the entries at the instant an SFO reads a value</summary>
+    <div class="st-row">
+      <label>SFO <select id="s-src"><option value="pair">REVOTT pair (Y, X): Z = Ztp + Uy·Y + Ux·X</option><option value="clock">a clock on 3PP-NOAH</option></select></label>
+    </div>
+    <div id="s-pair" class="st-grid">
+      <label>Ztp (TNLDY) <input id="s-ztp" class="mono" value="14160.0"></label>
+      <label>Uy (days) <input id="s-uy" class="mono" value="100"></label>
+      <label>Ux (days) <input id="s-ux" class="mono" value="100"></label>
+      <label>Y <select id="s-ym"><option value="value">one value</option><option value="range">a range</option><option value="keys">the keys</option></select></label>
+      <span class="st-in"><input id="s-yv" class="mono" value="82.80" aria-label="Y"><input id="s-yf" class="mono" value="82.30" aria-label="Y from" hidden><input id="s-yt" class="mono" value="83.30" aria-label="Y to" hidden><input id="s-ys" class="mono" value="0.10" aria-label="Y step" hidden></span>
+      <label>X — the SFO-BB keys <select id="s-xm"><option value="key">one key</option><option value="range">a range of keys</option><option value="layer">a layer</option><option value="all">all the keys</option></select></label>
+      <span class="st-in"><input id="s-xk" class="mono" list="s-keys" value="-16.5721" aria-label="X key"><input id="s-xf" class="mono" list="s-keys" value="-16.6" aria-label="X from" hidden><input id="s-xt" class="mono" list="s-keys" value="-16.0" aria-label="X to" hidden>
+        <select id="s-xl" aria-label="layer" hidden><option value="seals">seals</option><option value="trumpets">trumpets</option><option value="vials">vials</option><option value="horns">horns</option></select>
+        <select id="s-xh" aria-label="hidden or revealed" hidden><option value="both">hidden and revealed</option><option value="no">revealed</option><option value="yes">hidden</option></select></span>
+      <datalist id="s-keys"></datalist>
+    </div>
+    <div id="s-clock" class="st-grid" hidden>
+      <label>Clock <select id="s-c"></select></label>
+      <label>Reading <select id="s-cm"><option value="value">one value</option><option value="range">a range</option><option value="keys">the SFO-BB keys</option></select></label>
+      <span class="st-in"><input id="s-cv" class="mono" value="82.80" aria-label="Reading"><input id="s-cf" class="mono" value="82.30" aria-label="Reading from" hidden><input id="s-ct" class="mono" value="83.30" aria-label="Reading to" hidden><input id="s-cs" class="mono" value="0.10" aria-label="Reading step" hidden></span>
+    </div>
+    <div class="st-row">
+      <label>variac — window about each instant <select id="s-w"><option value="0.0417">± 1 hour</option><option value="0.25">± 6 hours</option><option value="0.5" selected>± 12 hours (the day)</option><option value="1">± 1 day</option><option value="3">± 3 days</option><option value="7">± 7 days</option><option value="30">± 30 days</option></select></label>
+      <button type="button" id="s-go" class="go">STAMP</button>
+      <span id="s-note" class="note"></span>
+    </div>
+  </details>
+  <p id="status" class="status" role="status"></p>
+  <div class="layout">
+    <aside class="cal" aria-label="Calendar">
+      <div class="years" id="years"></div>
+      <div class="months" id="months"></div>
+    </aside>
+    <section class="results" id="results" aria-label="Results"></section>
+    <article class="entry" id="entry" aria-live="polite"></article>
+  </div>
+</main>
+<script src="../nsukka-yg-clock.js"></script>
+<script src="../clocks.js"></script>
+<script src="lock.js?v=9776983a"></script>
+<script src="diary.js?v=b2c6a535"></script>
+</body>
+</html>

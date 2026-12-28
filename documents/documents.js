@@ -14,11 +14,28 @@
   const size = n => n > 1e6 ? (n / 1e6).toFixed(1) + " MB" : n > 1e3 ? Math.round(n / 1e3) + " kB" : n + " B";
   async function start() {
     $("gate").hidden = true; $("app").hidden = false; $("lockbtn").hidden = false; $("status").textContent = "Decrypting…";
-    M = await LOCK.json("data/manifest.bin");
+    M = await LOCK.json("data/manifest.bin"); driveIndex();
     $("status").textContent = `${M.folder} · ${M.files.length} items · built ${M.built.slice(0, 10)}`;
     $("files").innerHTML = "<ul>" + M.files.map((f, i) => `<li><button type="button" data-i="${i}">${esc(f.path)} <span class="sz">${f.link ? (f.drive ? "on Drive" : "shortcut") : size(f.size)}</span></button></li>`).join("") + "</ul>";
     $("files").onclick = ev => { const b = ev.target.closest("button[data-i]"); if (b) location.hash = "f=" + encodeURIComponent(M.files[+b.dataset.i].path); };
     window.addEventListener("hashchange", route); route();
+  }
+  let BYPATH = new Map(), BYNAME = new Map();
+  function driveIndex() {
+    for (const f of M.files) if (f.link && f.drive) {
+      BYPATH.set(f.link, f); BYPATH.set("file://" + f.link, f); BYPATH.set("file://" + encodeURI(f.link), f);
+      BYNAME.set(f.link.split("/").pop().toLowerCase(), f);
+    }
+  }
+  const driveOf = c => { if (!c) return null; const s = String(c).trim(); let f = BYPATH.get(s); if (!f) { try { f = BYPATH.get(decodeURI(s.replace(/^file:\/\//, ""))); } catch {} } return f || null; };
+  // a table cell: web links clickable; a path to a Key document opens its Drive copy; other local paths are marked
+  function cell(c) {
+    const s = String(c);
+    if (/^https?:\/\//.test(s)) return `<a href="${esc(s)}" target="_blank" rel="noopener">${esc(s.length > 60 ? s.slice(0, 57) + "…" : s)}</a>`;
+    const f = driveOf(s);
+    if (f) return `<a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open on Drive ↗</a> <span class="sz">${esc(s)}</span>`;
+    if (/^(\/|file:\/\/)/.test(s)) return `${esc(s)} <span class="sz">(on this computer only)</span>`;
+    return esc(s);
   }
   async function bytes(f) { return cache[f.blob] ||= await LOCK.fetch("data/" + f.blob); }
   async function text(f) { return new TextDecoder().decode(await bytes(f)); }
@@ -35,7 +52,8 @@
     if (c || row.length) { row.push(c); rows.push(row); } return rows; }
   function md(t) { // a small Markdown renderer: headings, lists, tables, links, bold, code
     const inl = s => esc(s).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/\*([^*]+)\*/g, "<i>$1</i>")
-      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => /^https?:/.test(u.replace(/&amp;/g, "&")) ? `<a href="${u}" target="_blank" rel="noopener">${a}</a>` : `<span title="${u}">${a}</span>`);
+      .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, a, u) => { const raw = u.replace(/&amp;/g, "&"), f = driveOf(raw);
+        return /^https?:/.test(raw) ? `<a href="${u}" target="_blank" rel="noopener">${a}</a>` : f ? `<a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">${a}</a> <span class="sz">(Drive)</span>` : `<span title="${u}">${a}</span> <span class="sz">(on this computer only)</span>`; });
     const L = t.split("\n"); let o = "", i = 0;
     while (i < L.length) { const l = L[i];
       if (/^#{1,6} /.test(l)) { const n = l.match(/^#+/)[0].length; o += `<h${Math.min(n + 1, 6)}>${inl(l.slice(n + 1))}</h${Math.min(n + 1, 6)}>`; i++; }
@@ -63,7 +81,7 @@
       const N = rows.map(r => norm(r.join(" ")));
       const draw = () => { const ts = norm($("flt").value).split(/\s+/).filter(Boolean); const hit = rows.filter((r, k) => ts.every(t => N[k].includes(t)));
         $("cnt").textContent = `${hit.length.toLocaleString()} of ${rows.length.toLocaleString()} rows${hit.length > 500 ? " (showing 500)" : ""}`;
-        $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => `<tr>${r.map(c => `<td>${/^https?:\/\//.test(c) ? `<a href="${esc(c)}" target="_blank" rel="noopener">${esc(c)}</a>` : esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
+        $("tb").innerHTML = `<table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 500).map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>`; };
       $("flt").oninput = draw; draw(); return; }
     const types = { html: "text/html", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", pdf: "application/pdf" };
     const raw = await bytes(f); if (!live()) return;
@@ -73,11 +91,13 @@
   async function searchAll(q) {
     const ts = norm(q).split(/\s+/).filter(Boolean), v = $("view"); v.innerHTML = `<h2>Search: ${esc(q)}</h2><p class="note">Searching…</p>`;
     let o = `<h2>Search: ${esc(q)}</h2>`, total = 0;
+    const kd = M.files.filter(f => f.link && ts.every(x => norm(f.path + " " + f.link).includes(x)));
+    if (kd.length) { total += kd.length; o += `<div class="hit"><h3>Key documents · ${kd.length}</h3><ul>${kd.map(f => `<li><a href="#f=${encodeURIComponent(f.path)}">${esc(f.path.replace(/^Key documents\//, ""))}</a>${f.drive ? ` · <a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open on Drive ↗</a>` : ""}</li>`).join("")}</ul></div>`; }
     for (const f of M.files.filter(f => f.blob && /\.(csv|md)$/i.test(f.path))) {
       const t = await text(f);
-      if (/\.md$/i.test(f.path)) { const lines = t.split("\n").filter(l => ts.every(x => norm(l).includes(x))); if (lines.length) { total += lines.length; o += `<div class="hit"><h3>${esc(f.path)} · ${lines.length}</h3><ul>${lines.slice(0, 30).map(l => `<li>${esc(l)}</li>`).join("")}</ul></div>`; } continue; }
+      if (/\.md$/i.test(f.path)) { const lines = t.split("\n").filter(l => ts.every(x => norm(l).includes(x))); if (lines.length) { total += lines.length; o += `<div class="hit"><h3>${esc(f.path)} · ${lines.length}</h3><div class="md">${md(lines.slice(0, 30).join("\n\n"))}</div></div>`; } continue; }
       const rows = csvRows(t), head = rows.shift() || [], hit = rows.filter(r => { const n = norm(r.join(" ")); return ts.every(x => n.includes(x)); });
-      if (hit.length) { total += hit.length; o += `<div class="hit"><h3>${esc(f.path)} · ${hit.length.toLocaleString()} rows</h3><div style="overflow:auto"><table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 50).map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`; }
+      if (hit.length) { total += hit.length; o += `<div class="hit"><h3>${esc(f.path)} · ${hit.length.toLocaleString()} rows</h3><div style="overflow:auto"><table class="tbl"><thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${hit.slice(0, 50).map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`; }
     }
     v.innerHTML = o + (total ? "" : `<p class="note">Nothing found.</p>`);
   }

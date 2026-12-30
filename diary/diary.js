@@ -75,11 +75,19 @@
       const lab = dq.d ? `${dq.d} ${MON[dq.m - 1]} ${dq.y}` : dq.m ? `${MONL[dq.m - 1]} ${dq.y}` : `${dq.y}`;
       return { hits, label: dq.tnldy !== undefined ? `TNLDY ${dq.tnldy} (${lab}, Nsukka)` : dq.d ? `${lab} · ${tnText(`${dq.y}-${pad(dq.m)}-${pad(dq.d)}`)}` : lab, date: dq };
     }
-    const toks = []; q.replace(/"([^"]+)"|(\S+)/g, (_, a, b) => toks.push(norm(a || b)));
+    const qq = q.replace(/[“”„‟″]/g, '"').replace(/[‘’‚‛′]/g, "'");          // curly quotes count as quotes
+    const toks = []; qq.replace(/"([^"]+)"|'([^']+)'|(\S+)/g, (_, a, b, c) => toks.push(norm(a || b || c)));
     terms = toks.filter(Boolean);
     if (!terms.length) return { hits: [], label: "" };
-    const hits = ORDER.filter((e, k) => terms.every(t => NORM[k].includes(t)));
-    return { hits, label: `“${q}”` };
+    const all = ORDER.filter((e, k) => terms.every(t => NORM[k].includes(t)));
+    // several words: entries holding them as the exact phrase come first (spacing and line breaks ignored)
+    const phrase = norm(qq.replace(/["']/g, " ")).replace(/\s+/g, " ").trim(), squash = s => s.replace(/\s+/g, " ");
+    if (phrase.includes(" ")) {
+      const exact = all.filter(e => squash(NORM[e.k]).includes(phrase)), rest = all.filter(e => !exact.includes(e));
+      const shown = q.replace(/^\s*["“”'‘’]+|["“”'‘’]+\s*$/g, "");
+      return { hits: [...exact, ...rest], label: `“${shown}”${exact.length && rest.length ? ` — ${exact.length} with the exact phrase, listed first` : ""}` };
+    }
+    return { hits: all, label: `“${q.replace(/^\s*["“”'‘’]+|["“”'‘’]+\s*$/g, "")}”` };
   }
   function runSearch(q, openFirst = true) {
     STAMPED = null; DQ = null;

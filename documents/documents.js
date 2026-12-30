@@ -46,6 +46,14 @@
     if (/^(\/|file:\/\/)/.test(s)) return `${esc(s)} <span class="sz">(on this computer only)</span>`;
     return esc(s);
   }
+  const FTC = {};
+  async function ftext(f) { return FTC[f.text] ||= await LOCK.json("data/" + f.text); }
+  function snip(t, ts) {   // a stretch of the page around the first word found, the words marked
+    const s = t.replace(/\s+/g, " "), n = norm(s), i = Math.max(0, n.indexOf(ts[0]) - 70);
+    let h = esc(s.slice(i, i + 220));
+    for (const x of ts) h = h.replace(new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"), m => `<mark>${m}</mark>`);
+    return (i ? "…" : "") + h + "…";
+  }
   async function bytes(f) { return cache[f.blob] ||= await LOCK.fetch("data/" + f.blob); }
   async function text(f) { return new TextDecoder().decode(await bytes(f)); }
   function route() {
@@ -79,7 +87,12 @@
     if (f.link && f.drive) {
       v.innerHTML = `<h2>${esc(f.path.split("/").pop())}</h2><p class="note">${esc(f.path)} · on Google Drive (approved Google accounts)</p>
         <p><a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open it on Google Drive ↗</a>${M.keyFolder ? ` · <a href="https://drive.google.com/drive/folders/${M.keyFolder}" target="_blank" rel="noopener">all Key documents ↗</a>` : ""}</p>
-        <iframe class="dprev" src="https://drive.google.com/file/d/${f.drive}/preview" title="${esc(f.path)}" loading="lazy"></iframe>`; return; }
+        ${f.text ? `<div class="filter"><input id="inside" type="search" placeholder="Search inside its ${f.pages} pages" aria-label="Search inside"></div><div id="inhits"></div>` : ""}
+        <iframe class="dprev" src="https://drive.google.com/file/d/${f.drive}/preview" title="${esc(f.path)}" loading="lazy"></iframe>`;
+      if (f.text) $("inside").oninput = async () => { const ts = norm($("inside").value).split(/\s+/).filter(Boolean); if (!ts.length) { $("inhits").innerHTML = ""; return; }
+        const T = await ftext(f); if (!live()) return; const hits = []; T.pages.forEach((pg, i) => { if (ts.every(x => norm(pg).includes(x))) hits.push(i); });
+        $("inhits").innerHTML = `<p class="note">${hits.length} page${hits.length === 1 ? "" : "s"}</p><ul>${hits.slice(0, 80).map(i => `<li><b>page ${i + 1}</b> — ${snip(T.pages[i], ts)}</li>`).join("")}</ul>`; };
+      return; }
     if (f.link) { v.innerHTML = `<h2>${esc(f.path)}</h2><p class="note">A shortcut on the author's computer, pointing to:</p><p><code>${esc(f.link)}</code></p>`; return; }
     const ext = f.path.split(".").pop().toLowerCase();
     if (ext === "md") { const t = await text(f); if (!live()) return; v.innerHTML = `<h2>${esc(f.path)}</h2><div class="md">${md(t)}</div><p class="note">Links to file:/// paths work only on the author's computer.</p>`; return; }
@@ -102,6 +115,12 @@
     let o = `<h2>Search: ${esc(q)}</h2>`, total = 0;
     const kd = M.files.filter(f => f.link && ts.every(x => norm(f.path + " " + f.link).includes(x)));
     if (kd.length) { total += kd.length; o += `<div class="hit"><h3>Key documents · ${kd.length}</h3><ul>${kd.map(f => `<li><a href="#f=${encodeURIComponent(f.path)}">${esc(f.path.replace(/^Key documents\//, ""))}</a>${f.drive ? ` · <a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open on Drive ↗</a>` : ""}</li>`).join("")}</ul></div>`; }
+    for (const f of M.files.filter(f => f.text)) {   // inside the documents whose text is indexed
+      const T = await ftext(f), hits = [];
+      T.pages.forEach((pg, i) => { const n = norm(pg); if (ts.every(x => n.includes(x))) hits.push(i); });
+      if (!hits.length) continue; total += hits.length;
+      o += `<div class="hit"><h3>Inside ${esc(f.path.split("/").pop())} · ${hits.length} page${hits.length > 1 ? "s" : ""}</h3><ul>${hits.slice(0, 60).map(i => `<li><b>page ${i + 1}</b> — ${snip(T.pages[i], ts)}${f.drive ? ` · <a href="https://drive.google.com/file/d/${f.drive}/view" target="_blank" rel="noopener">Open on Drive ↗</a>` : ""}</li>`).join("")}</ul>${hits.length > 60 ? `<p class="note">and ${hits.length - 60} more pages</p>` : ""}</div>`;
+    }
     for (const f of M.files.filter(f => f.blob && /\.(csv|md)$/i.test(f.path))) {
       const t = await text(f);
       if (/\.md$/i.test(f.path)) { const lines = t.split("\n").filter(l => ts.every(x => norm(l).includes(x))); if (lines.length) { total += lines.length; o += `<div class="hit"><h3>${esc(f.path)} · ${lines.length}</h3><div class="md">${md(lines.slice(0, 30).join("\n\n"))}</div></div>`; } continue; }

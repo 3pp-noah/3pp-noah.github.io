@@ -33,16 +33,23 @@
     ORDER = DATA.entries.map((e, i) => (e.i = i, e)).sort((a, b) => key(a) - key(b) || a.i - b.i);
     ORDER.forEach((e, k) => { e.k = k; BYID[e.id] = e; });
     NORM = ORDER.map(e => norm([e.tx, e.nt, e.dt, e.sc, BOOK[e.b].title, e.leaf].join(" \u0001 ")));
-    for (const e of ORDER) if (e.iso) (byDay[e.iso] ||= []).push(e);
-    years = [...new Set(ORDER.filter(e => e.y !== null && e.y > 1800).map(e => e.y))].sort((a, b) => a - b);
+    for (const e of ORDER) for (const d of daysOf(e)) (byDay[d] ||= []).push(e);
+    years = [...new Set([...ORDER.filter(e => e.y !== null && e.y > 1800).map(e => e.y), ...Object.keys(byDay).map(d => +d.slice(0, 4))])].sort((a, b) => a - b);
     $("status").textContent = `${ORDER.length.toLocaleString()} entries in ${DATA.books.length} diaries, ${years[0]}–${years[years.length - 1]} · built ${DATA.built.slice(0, 10)}`;
     drawYears(); await stampInit(); route(); window.addEventListener("hashchange", route); READY = true;
   }
+  const tnDay = iso => { const t = Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - 3600000; return [NsukkaYg.zOf(t).z, NsukkaYg.zOf(t + 86400000).z]; };
+  const tnText = iso => { const [a, b] = tnDay(iso); return `TNLDY ${a.toFixed(4)} – ${b.toFixed(4)}`; };
+  const daysOf = e => [...new Set([e.iso, ...(e.ds || [])].filter(Boolean))];
   const key = e => e.y === null ? 1e9 : e.y * 10000 + (e.m || 0) * 100 + (e.d || 0);
 
   // ---------------------------------------------------------------- dates in queries
   function parseQueryDate(q) {
     const s = q.trim(); let m;
+    if ((m = /^tnldy\s*[=:]?\s*(-?\d+(?:\.\d+)?)$/i.exec(s))) {   // an instant on the TNLDY clock → its Nsukka day
+      const v = +m[1], t = NsukkaYg.instantsOfFrac(...NsukkaYg.frac(m[1]))[0]; if (t === undefined) return null;
+      const n = NsukkaYg.nsukka(t); return { y: +n.slice(0, 4), m: +n.slice(5, 7), d: +n.slice(8, 10), tnldy: v };
+    }
     if ((m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s))) return { y: +m[1], m: +m[2], d: +m[3] };
     if ((m = /^(\d{4})-(\d{2})$/.exec(s))) return { y: +m[1], m: +m[2], d: null };
     if ((m = /^(\d{4})$/.exec(s)) && +m[1] > 1800 && +m[1] < 2100) return { y: +m[1], m: null, d: null };
@@ -56,12 +63,17 @@
   }
 
   // ---------------------------------------------------------------- search
+  let DQ = null;
+  const dqMatch = (iso) => DQ && +iso.slice(0, 4) === DQ.y && (!DQ.m || +iso.slice(5, 7) === DQ.m) && (!DQ.d || +iso.slice(8, 10) === DQ.d);
+  const against = e => e.dl ? Object.entries(e.dl).filter(([iso]) => dqMatch(iso)) : [];   // [iso, {as, lines}] for the date asked
   function search(q) {
-    const dq = parseQueryDate(q);
+    const dq = parseQueryDate(q); DQ = dq;
     if (dq) {
       terms = [];
-      const hits = ORDER.filter(e => e.y === dq.y && (!dq.m || e.m === dq.m) && (!dq.d || e.d === dq.d));
-      return { hits, label: dq.d ? `${dq.d} ${MON[dq.m - 1]} ${dq.y}` : dq.m ? `${MONL[dq.m - 1]} ${dq.y}` : `${dq.y}`, date: dq };
+      const want = (y, m, d) => y === dq.y && (!dq.m || m === dq.m) && (!dq.d || d === dq.d);
+      const hits = ORDER.filter(e => daysOf(e).some(s => want(+s.slice(0, 4), +s.slice(5, 7), +s.slice(8, 10))) || (!e.iso && e.y !== null && want(e.y, e.m, e.d)));
+      const lab = dq.d ? `${dq.d} ${MON[dq.m - 1]} ${dq.y}` : dq.m ? `${MONL[dq.m - 1]} ${dq.y}` : `${dq.y}`;
+      return { hits, label: dq.tnldy !== undefined ? `TNLDY ${dq.tnldy} (${lab}, Nsukka)` : dq.d ? `${lab} · ${tnText(`${dq.y}-${pad(dq.m)}-${pad(dq.d)}`)}` : lab, date: dq };
     }
     const toks = []; q.replace(/"([^"]+)"|(\S+)/g, (_, a, b) => toks.push(norm(a || b)));
     terms = toks.filter(Boolean);
@@ -70,7 +82,7 @@
     return { hits, label: `“${q}”` };
   }
   function runSearch(q, openFirst = true) {
-    STAMPED = null;
+    STAMPED = null; DQ = null;
     const r = search(q);
     curList = r.hits; drawResults(r);
     if (r.date) showYear(r.date.y, r.date.m ? null : null);
@@ -118,6 +130,8 @@
 
   // ---------------------------------------------------------------- results and entries
   function snippet(e) {
+    const ag = against(e);
+    if (ag.length) { terms = ag.flatMap(([, v]) => v.as.map(norm)); const h = ag.flatMap(([, v]) => v.lines).slice(0, 3).map(l => hl(l)).join("<br>"); terms = []; return h; }
     const t = e.tx.replace(/\s+/g, " ");
     if (!terms.length) return esc(t.slice(0, 140)) + (t.length > 140 ? "…" : "");
     const n = norm(t), i = Math.max(0, n.indexOf(terms[0]) - 50);
@@ -144,18 +158,21 @@
     if (e.y && e.y !== shownYear) showYear(e.y); else if (e.y) showYear(e.y);
     for (const b of $("results").querySelectorAll("button[data-id]")) b.classList.toggle("cur", b.dataset.id === e.id);
     const B = BOOK[e.b], prev = ORDER[e.k - 1], next = ORDER[e.k + 1];
+    const ag = against(e);
+    if (ag.length) terms = ag.flatMap(([, v]) => v.as.map(norm));   // mark the date(s) in the page text
+    const agBox = ag.length ? `<div class="against">${ag.map(([iso, v]) => `<div><b>${esc(fmtDate({ y: +iso.slice(0, 4), m: +iso.slice(5, 7), d: +iso.slice(8, 10) }))}</b> <span class="e-meta">${tnText(iso)}</span>${(v.fixed || []).map(f => `<div class="ag-fix">written “${esc(f.written)}” beside TNLDY ${f.tnldy}: that TNLDY falls on ${esc(fmtDate({ y: +iso.slice(0, 4), m: +iso.slice(5, 7), d: +iso.slice(8, 10) }))} on the canonical clock</div>`).join("")}${v.lines.map(l => `<div class="ag-line">${hl(l)}</div>`).join("")}</div>`).join("")}</div>` : "";
     const fx = e.fx.length ? e.fx.map(f => f.id
         ? `<div class="fx-item"><iframe loading="lazy" src="https://drive.google.com/file/d/${f.id}/preview" title="Facsimile ${esc(f.p)}" allow="autoplay"></iframe><div class="fx-bar"><span>${esc(f.p)}</span><a href="https://drive.google.com/file/d/${f.id}/view" target="_blank" rel="noopener">Open the facsimile in Google Drive ↗</a></div></div>`
         : `<div class="fx-item"><div class="fx-bar"><span>Facsimile ${esc(f.p)} — not on Google Drive yet</span></div></div>`).join("")
       : `<p class="empty">No facsimile image for this entry${B.pdfs.some(p => p.id) ? " — see the edition PDF" : ""}.</p>`;
-    const ill = (B.eds || []).find(x => x.label === "illustrated edition" && x.id);
+    const ill = (B.eds || []).find(x => x.label === "illustrated edition" && x.id) || (B.eds || []).find(x => x.label === "reconstruction" && x.id);
     const edLinks = (B.eds || []).filter(x => x.id).map(x => `<a href="https://drive.google.com/file/d/${x.id}/view" target="_blank" rel="noopener">${esc(x.label)} ↗</a>`).join(" · ");
     const pdfs = edLinks;
-    const fxEd = ill ? `<div class="fx-item"><div class="fx-bar"><span>Facsimile: page <b>${e.pg || "—"}</b> of the illustrated edition (scan beside transcription)</span><a href="https://drive.google.com/file/d/${ill.id}/view" target="_blank" rel="noopener">Open it on Google Drive ↗</a></div></div>` : "";
-    $("entry").innerHTML = `<div class="e-head"><span class="e-date">${esc(fmtDate(e))}</span>${e.ap ? '<span class="ap-flag">filed by nearest date</span>' : ""}
+    const fxEd = ill ? `<div class="fx-item"><div class="fx-bar"><span>Facsimile: page <b>${e.pg || "—"}</b> of the ${ill && ill.label === "reconstruction" ? "reconstruction (the scan's writing in place)" : "illustrated edition (scan beside transcription)"}</span><a href="https://drive.google.com/file/d/${ill.id}/view" target="_blank" rel="noopener">Open it on Google Drive ↗</a></div></div>` : "";
+    $("entry").innerHTML = `<div class="e-head"><span class="e-date">${esc(fmtDate(e))}</span>${e.iso ? `<span class="e-meta">${tnText(e.iso)}</span>` : ""}${e.ap ? '<span class="ap-flag">filed by nearest date</span>' : ""}
       <span class="e-meta">${esc(B.title)} · leaf ${esc(e.leaf)}${e.sc ? " · " + esc(e.sc) : ""}</span>
       <span class="e-nav"><button type="button" id="prev" ${prev ? "" : "disabled"}>◀ Earlier</button><button type="button" id="next" ${next ? "" : "disabled"}>Later ▶</button></span></div>
-      ${e.dt ? `<div class="e-meta">As written: ${hl(e.dt)}</div>` : ""}${e.nt ? `<div class="e-note">${hl(e.nt)}</div>` : ""}
+      ${e.dt ? `<div class="e-meta">As written: ${hl(e.dt)}</div>` : ""}${agBox}${e.nt ? `<div class="e-note">${hl(e.nt)}</div>` : ""}
       <div class="fx">${e.att ? `<div class="att">${e.att.map(a => `<div class="fx-item"><div class="fx-bar"><span>${esc(a.kind)} · opening…</span></div></div>`).join("")}</div>` : (e.fx.some(f => f.id) ? fx : fxEd || fx)}</div>
       <div class="e-text">${hl(e.tx || "")}</div>
       <p class="e-meta">${pdfs ? "On Google Drive: " + pdfs : "This diary's editions are not on Google Drive yet."}${B.edfolder ? ` · <a href="https://drive.google.com/drive/folders/${B.edfolder}" target="_blank" rel="noopener">all editions ↗</a>` : ""}</p>`;
@@ -174,7 +191,7 @@
   const frac = f => Number(f[0]) / Number(f[1]);
   function dayZs() { // TNLDY of the start and end of each dated entry's Nsukka day
     if (dayZ) return dayZ; dayZ = new Map();
-    for (const e of ORDER) if (e.iso) { if (dayZ.has(e.iso)) continue; const t = Date.UTC(e.y, e.m - 1, e.d) - 3600000; dayZ.set(e.iso, [Yg.zOf(t).z, Yg.zOf(t + 86400000).z]); }
+    for (const iso of Object.keys(byDay)) { if (dayZ.has(iso)) continue; const t = Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) - 3600000; dayZ.set(iso, [Yg.zOf(t).z, Yg.zOf(t + 86400000).z]); }
     return dayZ;
   }
   const LAY = { seals: "S", trumpets: "T", vials: "V", horns: "H" };
@@ -263,7 +280,7 @@
     ORDER.push(e); ORDER.sort((a, b) => key(a) - key(b) || (a.ms || 0) - (b.ms || 0) || a.i - b.i);
     ORDER.forEach((x, k) => { x.k = k; }); BYID[e.id] = e;
     NORM = ORDER.map(x => norm([x.tx, x.nt, x.dt, x.sc, BOOK[x.b].title, x.leaf].join(" \u0001 ")));
-    (byDay[e.iso] ||= []).push(e); if (!years.includes(e.y)) { years.push(e.y); years.sort((a, b) => a - b); drawYears(); }
+    for (const d of daysOf(e)) (byDay[d] ||= []).push(e); if (!years.includes(e.y)) { years.push(e.y); years.sort((a, b) => a - b); drawYears(); }
     dayZ = null;
   }
   const b64 = u => { let s = ""; const a = new Uint8Array(u); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(s); };

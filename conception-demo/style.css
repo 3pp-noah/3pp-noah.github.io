@@ -61,3 +61,7 @@ button:disabled { opacity: .4; cursor: default; }
 .binfo .out { color: var(--accent2); }
 .binfo .win { color: var(--muted); }
 .sub a { color: var(--accent); }
+.goto { margin-top: 8px; }
+#gval { flex: 1 1 14em; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.gmsg { margin-top: 4px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.gmsg.err { color: var(--accent2); }

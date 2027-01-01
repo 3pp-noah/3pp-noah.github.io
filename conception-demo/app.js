@@ -76,6 +76,29 @@
   const tsl = $("tslider"), tin = $("tinput");
   tsl.addEventListener("input", () => { pause(); setLive(false); st.tms = tFromSlider(+tsl.value); followClock(); });
   tin.addEventListener("change", () => { const ms = Date.parse(tin.value + (tin.value.length <= 16 ? ":00" : "") + "+01:00"); if (Number.isFinite(ms)) { pause(); setLive(false); st.tms = ms; followClock(); } });
+  // ---- go to a precise point: SFO_BB, TNLDY or a Nsukka date
+  const HINT = { bb: "82.80 · 613380/23 · −12.96", tnldy: "26668.695652 · 613380/23 · 26668 16/23", date: "2042-11-13 19:49:33.914 · 13 Nov 2042" };
+  const gkind = $("gkind"), gval = $("gval");
+  const gsay = (t, err) => { $("gmsg").textContent = t; $("gmsg").classList.toggle("err", !!err); };
+  gkind.addEventListener("change", () => { gval.placeholder = HINT[gkind.value]; gsay(""); });
+  gval.addEventListener("input", () => { if (/^\s*-?\d{1,6}-\d{1,2}-\d{1,2}|^\s*\d{1,2}\s+[A-Za-z]{3}|^\s*[A-Za-z]{3,}\.?\s+\d/.test(gval.value) && gkind.value !== "date") { gkind.value = "date"; gval.placeholder = HINT.date; } });
+  $("goto").addEventListener("submit", ev => { ev.preventDefault(); goTo(gkind.value, gval.value); });
+  function goTo(kind, text) {
+    text = String(text || "").trim(); if (!text) { gsay("Type a value first.", true); return false; }
+    try {
+      if (kind === "bb" && !st.clock) {          // no clock: the simulation's own SFO_BB
+        const v = Number(BIND.fracOf(text)[0]) / Number(BIND.fracOf(text)[1]);
+        pause(); setBB(v); gsay(`SFO_BB ${text}${v < S.BBMIN || v > S.BBMAX ? " is outside −147.60 … 212.40; shown at the nearest end" : ""}`); return true;
+      }
+      if (!st.clock) { gsay("Choose a clock first: a TNLDY or a date becomes an SFO_BB through a clock.", true); return false; }
+      const ms = kind === "bb" ? BIND.instantOfText(st.clock, text) : kind === "tnldy" ? BIND.instantOfTnldy(text) : BIND.instantOfDate(text);
+      if (ms === null || !Number.isFinite(ms)) { gsay(kind === "date" ? "Not a date I can read: try 2042-11-13 19:49:33 or 13 Nov 2042." : kind === "tnldy" ? "That TNLDY falls in a recalibration gap of the Yg clock (no instant reads it)." : "This clock never reads that value.", true); return false; }
+      pause(); setLive(false); st.tms = ms; followClock();
+      const k = BIND.LIST.find(x => x.key === st.clock), z = BIND.Yg.zOf(ms).z;
+      gsay(`${BIND.nsukka(ms)} Nsukka · TNLDY ${z.toFixed(6)} · ${k.name} = ${st.reading.text}`);
+      return true;
+    } catch (err) { gsay("Not a number I can read: " + (err.message || err), true); return false; }
+  }
   function tRange() { const w = st.win; if (!w || w.start === null || w.end === null) return null; const pad = (w.end - w.start) * 0.05; return [w.start - pad, w.end + pad]; }
   const tFromSlider = f => { const r = tRange(); return r ? r[0] + f * (r[1] - r[0]) : st.tms; };
   function bindClock(key) {
@@ -231,7 +254,9 @@
   }
   setMode(false);
   { let k = new URLSearchParams(location.search).get("clock"); if (k === null) { try { k = localStorage.getItem("gs-clock"); } catch {} }
-    if (k && BIND.LIST.some(x => x.key === k)) { csel.value = k; bindClock(k); } }
+    if (k && BIND.LIST.some(x => x.key === k)) { csel.value = k; bindClock(k); }
+    const U = new URLSearchParams(location.search);
+    for (const kind of ["bb", "tnldy", "date"]) if (U.get(kind)) { gkind.value = kind; gval.value = U.get(kind); goTo(kind, U.get(kind)); break; } }
   requestAnimationFrame(loop);
 
   // test hooks
@@ -241,7 +266,7 @@
       twins: P.twin.map(t => ({ label: t.label, entries: t.entries })) }; },
     renderNow: () => { if (st.clock && st.live) followClock(); render(now()); clockInfo(); }, glError: () => glErr,
     startLoop: () => { window.__SIM_MANUAL = false; lastFrame = performance.now(); requestAnimationFrame(loop); },
-    bind: k => { if (k && !BIND.LIST.some(x => x.key === k)) k = null; csel.value = k || ""; bindClock(k); }, setLive, travelTo: ms => { pause(); setLive(false); st.tms = ms; followClock(); },
+    bind: k => { if (k && !BIND.LIST.some(x => x.key === k)) k = null; csel.value = k || ""; bindClock(k); }, setLive, travelTo: ms => { pause(); setLive(false); st.tms = ms; followClock(); }, goTo,
     clock: () => ({ key: st.clock, live: st.live, tms: st.tms, bbRaw: st.bbRaw, reading: st.reading && st.reading.text }),
   };
 })();

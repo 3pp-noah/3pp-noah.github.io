@@ -228,7 +228,8 @@ SFO-BB ledger, −147.60 … 212.40: ovary (1–16), microscope (17–25), ultra
 (114–119). It loads this page's `nsukka-yg-clock.js` and `clocks.js`, so it binds to any of the clocks below the dial except the CDOWN countdowns (CDOWN_…, EXE_CDOWN and their .YG twins,
 36 of the 82), which by definition cannot carry a gestation:
 **Live** (the clock read now is the SFO_BB) or **Time travel** (a date slider or a Nsukka time sets the instant; the
-SFO_BB slider, the entries and Play move the instant). A full sweep takes 10 minutes by default. `?clock=<key>` opens it
+SFO_BB slider, the entries and Play move the instant; a **Go to** box takes an exact SFO_BB, TNLDY or Nsukka date). A
+full sweep takes 10 minutes by default. `&bb=`, `&tnldy=` or `&date=` in the address open it at a precise point. `?clock=<key>` opens it
 bound (e.g. `?clock=wkb`). The files are built by `deploy_hub.sh` in the local working folder `~/gestation-simulation`
 (source, ledger extractor and tests); do not edit them here.
 

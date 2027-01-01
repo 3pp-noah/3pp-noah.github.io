@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Conception Demo</title>
 <meta name="description" content="Gestation simulation keyed to the SFO-BB ledger, −147.60 to 212.40.">
-<link rel="stylesheet" href="style.css?v=09d50737">
+<link rel="stylesheet" href="style.css?v=60a02fff">
 </head>
 <body>
 <header>
@@ -45,6 +45,14 @@
         <input id="tslider" type="range" min="0" max="1" step="0.00001" value="0" aria-label="Time travel">
         <div class="bind-row"><label class="clk">Nsukka time <input id="tinput" type="datetime-local" step="1"></label><button id="t-now">Now</button></div>
       </div>
+      <form id="goto" class="bind-row goto" autocomplete="off">
+        <label class="clk">Go to
+          <select id="gkind" aria-label="Value type"><option value="bb">SFO_BB</option><option value="tnldy">TNLDY</option><option value="date">Nsukka date</option></select>
+        </label>
+        <input id="gval" class="mono" placeholder="82.80" aria-label="Value" inputmode="text">
+        <button type="submit">Go</button>
+      </form>
+      <div id="gmsg" class="gmsg" role="status"></div>
       <div id="binfo" class="binfo" hidden></div>
     </div>
     <input id="slider" type="range" min="-147.6" max="212.4" step="0.01" value="-147.6" aria-label="SFO_BB">
@@ -77,12 +85,12 @@
 </main>
 <script src="../nsukka-yg-clock.js?v=889a50eb"></script>
 <script src="../clocks.js?v=052226ec"></script>
-<script src="bind.js?v=fe0b1f3b"></script>
+<script src="bind.js?v=192a2c63"></script>
 <script src="ledger.js?v=2c2a3523"></script>
 <script src="state.js?v=69aefd06"></script>
 <script src="body.js?v=74e9f620"></script>
 <script src="draw2d.js?v=1f4026f3"></script>
 <script src="gl.js?v=817764a9"></script>
-<script src="app.js?v=f56b011d"></script>
+<script src="app.js?v=6d6f87bf"></script>
 </body>
 </html>
